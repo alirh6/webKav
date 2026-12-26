@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "SRC-JS-ARRAY",
+      "title": "Array: iterative methods",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "section": "Iterative methods; copying methods and mutating methods",
+      "versionOrDate": "MDN / Array",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تابع تبدیل، عضو و جایگاه و آرایهٔ اصلی را دریافت می‌کند. ساختن آرایهٔ تازه لزوماً از اشیای درون آن نسخهٔ مستقل نمی‌سازد."
+    },
+    {
+      "id": "SRC-JS-MAP",
+      "title": "Array.prototype.map",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "section": "Description; using map() on sparse arrays",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "در آرایهٔ معمولیِ بدون عضو ارثی در آن جایگاه، خانهٔ خالی بازدید نمی‌شود. طول خروجی به‌تنهایی شاهد تعداد دفعات اجرای تابع نیست."
+    },
+    {
+      "id": "SRC-JS-REDUCE",
+      "title": "Array.prototype.reduce",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "section": "initialValue; exceptions and edge cases",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "انباشت بدون مقدار آغازین روی آرایهٔ خالی خطاست. مقدار آغازین محاسبه را تعریف می‌کند، نه کامل بودن داده‌ها را."
+    },
+    {
+      "id": "SRC-JS-STRING",
+      "title": "String",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+      "section": "UTF-16 characters, Unicode code points and grapheme clusters",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "واحد اندازه‌گیری length در رشتهٔ جاوااسکریپت، واحد کد UTF-16 است. طول نوشته با تعداد نشانه‌های دیداری یا حجم بایت تضمیناً برابر نیست."
+    },
+    {
+      "id": "SRC-JS-REGEX",
+      "title": "JavaScript regular expressions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "section": "Writing a pattern; using regular expressions",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "الگو می‌تواند بخشی از متن را پیدا کند و با گروه‌بندی قطعاتی را تحویل دهد. تطبیق یک رشته به معنی درست بودن مفهوم عدد یا سند نیست."
+    },
+    {
+      "id": "SRC-JS-BOUNDS",
+      "title": "Input boundary assertions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions",
+      "section": "Boundary-type assertions: ^ and $",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "بدون حالت چندخطی، دو مرز ابتدا و انتهای ورودی را مشخص می‌کنند. با پرچم m جای شکست خط نیز بر نتیجه اثر می‌گذارد."
+    },
+    {
+      "id": "SRC-JS-REGEX-STATE",
+      "title": "RegExp.prototype.test",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test",
+      "section": "Using test() with the global flag",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "شیء الگو با پرچم g دارای وضعیت جست‌وجو است. جایگاه شروع جست‌وجوی بعدی حتی میان دو ورودی مستقل ممکن است باقی بماند."
+    },
+    {
+      "id": "SRC-RFC-8259",
+      "title": "The JavaScript Object Notation Data Interchange Format",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "section": "§§ 3–6, values, objects, arrays, numbers",
+      "versionOrDate": "RFC 8259",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نام‌های درون هر شیء بهتر است یکتا باشند؛ گیرندگان مختلف در صورت تکرار لزوماً به نتیجهٔ یکسان نمی‌رسند. عدد مجاز در متن الزاماً در نوع عددی مقصد دقیق نیست."
+    },
+    {
+      "id": "SRC-JS-PARSE",
+      "title": "JSON.parse",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "section": "SyntaxError; the reviver parameter and precision",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "پس از تبدیل عدد بزرگ به Number ممکن است بخشی از رقم‌ها از دست بروند. رشته‌سازی همان عددِ گرد شده راه بازیابی نیست."
+    },
+    {
+      "id": "SRC-JS-STRINGIFY",
+      "title": "JSON.stringify",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+      "section": "Description; non-JSON values in objects and arrays",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "مقدار تعریف‌نشده در ویژگی عادی شیء حذف می‌شود اما در خانهٔ آرایه به null می‌رسد. آزمون رفت‌وبرگشت باید قرارداد داده را هم بررسی کند."
+    },
+    {
+      "id": "SRC-NODE-ASSERT",
+      "title": "Node.js assert",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/assert.html",
+      "section": "Strict assertion mode, strictEqual, deepStrictEqual, throws",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "مقایسهٔ ساختار تو‌در‌تو با مقایسهٔ هویت یکی نیست؛ آزمون خطای همگام، تابعِ قابل اجرا می‌خواهد. قبولی فقط به مواردی مربوط است که صریحاً سنجیده‌ایم."
+    },
+    {
+      "id": "SRC-RFC-3339",
+      "title": "Date and Time on the Internet: Timestamps",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339.html",
+      "section": "§§ 4.2–4.3 and 5.6: numeric offsets and timestamps",
+      "versionOrDate": "RFC 3339",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "اختلاف عددی برابر ساعت محلی منهای UTC است. برای تبدیل به لحظهٔ مرجع، اختلاف را از وقت محلی کم می‌کنیم. این قرارداد، مجموعهٔ قواعد یک منطقهٔ زمانی نام‌دار نیست."
+    },
+    {
+      "id": "SRC-JS-DATE",
+      "title": "Date.parse",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse",
+      "section": "Using Date.parse(); non-standard date strings",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "در قالب استاندارد رشتهٔ تاریخ و ساعت بدون اختلاف زمانی به وقت محلی دستگاه تفسیر می‌شود؛ حالت فقط تاریخ متفاوت است. نمونهٔ محدود درس زمان مبهم را نمی‌پذیرد."
+    },
+    {
+      "id": "SRC-NODE-PERF",
+      "title": "Performance measurement APIs",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/perf_hooks.html",
+      "section": "performance.now() and performance.timeOrigin",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "زمان نسبیِ میلی‌ثانیه‌ای در فرایند را برای فاصلهٔ دو رخداد در همان مبدأ به کار می‌بریم، نه مقایسهٔ دو عدد خام از دو رایانه."
+    },
+    {
+      "id": "SRC-JS-ARROW",
+      "title": "Arrow function expressions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
+      "section": "Function body; returning object literals; binding this",
+      "versionOrDate": "MDN / JavaScript",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "در عبارت بدون بلوک، مقدار عبارت بازمی‌گردد. بلوک آکولاددار برای برگرداندن نتیجه return می‌خواهد؛ برای شیء عبارتی، آکولاد را در پرانتز می‌گذاریم."
+    },
+    {
+      "id": "SRC-OPENAPI",
+      "title": "OpenAPI 3.1.1",
+      "url": "https://spec.openapis.org/oas/v3.1.1.html",
+      "section": "Operation, Parameter and Responses Objects",
+      "versionOrDate": "OAS 3.1.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "پارامتر را نام و محلش مشخص می‌کنند. پاسخ به description نیاز دارد. صحت سند یک سرویس از این بررسی نتیجه نمی‌شود."
+    },
+    {
+      "id": "SRC-JSONLD",
+      "title": "JSON-LD 1.1",
+      "url": "https://www.w3.org/TR/json-ld11/",
+      "section": "Embedding JSON-LD in HTML",
+      "versionOrDate": "JSON-LD 1.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "درج داده با script نوع application/ld+json؛ خواندن JSON به‌تنهایی گسترش بافت یا حل گراف نیست."
+    },
+    {
+      "id": "SRC-RDFA",
+      "title": "RDFa Core 1.1",
+      "url": "https://www.w3.org/TR/rdfa-core/",
+      "section": "Property scope and resources",
+      "versionOrDate": "RDFa Core 1.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "property و تعیین موضوع وابسته به بافت‌اند؛ مثال درس فقط یک زیرمجموعهٔ صریح را می‌خواند."
+    },
+    {
+      "id": "SRC-SITEMAPS",
+      "title": "Sitemaps Protocol",
+      "url": "https://www.sitemaps.org/protocol.html",
+      "section": "URL sets and sitemap indexes",
+      "versionOrDate": "Sitemaps 0.9",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "حد ۵۰ هزار نشانی و ۵۲۴۲۸۸۰۰ بایت غیر فشرده برای هر نقشه؛ این سقف مجوز یا هدف مصرف نیست."
+    },
+    {
+      "id": "SRC-PW-MOCK",
+      "title": "Playwright Mock APIs",
+      "url": "https://playwright.dev/docs/mock",
+      "section": "Replaying from HAR: matching rules",
+      "versionOrDate": "Playwright guide / local 1.66.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "روش و نشانی و در POST بدنه باید منطبق باشند. بین چند تطبیق، سرآیندها در انتخاب دخیل‌اند. بازپخشِ نمونه، تماس با سرور اصلی یا اثبات تازگی داده نیست."
+    },
+    {
+      "id": "SRC-DEVTOOLS",
+      "title": "Chrome DevTools: Network overview",
+      "url": "https://developer.chrome.com/docs/devtools/network/overview",
+      "section": "Network log: Status, Initiator and response details",
+      "versionOrDate": "Chrome DevTools / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "آغازگرِ یک درخواست با وضعیت و بدنهٔ پاسخ سه شاهد جدا هستند. فقط رویدادهای بازهٔ ضبط مشهودند و چیدمان پنل ممکن است فرق کند."
+    },
+    {
+      "id": "SRC-GIT-DIFF",
+      "title": "Git diff manual",
+      "url": "https://git-scm.com/docs/git-diff",
+      "section": "Working tree, index and --cached",
+      "versionOrDate": "Git manual / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "مقایسهٔ عادی با index است و --cached تغییر آمادهٔ ثبت را نسبت به پایه نشان می‌دهد. تنظیمات محلی می‌توانند نمایش را تغییر دهند."
+    },
+    {
+      "id": "SRC-GIT-INIT",
+      "title": "Git init manual",
+      "url": "https://git-scm.com/docs/git-init",
+      "section": "Initializing an empty local repository",
+      "versionOrDate": "Git manual / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "git init مخزن محلی ایجاد می‌کند؛ در تمرین فقط پوشهٔ جدا و خالی مجاز است."
+    },
+    {
+      "id": "SRC-RFC-6585",
+      "title": "Additional HTTP Status Codes",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.html",
+      "section": "§4: 429 Too Many Requests",
+      "versionOrDate": "RFC 6585 §4",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "۴۲۹ محدودیت نرخ را اعلام می‌کند. Retry-After اختیاری است و چگونگی شمردن سهمیه را سرور تعیین می‌کند."
+    },
+    {
+      "id": "SRC-AIP-158",
+      "title": "Google API design: Pagination",
+      "url": "https://google.aip.dev/158",
+      "section": "Opacity and purpose of page tokens",
+      "versionOrDate": "AIP-158 / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "توکن صفحه نباید به‌عنوان مجوز یا دادهٔ قابل تفسیر مصرف شود. نام فیلد و نشان پایان این راهنما الزام همگانی نیست."
+    },
+    {
+      "id": "SRC-GRAPHQL",
+      "title": "GraphQL Specification",
+      "url": "https://spec.graphql.org/September2026/",
+      "section": "Types, operations and response: data, errors, path",
+      "versionOrDate": "September 2026",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نتیجهٔ اجرا می‌تواند همراه با خطا شامل دادهٔ جزئی باشد؛ قرارداد تجاری تحویل داده را خود برنامه تعیین می‌کند."
+    },
+    {
+      "id": "SRC-RELAY",
+      "title": "GraphQL Cursor Connections Specification",
+      "url": "https://relay.dev/graphql/connections.htm",
+      "section": "Connections, edge cursors and pageInfo",
+      "versionOrDate": "Relay Connections / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "وجود edges و pageInfo برای Connection موضوع این مشخصات است نه برای هر فهرست در GraphQL."
+    },
+    {
+      "id": "SRC-SELECTORS",
+      "title": "Selectors Level 4",
+      "url": "https://www.w3.org/TR/selectors-4/",
+      "section": "§15: combinators and structure",
+      "versionOrDate": "Selectors 4 / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "فاصله برای نواده است و > فقط رابطهٔ فرزند مستقیم را می‌سنجد؛ پشتیبانی همهٔ انتخابگرهای پیشنهادی در کتابخانه ادعا نمی‌شود."
+    },
+    {
+      "id": "SRC-MICRODATA",
+      "title": "HTML: Microdata",
+      "url": "https://html.spec.whatwg.org/multipage/microdata.html",
+      "section": "itemscope, properties, itemref and nested items",
+      "versionOrDate": "HTML Living Standard / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "itemscope مرز یک آیتم است؛ itemref می‌تواند ویژگی‌های بیرون از زیردرخت را وارد کند. مثال عمومی نیست."
+    },
+    {
+      "id": "SRC-NODE-SQLITE",
+      "title": "Node.js SQLite",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/sqlite.html",
+      "section": "DatabaseSync, prepared statements and result rows",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "DatabaseSync همگام است؛ رفتار مثال محلی به معنای مناسب بودن آن برای هر بار کاری نیست."
+    },
+    {
+      "id": "SRC-SQL-SELECT",
+      "title": "SQLite SELECT",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "section": "LEFT JOIN, SQL NULL and aggregate results",
+      "versionOrDate": "SQLite 3.50.4 / SELECT",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "در LEFT JOIN، ردیف چپ بدون تطبیق با NULLهای سمت راست می‌آید؛ شرط بعدی WHERE می‌تواند آن را کنار بگذارد."
+    },
+    {
+      "id": "SRC-SQL-TX",
+      "title": "SQLite transactions",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "section": "BEGIN, COMMIT, ROLLBACK and transaction control",
+      "versionOrDate": "SQLite 3.50.4 / transactions",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "چند خواننده و حداکثر یک تراکنش نویسندهٔ هم‌زمان؛ بازگشت تراکنش تضمین فراگیر برای اثرهای خارج پایگاه نیست."
+    },
+    {
+      "id": "SRC-SQL-UPSERT",
+      "title": "SQLite UPSERT",
+      "url": "https://www.sqlite.org/lang_upsert.html",
+      "section": "Uniqueness conflicts and conditional DO UPDATE",
+      "versionOrDate": "SQLite 3.50.4 / UPSERT",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تعارض یکتایی مبنای UPSERT است، نه هر خطای قید. شرط نسخه بخشی از سیاست برنامه است."
+    },
+    {
+      "id": "SRC-SSE",
+      "title": "HTML: Server-sent events",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "section": "Event stream parsing and dispatch",
+      "versionOrDate": "HTML Living Standard / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "خط خالی رخداد را آمادهٔ ارسال می‌کند؛ رسیدن آخرین بایت جای آن نیست. مثال محلی، EventSource کامل نیست."
+    },
+    {
+      "id": "SRC-RFC-6455",
+      "title": "The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "section": "§5.4: message fragmentation",
+      "versionOrDate": "RFC 6455 §5.4",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "یک پیام ممکن است در چند قاب برسد؛ معنای ترتیب و شناسهٔ رویداد تجاری را خود پروتکل پایه تعریف نمی‌کند."
+    },
+    {
+      "id": "SRC-RSS",
+      "title": "RSS 2.0 Specification",
+      "url": "https://www.rssboard.org/rss-specification",
+      "section": "guid and isPermaLink",
+      "versionOrDate": "RSS 2.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "guid با isPermaLink=false الزاماً URL نیست؛ قرارداد ادغام بین خوراک‌ها جداست."
+    },
+    {
+      "id": "SRC-RFC-6596",
+      "title": "Canonical Link Relation",
+      "url": "https://www.rfc-editor.org/rfc/rfc6596.html",
+      "section": "§3: duplicate content or a superset",
+      "versionOrDate": "RFC 6596 §3",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "مقصد canonical باید محتوای متناظر یا فراگیرتر داشته باشد؛ صرف پیوند برای حذف مشاهده کافی نیست."
+    },
+    {
+      "id": "SRC-FACETS",
+      "title": "Google Search: Faceted navigation",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation",
+      "section": "Combinatorial URL space",
+      "versionOrDate": "2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ترکیب فیلترها می‌تواند شمار نشانی‌ها را بسیار زیاد کند. این راهنما مربوط به Google Search است، نه سیاست عمومی دسترسی."
+    },
+    {
+      "id": "SRC-LINKAGE",
+      "title": "UK Government: Quality assessment in data linkage",
+      "url": "https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage",
+      "section": "Table 1: linkage accuracy and blocking limitations",
+      "versionOrDate": "Table 1 / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "درستی تطبیق‌های تحویل‌شده با پوشش تطبیق‌های مرجع فرق دارد؛ نتیجهٔ شرطی به جفت‌های نامزد، نتیجهٔ کل دامنه نیست."
+    },
+    {
+      "id": "SRC-UAX15",
+      "title": "Unicode Normalization Forms",
+      "url": "https://unicode.org/reports/tr15/",
+      "section": "§1: canonical and compatibility equivalence; normalization forms",
+      "versionOrDate": "UAX #15 / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ترکیب کانونی NFC از تبدیل زبانی خاص مجموعه جداست. یکسان‌سازی حروف متفاوت یا داوری هویت محصول از استاندارد نتیجه نمی‌شود."
+    },
+    {
+      "id": "SRC-PROV",
+      "title": "PROV Data Model",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "section": "Entities, activities and derivation",
+      "versionOrDate": "PROV-DM 1.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "موجودیت، فعالیت و مشتق‌شدن را جدا می‌کنیم؛ مدل آستانهٔ تطبیق تجویز نمی‌کند."
+    },
+    {
+      "id": "SRC-OCR",
+      "title": "Tesseract User Manual",
+      "url": "https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html",
+      "section": "TSV output: page, line, word, bounding box, conf and text",
+      "versionOrDate": "Tesseract documentation / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ستون‌های صفحه، سطر، واژه، مختصات و اطمینان در خروجی جدولی بازبینی شدند. نمرهٔ موتور جای مقایسه با متن مرجع فارسی نیست؛ این بازبینی، اجرای موتور نیست."
+    },
+    {
+      "id": "SRC-WARC",
+      "title": "IIPC: WARC Format 1.1",
+      "url": "https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/",
+      "section": "Content-Length, record types and revisit records",
+      "versionOrDate": "WARC 1.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "طول بلوک با octet است، نه تعداد نویسه؛ نوع revisit به‌تنهایی تأمین محتوای اصلی را تضمین نمی‌کند."
+    },
+    {
+      "id": "SRC-MEMENTO",
+      "title": "HTTP Framework for Time-Based Access",
+      "url": "https://www.rfc-editor.org/rfc/rfc7089.html",
+      "section": "Original resource, Memento and capture datetime",
+      "versionOrDate": "RFC 7089",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نسخهٔ زمانی و منبع اصلی مفاهیم جدا هستند؛ تاریخ نسخه، تاریخ وقوع رویداد نیست."
+    },
+    {
+      "id": "SRC-TABULAR",
+      "title": "W3C Model for Tabular Data and Metadata",
+      "url": "https://www.w3.org/TR/tabular-data-model/",
+      "section": "Rows, columns, primary keys and references",
+      "versionOrDate": "W3C Tabular Data Model / 2015-12-17",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ردیف، ستون و کلید مستقل از شکل نمایش صفحه‌اند. انتخاب واحد ثبت به سؤال مصرف‌کننده وابسته است."
+    },
+    {
+      "id": "SRC-MDN-JS",
+      "title": "MDN JavaScript Guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections",
+      "section": "Maps, Sets, key and value equality",
+      "versionOrDate": "راهنمای زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ترتیب پیمایش و هویت کلید شیء برای درس مجموعه‌ها بررسی شد؛ برای اتصال گیرندهٔ تابع، منبع this در متن درس جداست."
+    },
+    {
+      "id": "SRC-ECMA",
+      "title": "ECMAScript Specification",
+      "url": "https://tc39.es/ecma262/",
+      "section": "PerformPromiseAll: retaining input order",
+      "versionOrDate": "ECMA-262 draft / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "الگوریتم PerformPromiseAll برای نتیجه جایگاه ورودی را حفظ می‌کند؛ ترتیب تکمیل اجراها از آن استنباط نمی‌شود. این بررسی شامل زمان‌بندی میزبان نیست."
+    },
+    {
+      "id": "SRC-TS-HANDBOOK",
+      "title": "TypeScript Handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "section": "Type guards, control flow analysis, discriminated unions and exhaustive checking",
+      "versionOrDate": "Handbook 2026-12-25 / compiler 5.9.3",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "باریک‌سازی نوع و بررسی پوشش حالت‌ها با never؛ بررسی ایستا جای اعتبارسنجی داده در زمان اجرا را نمی‌گیرد."
+    },
+    {
+      "id": "SRC-NODE-DOCS",
+      "title": "Node.js API",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/esm.html",
+      "section": "Modules: file: URLs, mandatory file extensions, import.meta.url",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نشانی نسبی ماژول و مسیر پوشهٔ کاری جدا هستند. این بررسی فقط قواعد بارگذاری محلی ESM را می‌سنجد، نه همهٔ APIهای نود."
+    },
+    {
+      "id": "SRC-NODE-FETCH",
+      "title": "Node.js Fetch",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/globals.html#fetch",
+      "section": "fetch, Undici, related classes",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "وجود fetch و ارتباط آن با Undici بررسی شد. نسخهٔ کتابخانه را می‌توان از process.versions.undici خواند؛ این به‌تنهایی شاهد پروتکل مذاکره‌شده نیست."
+    },
+    {
+      "id": "SRC-RFC-9110",
+      "title": "HTTP Semantics RFC 9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "section": "§10.2.3: Retry-After (HTTP-date or delay-seconds)",
+      "versionOrDate": "RFC 9110 §10.2.3",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "Retry-After به شکل HTTP-date یا تأخیرِ صحیح نامنفی بر حسب ثانیه می‌آید. این بررسی تنها همین قاعده را پوشش می‌دهد."
+    },
+    {
+      "id": "SRC-RFC-9111",
+      "title": "HTTP Caching RFC 9111",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "section": "§§4.3.3–4.3.4: validation and 304 responses",
+      "versionOrDate": "RFC 9111 §§4.3.3–4.3.4",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "۳۰۴ می‌تواند رکورد سازگار قبلی را به‌روز کند؛ جایگزین بدنهٔ جدید یا فهرست خالی نیست."
+    },
+    {
+      "id": "SRC-RFC-9112",
+      "title": "HTTP/1.1 RFC 9112",
+      "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+      "section": "§8: handling incomplete messages",
+      "versionOrDate": "RFC 9112 §8",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "اگر طول معتبر پیام با بدنه مشخص باشد و بایت دریافتی کمتر باشد، پیام ناقص است."
+    },
+    {
+      "id": "SRC-RFC-9113",
+      "title": "HTTP/2 RFC 9113",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113.html",
+      "section": "§5: streams and multiplexing",
+      "versionOrDate": "RFC 9113 / June 2022",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "HTTP/2 چند تبادل هم‌زمان روی یک اتصال را ممکن می‌کند؛ تعداد درخواست مجاز از این قابلیت به دست نمی‌آید."
+    },
+    {
+      "id": "SRC-RFC-9114",
+      "title": "HTTP/3 RFC 9114",
+      "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+      "section": "HTTP over QUIC, not a client capability claim",
+      "versionOrDate": "RFC 9114 / June 2022",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نگاشت HTTP روی QUIC؛ دربارهٔ مذاکره یا پشتیبانی کارخواه نصب‌شده ادعایی نمی‌کند."
+    },
+    {
+      "id": "SRC-RFC-9309",
+      "title": "Robots Exclusion RFC 9309",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "section": "§§2.2.2, 2.3.1 and 3: path matching, access, authorization",
+      "versionOrDate": "RFC 9309 §§2.2.2, 2.3.1, 3",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "طول تطبیق بر حسب octet، رفتار عدم دسترسی و استقلال از مجوز؛ نمونه‌های مسیر ساده، پیاده‌سازی کامل REP نیستند."
+    },
+    {
+      "id": "SRC-WHATWG-DOM",
+      "title": "DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "section": "ParentNode: querySelector and querySelectorAll",
+      "versionOrDate": "DOM Living Standard / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "فهرست querySelectorAll ایستا است؛ بعد از تغییر درخت، برای شمارش تازه باید انتخاب دوباره اجرا شود. خود گره‌های موجود در فهرست کپی منجمد نیستند."
+    },
+    {
+      "id": "SRC-WHATWG-HTML",
+      "title": "HTML Standard",
+      "url": "https://html.spec.whatwg.org/multipage/parsing.html",
+      "section": "§13.2.1: tokenization and tree construction",
+      "versionOrDate": "HTML Living Standard / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تبدیل رشته به نشانه‌ها و ساخت درخت دو مرحله‌اند. انطباق نشانه با متن منبع لزوماً همان رابطهٔ والد و فرزند در DOM را نمی‌دهد."
+    },
+    {
+      "id": "SRC-WHATWG-URL",
+      "title": "URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "section": "§6.2: URLSearchParams.getAll and ordering",
+      "versionOrDate": "URL Living Standard / 2026-12-08",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "getAll در بخش ۶٫۲ همهٔ مقدارهای هم‌نام را به ترتیب فهرست بازمی‌گرداند. این قاعده، سیاست یکتایی یک سرویس را تعیین نمی‌کند."
+    },
+    {
+      "id": "SRC-WHATWG-FETCH",
+      "title": "Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "section": "§4.5: HTTP-redirect fetch",
+      "versionOrDate": "Fetch Living Standard / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "الگوریتم تغییرمسیر هنگام رسیدن شمارنده به ۲۰ خطای شبکه می‌دهد. این سقفِ الگوریتم مجوز دنبال کردن پیوند نیست؛ سیاست برنامه می‌تواند از همان ابتدا متوقف شود."
+    },
+    {
+      "id": "SRC-CHEERIO",
+      "title": "Cheerio Documentation",
+      "url": "https://cheerio.js.org/docs/basics/selecting",
+      "section": "Selecting elements: descendant and child combinators",
+      "versionOrDate": "Cheerio guide / local 1.2.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ترکیب‌گر فرزند مستقیم با جست‌وجوی نوادگان مقایسه شد؛ تغییر یک لایهٔ میانی می‌تواند تعداد تطبیق را عوض کند. راهنما جای اجرای نمونه روی ساختار هدف را نمی‌گیرد."
+    },
+    {
+      "id": "SRC-PLAYWRIGHT",
+      "title": "Playwright Documentation",
+      "url": "https://playwright.dev/docs/locators",
+      "section": "Locators: locating the current DOM element on each action",
+      "versionOrDate": "Playwright guide / local 1.66.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "در هر کنش مکان‌یاب، گرهٔ فعلی دوباره پیدا می‌شود. این ویژگی یکی بودن معنای تجاری آن گره با نتیجهٔ پیشین را تضمین نمی‌کند."
+    },
+    {
+      "id": "SRC-CRAWLEE",
+      "title": "Crawlee Documentation",
+      "url": "https://crawlee.dev/js/api/core/class/RequestQueue",
+      "section": "RequestQueue: uniqueKey and deduplication",
+      "versionOrDate": "Crawlee JS API / local 3.18.4",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "صف بر پایهٔ uniqueKey از افزودن دوبارهٔ همان کلید جلوگیری می‌کند. این رفتار به معنای یک‌بار نوشتن نتیجه در مقصد مستقل نیست. مرجع آنلاین متحرک است."
+    },
+    {
+      "id": "SRC-ZOD",
+      "title": "Zod Documentation",
+      "url": "https://zod.dev/basics",
+      "section": "Parsing data, handling errors, inferring types",
+      "versionOrDate": "Zod 4.6 / local 4.6.7",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تفاوت پرتاب خطا در parse و نتیجهٔ تفکیک‌پذیر در safeParse بررسی شد؛ قاعدهٔ ناهمگام به مسیر ناهمگام نیاز دارد."
+    },
+    {
+      "id": "SRC-VITEST",
+      "title": "Vitest Documentation",
+      "url": "https://vitest.dev/guide/features",
+      "section": "Watch Mode, testing types, isolation",
+      "versionOrDate": "Vitest 4.1.12 / docs 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "اجرای یک‌باره با run از پایش پیوسته جداست. عبور از آزمون‌های اجراشده را با صحت کل محتوا یا بررسی نوع یکسان نگیرید."
+    },
+    {
+      "id": "SRC-FASTCHECK",
+      "title": "fast-check Documentation",
+      "url": "https://fast-check.dev/docs/get-started/",
+      "section": "Runner, Property, Arbitrary and shrinking",
+      "versionOrDate": "Guide 2026-12-25 / local 4.11.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "مولد، گزاره و فرایند کوچک‌سازی ورودی ناموفق را تطبیق دادیم. نمونه‌گیری محدود اثبات برای تمام ورودی‌ها یا تضمین یافتن کوچک‌ترین مثال جهان‌شمول نیست."
+    },
+    {
+      "id": "SRC-PINO",
+      "title": "Pino Documentation",
+      "url": "https://raw.githubusercontent.com/pinojs/pino/main/docs/redaction.md",
+      "section": "Redaction: paths, censor and remove",
+      "versionOrDate": "Pino main / local 10.4.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "پوشاندن مقدار با حذف کلید تفاوت دارد. مسیر باید از قبل مشخص باشد؛ حذف یک کلید به معنی پاک‌سازی محتوای همهٔ رشته‌ها یا رونوشت‌ها نیست."
+    },
+    {
+      "id": "SRC-SQLITE",
+      "title": "SQLite Documentation",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "section": "§2: Enabling Foreign Key Support",
+      "versionOrDate": "SQLite 3.50.4 local / docs 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "قید مرجع را برای هر اتصال بررسی و پیش از تراکنش فعال می‌کنیم؛ تنها نوشتن REFERENCES در طرح، شاهد اجرای قید نیست."
+    },
+    {
+      "id": "SRC-POSTGRES",
+      "title": "PostgreSQL Documentation",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "section": "§13.2.1–13.2.2: Read Committed and Repeatable Read",
+      "versionOrDate": "PostgreSQL 18",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نمای تازه در دستورهای متوالی با نمای ثابت در یک تراکنش مقایسه شد. مثال دوره یک مدل محلی است؛ سرور PostgreSQL اجرا نشده است."
+    },
+    {
+      "id": "SRC-DOCKER",
+      "title": "Docker Documentation",
+      "url": "https://docs.docker.com/engine/containers/resource_constraints/",
+      "section": "Resource constraints: memory and CPU limits",
+      "versionOrDate": "Docker Engine documentation / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "حضور در کانتینر به‌تنهایی سقف مصرف CPU یا حافظه تعیین نمی‌کند. امکان اجرای قید به محیط بستگی دارد؛ این مرجع شاهد نصب یا اجرای Docker نیست."
+    },
+    {
+      "id": "SRC-OWASP-SSRF",
+      "title": "OWASP SSRF Prevention",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "section": "Defense in depth: application and network layer restrictions",
+      "versionOrDate": "OWASP Cheat Sheet / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "کنترل مقصد در برنامه را با محدودیت خروجی شبکه ترکیب می‌کنیم و تغییرمسیر خودکار را نمی‌پذیریم. نمونهٔ طبقه‌بندی محلی جای تضمین زیرساخت نیست."
+    },
+    {
+      "id": "SRC-UNICODE",
+      "title": "Unicode Bidirectional Algorithm",
+      "url": "https://www.unicode.org/reports/tr9/",
+      "section": "Isolates and surrounding bidirectional order",
+      "versionOrDate": "Unicode UAX #9 / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "جداسازی جهتِ نمایش، اثر متن داخل محدوده بر ترتیب اطراف را محدود می‌کند. این قاعده هویت رشته یا برابری داده‌های ذخیره‌شده را تعیین نمی‌کند."
+    },
+    {
+      "id": "SRC-TEMPORAL",
+      "title": "Temporal Documentation",
+      "url": "https://tc39.es/proposal-temporal/docs/timezone.html",
+      "section": "Time zones, ambiguity, and disambiguation options",
+      "versionOrDate": "Temporal documentation / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "برای زمان محلی تکراری یا ناموجود، انتخاب یا رد ابهام بخشی از قرارداد است. در اجرای عادی Node.js 24.13.0 این پروژه، typeof Temporal برابر undefined بود."
+    },
+    {
+      "id": "SRC-PDF-ORDER",
+      "title": "Poppler: pdftotext",
+      "url": "https://manpages.debian.org/trixie/poppler-utils/pdftotext.1.en.html",
+      "section": "Options: -raw, -layout; standard input and output",
+      "versionOrDate": "Poppler manual / Debian trixie, local pdftotext 26.10.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "حالت raw ترتیب جریان محتوا را نگه می‌دارد و برای مقایسهٔ آزمایش است، نه انتخاب پیش‌فرض استخراج. حالت layout تلاش می‌کند چیدمان را حفظ کند و معنای جدول را تضمین نمی‌کند."
+    },
+    {
+      "id": "SRC-PDF-INFO",
+      "title": "Poppler: pdfinfo",
+      "url": "https://manpages.debian.org/trixie/poppler-utils/pdfinfo.1.en.html",
+      "section": "Description: Info dictionary entries, page count",
+      "versionOrDate": "Poppler manual / Debian trixie, local pdfinfo 26.11.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "عنوان در فرهنگ اطلاعات سند و شمار صفحه را می‌توان جدا از متن استخراج کرد. این بررسی محدود به این دو فیلد است و دربارهٔ صحت فراداده داوری نمی‌کند."
+    },
+    {
+      "id": "SRC-CHEERIO-XML",
+      "title": "Cheerio: parsing XML",
+      "url": "https://cheerio.js.org/docs/advanced/configuring-cheerio",
+      "section": "Parsing XML with htmlparser2",
+      "versionOrDate": "Cheerio docs / local 1.2.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "در این مثال از حالت xml برای درخت سند شناخته‌شده استفاده می‌کنیم. پارس موفق، اعتبارسنجی طرح‌واره یا پشتیبانی عمومی از سندهای Office نیست."
+    },
+    {
+      "id": "SRC-PDFJS",
+      "title": "PDF.js Documentation",
+      "url": "https://raw.githubusercontent.com/mozilla/pdf.js/master/examples/node/getinfo.mjs",
+      "section": "Node getinfo: document metadata and page.getTextContent",
+      "versionOrDate": "Mozilla PDF.js example, master / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "مثال رسمی خواندن مشخصات سند را از استخراج موردهای متنی صفحه جدا می‌کند. کنار هم گذاشتن این موردها تضمین ترتیب خواندن جدول یا تشخیص متن تصویر نیست."
+    },
+    {
+      "id": "SRC-RFC-4287",
+      "title": "Atom Format RFC 4287",
+      "url": "https://www.rfc-editor.org/rfc/rfc4287.html",
+      "section": "§4.2.6: atom:id",
+      "versionOrDate": "RFC 4287 §4.2.6",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "atom:id شناسهٔ پایدار و یکتای IRI است؛ کلید هویت با پیوند نمایش یکی نیست."
+    },
+    {
+      "id": "SRC-W3C-XML",
+      "title": "W3C XML",
+      "url": "https://www.w3.org/TR/xml/",
+      "section": "§2.1: Well-Formed XML Documents",
+      "versionOrDate": "XML 1.0 Fifth Edition",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "وجود یک عنصر ریشه و تودرتویی درست برچسب‌ها از شروط خوش‌ساختی‌اند؛ این شروط، درستی مقدار یا مجاز بودن ورودی را اثبات نمی‌کنند."
+    },
+    {
+      "id": "SRC-RFC-4180",
+      "title": "CSV Format RFC 4180",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180.html",
+      "section": "CSV quoting, records and embedded line breaks",
+      "versionOrDate": "RFC 4180 §2 / Informational",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نقل‌قول، دوتاکردن نقل‌قول و شکست سطر در فیلد بررسی شدند؛ ایمنی فرمول صفحه‌گسترده مسئله‌ای جداست."
+    },
+    {
+      "id": "SRC-OWASP-CSV",
+      "title": "OWASP CSV Injection",
+      "url": "https://owasp.org/www-community/attacks/CSV_Injection",
+      "section": "Spreadsheet export: limits of sanitization strategies",
+      "versionOrDate": "OWASP / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "یک شیوهٔ پاک‌سازی برای همهٔ مصرف‌کننده‌ها تضمین نمی‌دهد. فرمت تبادل ماشینی و خروجی مخصوص ابزار نمایش را جدا آزمایش می‌کنیم."
+    },
+    {
+      "id": "SRC-OTEL",
+      "title": "OpenTelemetry JS",
+      "url": "https://opentelemetry.io/docs/languages/js/instrumentation/",
+      "section": "JavaScript instrumentation: startActiveSpan and span lifetime",
+      "versionOrDate": "OpenTelemetry JS docs / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "قرار دادن محدودهٔ فعال با پایان دادن به آن متفاوت است؛ زمان پایان باید در تمام مسیرها ثبت شود. نمونهٔ محلی شاهد تحویل به سامانهٔ جمع‌آوری نیست."
+    },
+    {
+      "id": "SRC-JS-BASICS",
+      "title": "JavaScript: Grammar and types",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+      "section": "Literals, declarations and converting strings to numbers",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "عدد و نمایش متنی آن دو نوع متفاوت‌اند. قبل از محاسبه، تبدیل را صریح و نتیجه و دامنهٔ مجاز را جدا بررسی کن."
+    },
+    {
+      "id": "SRC-JS-CONTROL",
+      "title": "JavaScript: Control flow",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+      "section": "Conditional statements: falsy values",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "آزمون شرطی می‌تواند صفر و رشتهٔ خالی را نیز نادرست بگیرد. این ویژگی برای تشخیص نبودن یک فیلد کافی نیست."
+    },
+    {
+      "id": "SRC-JS-FUNCTIONS",
+      "title": "JavaScript: Functions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+      "section": "Nested functions, scope and closures",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تابع درونی به دامنهٔ بیرونی دسترسی دارد. نگهداری آن تابع می‌تواند دسترسی به متغیرهای همان فراخوانی را پس از بازگشت حفظ کند."
+    },
+    {
+      "id": "SRC-JS-OBJECTS",
+      "title": "JavaScript: Working with objects",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+      "section": "Enumerating own and inherited properties",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "کلیدهای خود شیء را از ویژگی‌های ارث‌رسیده جدا کن. انتخاب روش پیمایش تعیین می‌کند چه چیزی وارد ردیف خروجی شود."
+    },
+    {
+      "id": "SRC-JS-ITERATION",
+      "title": "JavaScript: Iterators and generators",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators",
+      "section": "Iterators: next, value and done",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "به جای نادرستی مقدار، پرچم پایان تکرار را بخوان؛ مقدار صفر هم می‌تواند عضو معتبر دنباله باشد."
+    },
+    {
+      "id": "SRC-TS-TYPES",
+      "title": "TypeScript: Everyday Types",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "section": "Type assertions and runtime checking",
+      "versionOrDate": "TypeScript Handbook / compiler 5.9.3",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تغییر نوع با as هنگام کامپایل حذف می‌شود و داده را تبدیل یا اعتبارسنجی نمی‌کند."
+    },
+    {
+      "id": "SRC-TS-GENERICS",
+      "title": "TypeScript: Generics",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      "section": "Generic constraints and type parameters",
+      "versionOrDate": "TypeScript Handbook / compiler 5.9.3",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "قید نوع فقط عملیات توجیه‌شده برای همهٔ ورودی‌های مطابق قید را ممکن می‌کند؛ خروجی باید رابطهٔ نوعی اعلام‌شده را حفظ کند."
+    },
+    {
+      "id": "SRC-TS-CHECK",
+      "title": "TypeScript: noEmit",
+      "url": "https://www.typescriptlang.org/tsconfig/noEmit.html",
+      "section": "TSConfig Reference: noEmit",
+      "versionOrDate": "TypeScript Handbook / compiler 5.9.3",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "می‌توان بدون نوشتن جاوااسکریپت و فایل‌های جانبی بررسی نوع را اجرا کرد. اجرای نمونه با tsx به‌تنهایی این بررسی نیست."
+    },
+    {
+      "id": "SRC-NODE-FS",
+      "title": "Node.js file system",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/fs.html",
+      "section": "fsPromises.writeFile: concurrent writes",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "فراخوانی‌های تکراری روی فایل یکسان را بدون انتظار پایان قبلی هم‌زمان نکن. پایان موفق نوشتن را هم با دوام پس از قطع برق یکی نگیر."
+    },
+    {
+      "id": "SRC-NODE-STREAM",
+      "title": "Node.js streams",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/stream.html",
+      "section": "Buffering: highWaterMark, write and drain",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "آستانهٔ بافر حد قطعی حافظه نیست. توقف تولیدکننده هنگام اعلام فشار را جدا از کنترل اندازهٔ رکورد و مجموع بایت‌های در پرواز بررسی کن."
+    },
+    {
+      "id": "SRC-NODE-WORKERS",
+      "title": "Node.js worker threads",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/worker_threads.html",
+      "section": "Use of workers for CPU-intensive JavaScript",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ورکر برای جابه‌جا کردن کار محاسباتی مناسب است؛ افزودن ورکر برای انتظار ورودی و خروجی به خودی خود افزایش کارایی را ثابت نمی‌کند."
+    },
+    {
+      "id": "SRC-NODE-PROCESS",
+      "title": "Node.js process",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/process.html",
+      "section": "process.memoryUsage and process.memoryUsage.rss",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "حافظهٔ مقیم فرایند را با حافظهٔ هیپ جاوااسکریپت یکی نگیر. روند تغییر چند شمارنده را در بار کنترل‌شده مقایسه کن."
+    },
+    {
+      "id": "SRC-NODE-HTTP",
+      "title": "Node.js HTTP",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/http.html",
+      "section": "server.close and server.closeIdleConnections",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "پایان دادن به دریافت اتصال تازه، بستن اتصال بیکار و رسیدگی به درخواست فعال سه رفتار قابل تفکیک‌اند. مرجع اینجا برای سرور HTTP است."
+    },
+    {
+      "id": "SRC-NODE-TIMERS",
+      "title": "Node.js timers",
+      "url": "https://nodejs.org/download/release/v24.13.0/docs/api/timers.html",
+      "section": "setTimeout: delay range, truncation and timing guarantees",
+      "versionOrDate": "Node.js 24.13.0",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تأخیر بزرگ‌تر از ۲۱۴۷۴۸۳۶۴۷ یا کوچک‌تر از یک یا NaN به یک میلی‌ثانیه تنظیم می‌شود؛ تایمر تضمین زمان اجرای دقیق نمی‌دهد."
+    },
+    {
+      "id": "SRC-NPM-CI",
+      "title": "npm ci",
+      "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+      "section": "Requirements and differences from npm install",
+      "versionOrDate": "npm CLI 11 / local 11.6.2",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نصب تمیز به فایل قفل سازگار نیاز دارد، وابستگی‌های موجود پوشهٔ پروژه را پیش از نصب پاک می‌کند و فایل قفل را اصلاح نمی‌کند؛ تمرین فقط در نسخهٔ جدا انجام می‌شود."
+    },
+    {
+      "id": "SRC-RFC-8446",
+      "title": "TLS 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "section": "§1: authentication, confidentiality and integrity",
+      "versionOrDate": "RFC 8446",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ویژگی‌های کانال امن با اجازهٔ برداشت و صحت معنایی داده یکی نیستند. از این مرجع دربارهٔ نسخهٔ مذاکره‌شده در یک اجرای معین نتیجه نمی‌گیریم."
+    },
+    {
+      "id": "SRC-ORIGIN",
+      "title": "MDN: Same-origin policy",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy",
+      "section": "Definition of an origin",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "برای نشانی‌های معمول وب، طرح، میزبان و درگاه را پس از تفسیر مقایسه کن؛ مسیر بخشی از مبدأ نیست. سیاست مرورگر مجوز استفاده از داده نمی‌دهد."
+    },
+    {
+      "id": "SRC-PW-CONTEXT",
+      "title": "Playwright: Isolation",
+      "url": "https://playwright.dev/docs/browser-contexts",
+      "section": "Test isolation with browser contexts",
+      "versionOrDate": "Playwright guide / local 1.66.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "محیط مجزای هر آزمون، وابستگی به ترتیب آزمون‌های دیگر را کاهش می‌دهد. این کار مرز امنیتی سیستم‌عامل یا مجوز جدا ایجاد نمی‌کند."
+    },
+    {
+      "id": "SRC-PW-ACTION",
+      "title": "Playwright: Actionability",
+      "url": "https://playwright.dev/docs/actionability",
+      "section": "Actions and required checks",
+      "versionOrDate": "Playwright guide / local 1.66.1",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "آزمون‌های لازم پیش از کلیک با خواندن داده فرق دارند. آماده بودن دکمه به معنی کامل شدن دادهٔ تجاری پس از کلیک نیست."
+    },
+    {
+      "id": "SRC-QUEUE",
+      "title": "RabbitMQ: Reliability",
+      "url": "https://www.rabbitmq.com/docs/reliability",
+      "section": "Deliveries, redelivery and idempotent consumers",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تحویل تکراری ممکن است؛ گیرنده باید بتواند اثر تکرار را مهار کند. تأیید دریافت به‌تنهایی تراکنش مشترک بین صف و مخزن نمی‌سازد."
+    },
+    {
+      "id": "SRC-OUTBOX",
+      "title": "AWS: Transactional outbox",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "section": "Dual writes, rollback and duplicate events",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "ثبت اثر و قصد ارسال در یک تراکنش، شکاف دو نوشتن را کوچک می‌کند. ناشر می‌تواند دوباره بفرستد و گیرنده به کنترل تکرار نیاز دارد."
+    },
+    {
+      "id": "SRC-ETCD",
+      "title": "etcd API",
+      "url": "https://etcd.io/docs/v3.6/learning/api/",
+      "section": "Lease API: grant, keepalive, expiration and attached keys",
+      "versionOrDate": "etcd 3.6",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "اجاره با انقضا یا ابطال از دست می‌رود و کلید پیوست حذف می‌شود؛ به این اتکا نمی‌توان فرض کرد فرایند قدیمی دیگر هرگز به مقصد دیگری نمی‌نویسد."
+    },
+    {
+      "id": "SRC-DWBP",
+      "title": "Data on the Web Best Practices",
+      "url": "https://www.w3.org/TR/dwbp/",
+      "section": "Best Practices 7 and 8: version indicator and version history",
+      "versionOrDate": "W3C Recommendation 2017",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "برچسب نسخه و سابقهٔ تغییر دو شاهد متفاوت‌اند؛ نسخه، زمان برداشت و نسخهٔ تبدیل را با هم اشتباه نگیر."
+    },
+    {
+      "id": "SRC-PRIVACY",
+      "title": "W3C Privacy Principles",
+      "url": "https://www.w3.org/TR/privacy-principles/",
+      "section": "Data minimization and purpose limitation",
+      "versionOrDate": "W3C / 2026-12-25",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "فیلد و مدت نگه‌داری را به هدف مشخص محدود کن. این اصل طراحی جای تشخیص حقوقی وضعیت یک مجموعهٔ داده را نمی‌گیرد."
+    },
+    {
+      "id": "SRC-RETRY",
+      "title": "Amazon Builders’ Library",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "section": "Retries, idempotency, backoff and jitter",
+      "versionOrDate": "مستندات زنده، ۲۰۲۶/۱۲/۲۵",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "پیش از تکرار، بی‌خطری اثر و بودجهٔ کل را بسنج. پراکندن زمان انتظار تضمین‌کنندهٔ ظرفیت یا مجوز درخواست بیشتر نیست."
+    },
+    {
+      "id": "SRC-SRE-MONITOR",
+      "title": "Google SRE: Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "section": "Four golden signals",
+      "versionOrDate": "Google SRE Book, chapter 6",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "تأخیر، ترافیک، خطا و اشباع را کنار هم ببین. برای دادهٔ استخراجی باید صحت و پوشش را هم مستقل اندازه گرفت."
+    },
+    {
+      "id": "SRC-SRE-SLO",
+      "title": "Google SRE Workbook: Alerting on SLOs",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "section": "Error budget and burn rate",
+      "versionOrDate": "Google SRE Workbook, chapter 5",
+      "checkedAt": "2026-12-25",
+      "status": "verified",
+      "notes": "نرخ مصرف بودجه نسبت نرخ خطای فعلی به سهم خطای مجاز است. پیش‌بینی زمان اتمام بودجه به فرض حجم و نرخ خطا بستگی دارد."
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+[
+  {
+    "id": "L-discovery-protocols",
+    "lead": "هر نشانی تازه یک مجوز برای دریافت نیست؛ هر راهنمای تازه هم تضمین کامل بودن داده نیست.",
+    "sections": [
+      {
+        "title": "کشف را به قرارداد مسئله وصل کن",
+        "body": "در این درس چهار ورودی ساختگی و محلی داریم: فایل robots، نقشهٔ سایت XML، خوراک انتشار و پیوندهای صفحه. هدف، ساختن مجموعه‌ای قابل بازبینی از نشانی‌های نامزد است؛ نه دریافت بی‌مرز هر نشانی پیدا شده. برای هر نامزد باید بگوییم از چه مدرکی آمده، به کدام مبدأ تعلق دارد، آیا در محدودهٔ مسئله است، چه زمانی دیده شده و با چه دلیلی پذیرفته یا کنار گذاشته شده است. یک نشانی در نقشه ممکن است دیگر پاسخ ندهد؛ خوراک ممکن است یک نوشته را چند بار معرفی کند؛ پیوند صفحه می‌تواند به میزبان دیگری برود. پس «کشف شد»، «در محدوده است»، «مجوز بررسی دارد» و «داده‌اش دریافت شد» حالت‌های جدا هستند.\n\nپیش از شروع، برگهٔ محدوده را پر کن: طرح نشانی مجاز، میزبان و درگاه، مسیرهای موضوعی، سقف تعداد، زمان پایان، روش دریافت مجاز و صاحب تصمیم برای ابهام. از درس‌های قبلی سیاست مجوز و HTTP، کشف frontier و خواندن عنصرهای تو‌در‌تو را به کار می‌بری. اگر یکی از این شرط‌ها خالی است، برنامه نباید آن را با حدس پر کند. robots راهنمای رفتار خزنده است و به‌تنهایی اجازهٔ حقوقی یا سازمانی صادر نمی‌کند؛ sitemap و feed نیز تنها مدرک کشف‌اند، نه گواهی صحت یا مجوز.\n\nیک کاغذ را به «شاهد»، «کلید دریافت»، «تصمیم» و «نتیجهٔ دریافت» تقسیم کن. شاهد یک بار معرفی است؛ کلید دریافت وسیله‌ای برای پرهیز از درخواست تکراری است. حتی در نمونه‌ای که دریافت مجاز است، ساختن نامزد و انجام دادن دریافت دو کار جدا هستند. همهٔ قطعه‌های این درس فقط رشته‌ها و صف‌های محلی را می‌خوانند. نشانی‌های نمونه برای ساخت و مقایسه‌اند، نه اتصال.",
+        "table": {
+          "caption": "برای یک نشانی چند چیز مختلف را می‌شماریم؟",
+          "columns": [
+            "ورودی",
+            "واحد شمارش",
+            "آیا به خودی خود دریافت انجام شده؟"
+          ],
+          "rows": [
+            [
+              "پیوند یک نقشه در نمایه",
+              "یک سند کنترل",
+              "خیر"
+            ],
+            [
+              "یک صفحه در دو نقشه",
+              "دو معرفی، بالقوه یک کلید دریافت",
+              "خیر"
+            ],
+            [
+              "دو مشاهده از یک مدخل",
+              "دو شاهد زمانی، یک شناسه در خوراک",
+              "خیر"
+            ],
+            [
+              "پاسخ محدودیت",
+              "یک تلاش، بدون محتوای پذیرفته",
+              "بله، در مدل زمان‌بندی"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "robots.txt را طبق REP بخوان؛ از آن مجوز نساز",
+        "body": "RFC 9309 قواعد Robots Exclusion Protocol را تعریف می‌کند. گروه‌های User-agent را جدا بخوان؛ قاعده‌های تمام گروه‌های منطبق بر نام عامل را ترکیب کن و فقط در نبود چنین گروهی به گروه عمومی برگرد. سپس قواعد Allow و Disallow مجموعهٔ انتخابی را برای مسیر درخواست ارزیابی کن. تطبیق مسیر از جست‌وجوی سادهٔ متن دقیق‌تر است: طول بخش مطابق اهمیت دارد و در قواعد هم‌ارز استاندارد تقدم Allow را توصیه می‌کند؛ در مدل کاغذی این درس آن را اعمال می‌کنیم. ستاره و علامت پایان هم می‌توانند معنا داشته باشند. مسیر را با قواعد encoding همان پروتکل بررسی کن؛ decode کردن همهٔ نویسه‌ها پیش از تطبیق ممکن است مسیر دیگری بسازد. نتیجه را با عامل کاربر، مسیر، قاعدهٔ برنده و نسخهٔ فایل ثبت کن.\n\nمحدودهٔ فایل به scheme، میزبان و درگاه همان مبدأ مربوط است؛ robots یک میزبان دیگر را برای ما تعیین نمی‌کند. وضعیت دریافت robots نیز مهم است: پاسخ موفق را می‌خوانیم؛ در RFC پاسخ‌های 4xx به‌عنوان unavailable از وضعیت دسترس‌ناپذیری با 5xx یا خطای شبکه جدا شده‌اند. جمع‌کننده نباید این تمایز را بی‌صدا به اجازهٔ قطعی تبدیل کند؛ سیاست محافظه‌کارانهٔ پروژه، مجوز مستقل و راهنمای عملیاتی تیم را هم اعمال می‌کند. برای خطای شبکه یا ۵xx، مبنای اولیهٔ RFC منع کامل است؛ در این تمرین هیچ استثنای بلندمدت یا نسخهٔ ذخیره‌شده‌ای به کار نمی‌بریم. برای حالت مبهم نیز توقف و بازبینی داریم. پاسخ ۴۲۹ را چراغ سبز تلقی نمی‌کنیم. در اجرای واقعی وضعیت دریافت، تغییر مسیر، منشأ تصمیم و تازگی نسخه باید جدا ثبت شوند.\n\nاین فایل کنترل دسترسی نیست. حتی اگر مسیر در robots ممنوع نشده باشد، ممکن است قرارداد، مجوز مالک، قانون، حریم خصوصی یا محدودهٔ پروژه اجازهٔ دریافت ندهد. اگر دسترسی مجاز نیست، مخفی کردن عامل کاربر، چرخاندن IP، استفاده از حساب دیگر یا دور زدن CAPTCHA راه‌حل نیست؛ کار را متوقف کن و از مسئول مجاز مسیر درست را بپرس.\n\nتابع پایین parser راهنمای خزنده نیست. نتیجهٔ راهنما و نامه را جدا به آن می‌دهیم تا تصمیم نهایی روشن باشد. طبق کارت، عامل آموزشی فقط دو مسیر a و private/b را می‌تواند بخواند؛ قاعدهٔ خاص‌تر مسیر private را رد می‌کند، و c با وجود پذیرش راهنما نامه ندارد. هیچ نتیجه‌ای به معنی شروع فوری نیست.",
+        "code": "import assert from 'node:assert/strict';\nconst origin = 'http://127.0.0.1:4173';\nconst permission = new Set(['/catalog/a', '/catalog/private/b']);\nfunction decide(raw, rep) {\n  let url;\n  try { url = new URL(raw, origin); } catch { return 'invalid'; }\n  if (url.origin !== origin || url.username || url.password || !url.pathname.startsWith('/catalog/')) return 'outside';\n  if (!permission.has(url.pathname) || url.search) return 'no-permission';\n  if (rep === 'disallow') return 'robots';\n  if (rep !== 'allow') return 'review';\n  return 'eligible';\n}\nconst cases = [\n  ['/catalog/a', 'allow', 'eligible'], ['/catalog/private/b', 'disallow', 'robots'],\n  ['/catalog/c', 'allow', 'no-permission'], ['/catalog/a', 'unknown', 'review'],\n  ['/catalog/../other', 'allow', 'outside'], ['https://outside.invalid/catalog/a', 'allow', 'outside']\n];\nfor (const [raw, rep, expected] of cases) {\n  const result = decide(raw, rep);\n  assert.equal(result, expected);\n  console.log(result);\n}",
+        "output": "eligible\nrobots\nno-permission\nreview\noutside\noutside",
+        "run": true,
+        "checkpoint": {
+          "task": "اگر در تصمیم چهارم به جای `unknown` مقدار `allow` بگذاریم، چه فرض تازه‌ای وارد شده است؟",
+          "answer": "نتیجهٔ نامعلوم را بی‌شاهد اجازه فرض کرده‌ایم. اول باید روشن شود فایل کدام مبدأ و کدام نسخه برای همین عامل خوانده شده است. وجود نامه برای a به تنهایی مجهول بودن راهنما را جبران نمی‌کند."
+        }
+      },
+      {
+        "title": "sitemap و sitemap index را با بودجه پردازش کن",
+        "body": "در نقشهٔ استاندارد XML، urlset مجموعه‌ای از ورودی‌های url دارد و هر loc یک نشانی معرفی می‌کند. sitemapindex به‌جای صفحه، نشانی نقشه‌های دیگر را فهرست می‌کند. این دو نوع را جدا نگه دار: ابتدا index را در محدوده بخوان، سپس هر نقشهٔ فرزند را با سقف اندازه، تعداد و عمق بررسی کن. فضای نام XML، موجودیت‌ها، سند ناقص و نشانی نامعتبر را به parser بسپار و برای خطا مسیر قرنطینه یا گزارش داشته باش. سقف‌های پروتکل نقشه برای تعداد ورودی و اندازهٔ فایل بخشی از ورودی نامطمئن‌اند؛ آن‌ها مجوز تخصیص بی‌نهایت حافظه نیستند.\n\nهر loc را با پایهٔ درست به URL تبدیل کن، سپس scheme، میزبان، درگاه، اعتبار نشانی و مسیر مجاز را بررسی کن. محل قرارگیری فایل می‌تواند دامنهٔ نشانی‌هایی را که در آن مجاز به معرفی هستند محدود کند؛ قواعد محل فایل و دامنه را نادیده نگیر. فایل فشرده را هم با سقف حجم بازشده بخوان تا از ورودی فشردهٔ غیرعادی محافظت شود. موارد تکراری را با کلید دریافت کنترل‌شده ادغام کن، اما منشأ هر معرفی را حفظ کن.\n\nمقدار اختیاری lastmod نشانه است؛ ثابت نمی‌کند محتوا حتماً تغییر کرده یا نکرده و تاریخ نامعتبر را نباید به زمان فعلی تبدیل کرد. نقشه می‌تواند قدیمی یا ناقص باشد. 200 بودن خود نقشه، پاسخ موفق همهٔ صفحات یا کامل بودن مجموعه را ثابت نمی‌کند. sitemap را کنار feed و پیوندهای صفحه به‌عنوان سه شاهد مستقل نگه دار؛ اختلاف را گزارش کن و هیچ منبعی را بی‌دلیل حقیقت نهایی ننام.\n\nیادآوری XML پیش از خواندن: یک سند با یک عنصر ریشه آغاز و تمام می‌شود؛ فرزندان درون آن قرار می‌گیرند. نوشتن نام دقیق برچسب و بستن آن مهم است. `xmlns` فضای نام پیش‌فرض را در این نمونه مشخص می‌کند. یک نمایهٔ محلی ساختگی و دو نقشهٔ هم‌مبدأ داریم. کتابخانهٔ Cheerio را این بار با حالت XML به کار می‌بریم. فایل‌ها خودمان ساخته‌ایم، فضای نامِ بدون پیشوند و مسیرها ثابت‌اند و فقط یک سطح را می‌خوانیم. این انتخابگرها نه اعتبارسنج کامل XML هستند نه راهی برای پردازش هر فایل ناشناس. در تولید، پیش از پردازش باید خوانندهٔ مناسب، منع حل منابع بیرونی، سقف خواندن و بازشدن فشرده، زمان و صحت سند را جدا اعمال کرد.",
+        "code": "import { load } from 'cheerio';\nimport assert from 'node:assert/strict';\nconst origin = 'http://127.0.0.1:4173';\nconst namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';\nconst entry = (tag, path) => '<' + tag + '><loc>' + origin + path + '</loc></' + tag + '>';\nconst wrap = (name, items) => '<' + name + ' xmlns=\"' + namespace + '\">' + items.join('') + '</' + name + '>';\nconst index = wrap('sitemapindex', [entry('sitemap', '/spring.xml'), entry('sitemap', '/summer.xml')]);\nconst maps = new Map([\n  [origin + '/spring.xml', wrap('urlset', [entry('url', '/catalog/a'), entry('url', '/catalog/private/b')])],\n  [origin + '/summer.xml', wrap('urlset', [entry('url', '/catalog/a')])]\n]);\nfunction locations(xml, root, child, limit) {\n  if (typeof xml !== 'string' || Buffer.byteLength(xml) > 2048) throw Error('input');\n  const select = load(xml, { xml: true });\n  const top = select.root().children();\n  if (top.length !== 1 || !top.is(root) || top.attr('xmlns') !== namespace) throw Error('root');\n  const rows = top.children(child);\n  if (rows.length > limit || top.children().length !== rows.length) throw Error('rows');\n  return rows.toArray().map(element => {\n    const loc = select(element).children('loc');\n    if (loc.length !== 1 || loc.children().length) throw Error('loc');\n    const url = new URL(loc.text().trim());\n    if (url.origin !== origin || url.username || url.password) throw Error('origin');\n    return url.href;\n  });\n}\nconst documents = locations(index, 'sitemapindex', 'sitemap', 2);\nconst evidence = [];\nfor (const document of documents) {\n  for (const href of locations(maps.get(document), 'urlset', 'url', 4)) {\n    evidence.push({ document, href });\n  }\n}\nassert.throws(() => locations(index, 'urlset', 'url', 2), /root/);\nassert.throws(() => locations(index, 'sitemapindex', 'sitemap', 1), /rows/);\nconsole.log('maps', documents.length, 'raw', evidence.length);\nconsole.log('distinct', new Set(evidence.map(row => row.href)).size);\nconsole.log('a', evidence.filter(row => row.href === origin + '/catalog/a').length);",
+        "output": "maps 2 raw 3\ndistinct 2\na 2",
+        "run": true,
+        "checkpoint": {
+          "task": "چرا «دو نقشه، دو نامزد متمایز» به معنی تأیید دریافت دو صفحه نیست؟",
+          "answer": "نامزد a دو بار معرفی شده و private/b تنها یک بار. پس از تصمیم مجوز و راهنما، b کنار می‌رود. حتی برای a هنوز تنها دو معرفی و صفر شاهد دریافت صفحه داریم."
+        }
+      },
+      {
+        "title": "RSS و Atom: شناسه، تازگی و تکرار",
+        "body": "RSS و Atom خوراک‌های انتشارند، اما قرارداد یکسان ندارند. در Atom هر entry یک id پایدار و updated دارد؛ published اگر عرضه شود زمان انتشار را نشان می‌دهد. در RSS 2.0، `guid` و `pubDate` اختیاری‌اند؛ اولی شناسهٔ مورد و دومی تاریخ انتشار است؛ زمان آخرین ویرایش قابل اتکا در همهٔ خوراک‌ها وجود ندارد. این زمان‌ها را با قالب و منطقهٔ زمانی خودشان parse کن و مقدار خام را برای ممیزی نگه دار. رشتهٔ تاریخ خراب، نبود تاریخ و تاریخ آینده سه وضعیت جدا هستند؛ هیچ‌کدام را به زمان دریافت امروز بدل نکن.\n\nبرای dedupe، شناسهٔ صریح خوراک معمولاً از عنوان و تاریخ بهتر است، اما آن را در فضای منبع خودش تفسیر کن: یک GUID ممکن است فقط در همان feed یکتا باشد. در نبود شناسه، URL پایدار مقصد یا ترکیب مستندشده‌ای از کلیدهای معنایی می‌تواند fallback باشد؛ عنوان مشابه دو نوشته را یکی نکن. اگر یک شناسه با عنوان یا مقصد تازه می‌آید، تغییر احتمالی را ثبت کن، نه این‌که رکورد قبلی را بی‌ردپا بازنویسی کنی. اگر RSS و Atom به URL یکسان اشاره کردند ولی شناسه‌های متفاوت دارند، رابطه را برای بازبینی نگه دار.\n\nخوراک فقط آنچه ناشر عرضه کرده نشان می‌دهد؛ سقف تعداد آیتم، تأخیر انتشار یا فیلتر انتخابی می‌تواند آرشیو را ناقص کند. برای هر اجرا تعداد آیتم خام، شناسهٔ یکتا، تازه، تغییرکرده، نامعتبر و قدیمی‌ترین/تازه‌ترین زمان معتبر را گزارش کن. خوراک خالی پس از خطای parse به معنی «هیچ مطلبی منتشر نشده» نیست.\n\nدر آزمایش فقط قطعه‌های از پیش جداشدهٔ `entry` و `item` داریم، نه دو خوراک کامل. شناسهٔ Atom را از پیوند وب و `updated` را از زمان مشاهده جدا بخوان. برای RSS نمونه، `isPermaLink=\"false\"` صریحاً می‌گوید رشتهٔ GUID را نشانی فرض نکن. بدون این صفت، پیش‌فرض RSS 2.0 دربارهٔ پیوند متفاوت است. سیاست درس برای نداشتن GUID، توقف ادغام خودکار و بررسی شاهدهای دیگر است. این تصمیم، اختیاری بودن فیلد را در استاندارد تغییر نمی‌دهد. مقایسهٔ رشته‌ای زمان دارای منطقه‌های مختلف گمراه‌کننده است؛ نمونهٔ عددی زیر فقط دو قالب زمانیِ معتبر از پیش تعیین‌شده را مقایسه می‌کند.",
+        "code": "import { load } from 'cheerio';\nimport assert from 'node:assert/strict';\nconst common = 'http://127.0.0.1:4173/catalog/a';\nconst atom = stamp => '<entry xmlns=\"http://www.w3.org/2005/Atom\">' +\n  '<id>urn:fixture:entry-1</id><title>کلاس</title><updated>' + stamp + '</updated>' +\n  '<author><name>Lab</name></author><link rel=\"alternate\" href=\"' + common + '\"/></entry>';\nconst observations = [];\nfor (const raw of [atom('2026-04-03T10:00:00+03:30'), atom('2026-04-03T07:00:00Z')]) {\n  const select = load(raw, { xml: true });\n  const entry = select('entry');\n  const id = entry.children('id').text();\n  const stamp = entry.children('updated').text();\n  const href = entry.children('link[rel=\"alternate\"]').attr('href');\n  assert.equal(entry.children('id').length, 1);\n  assert.equal(entry.children('updated').length, 1);\n  assert.ok(id && href && Number.isFinite(Date.parse(stamp)));\n  observations.push({ feed: 'atom', id, stamp, time: Date.parse(stamp), href });\n}\nconst rss = load('<item><title>کلاس</title><guid isPermaLink=\"false\">old-1</guid><link>' + common + '</link></item>', { xml: true });\nconst guid = rss('item > guid');\nassert.equal(guid.attr('isPermaLink'), 'false');\nobservations.push({ feed: 'rss', id: guid.text(), href: rss('item > link').text(), time: null });\nconst groups = new Map();\nfor (const item of observations) {\n  const key = JSON.stringify([item.feed, item.id]);\n  if (!groups.has(key)) groups.set(key, []);\n  groups.get(key).push(item);\n}\nconst versions = groups.get(JSON.stringify(['atom', 'urn:fixture:entry-1']));\nconst latest = versions.reduce((prior, next) => next.time > prior.time ? next : prior);\nassert.equal(latest.stamp, '2026-04-03T07:00:00Z');\nconsole.log('observations', observations.length, 'identities', groups.size);\nconsole.log(latest.stamp, 'URLs', new Set(observations.map(row => row.href)).size);",
+        "output": "observations 3 identities 2\n2026-04-03T07:00:00Z URLs 1",
+        "run": true,
+        "checkpoint": {
+          "task": "چرا `10:00` در این تمرین نسخهٔ قدیمی‌تر است؟",
+          "answer": "ساعت ۱۰ با اختلاف مثبت سه ساعت و نیم، برابر ۰۶:۳۰ به زمان هماهنگ جهانی است. ۰۷:۰۰ همان روز نیم ساعت بعد است. زمان خام و منطقه را نگه می‌داریم و مقایسه را بر مبنای لحظهٔ یکسان انجام می‌دهیم."
+        }
+      },
+      {
+        "title": "پیوندها را درست حل و با هویت دریافت یکی کن",
+        "body": "پیوند نسبی را با URL پایهٔ معتبر همان صفحه resolve کن؛ متن ../next به‌تنهایی URL کامل نیست. سپس مؤلفه‌های scheme، hostname، port، pathname، query و fragment را جدا بررسی کن. نام میزبان را با تطبیق رشته‌ای خام نسنج؛ مرز دامنه باید دقیق باشد تا example.test.evil.test به جای example.test پذیرفته نشود. کاربر و گذرواژهٔ داخل URL را رد کن. مسیر خارج از scope، scheme غیر HTTP(S)، IP خصوصی یا loopback برای دریافت بیرونی و redirect به مقصد جدید را طبق کنترل امنیتی پروژه متوقف کن.\n\nfragment با # در درخواست HTTP فرستاده نمی‌شود، اما برنامهٔ تک‌صفحه‌ای ممکن است آن را برای نمایش سمت مرورگر معنا کند. پس حذف fragment از کل سامانه همیشه بی‌خطر نیست: کلید دریافت HTTP و کلید مسیر مرورگر دو هویت جدا می‌توانند داشته باشند. پارامترهای query را کورکورانه حذف یا مرتب نکن؛ ترتیب و تکرار پارامترها برای بعضی سرورها معنا دارد. فقط پارامترهای بی‌اثر را با سند یا fixture اثبات‌شده از کلید canonical کنار بگذار. percent-encoding را یک‌بار و با قاعدهٔ URL انجام بده، نه با decode و encode چندباره.\n\nبرای هر پیوند مقدار خام، URL پایه، URL حل‌شده، کلید canonical انتخابی و دلیل رد یا ادغام را ذخیره کن. این کار بازپخش و بررسی خطاهای normalization را ممکن می‌کند. کلید canonical تصمیم داده‌ای پروژه است؛ استاندارد URL هویت محتوایی سایت را تعیین نمی‌کند.\n\nرفتار پیوند نسبی را با یک جایگزینی دستی ببین: در پایهٔ `/catalog/page-1`، آخرین قطعه مانند نام سند است. `./item` به `/catalog/item` و `../item` به `/item` می‌رسد. دومی بیرون دامنهٔ مسیر است. در این قطعه فقط نامزد فنی می‌سازیم، نه حکم مجوز. وجود دو `id` را با `getAll` بررسی می‌کنیم؛ گرفتن فقط نخستین مقدار اطلاعات را از بین می‌برد.",
+        "code": "import assert from 'node:assert/strict';\nconst base = new URL('http://127.0.0.1:4173/catalog/page-1');\nfunction candidate(raw) {\n  const url = new URL(raw, base);\n  if (url.origin !== base.origin || url.username || url.password || !url.pathname.startsWith('/catalog/')) return null;\n  const resolved = url.href;\n  url.hash = '';\n  return { raw, resolved, key: url.href, ids: url.searchParams.getAll('id') };\n}\nconst accepted = candidate('./item?id=7&id=8#details');\nassert.deepEqual(accepted.ids, ['7', '8']);\nassert.equal(candidate('../item?id=7&id=8#details'), null);\nassert.equal(candidate('/catalog/../other'), null);\nassert.equal(candidate('https://outside.invalid/catalog/item'), null);\nconsole.log(accepted.resolved);\nconsole.log(accepted.key);\nconsole.log(accepted.ids.join(','));",
+        "output": "http://127.0.0.1:4173/catalog/item?id=7&id=8#details\nhttp://127.0.0.1:4173/catalog/item?id=7&id=8\n7,8",
+        "run": true
+      },
+      {
+        "title": "زمان‌بندی مؤدبانه برای هر مبدأ",
+        "body": "صف مشترک چند میزبان نباید به میزبان کند یا محدودشده فشار بیاورد. برای هر origin یا واحدی که صاحب منبع مشخص کرده، صف، سقف هم‌زمانی، حد شروع درخواست، زمان مکث و وضعیت خطا را جدا نگه دار. origin ترکیب scheme، میزبان و درگاه مؤثر است؛ اگر سهمیه در سطح حساب یا کلید API اعمال می‌شود، محدودیت آن حساب نیز باید کلید زمان‌بندی جداگانه داشته باشد. RFC 9309 مقدار crawl-delay را قاعدهٔ استاندارد الزامی تعریف نمی‌کند؛ افزونهٔ اختصاصی را فقط وقتی قرارداد یا سیاست منبع می‌گوید اعمال کن.\n\n429 یعنی محدودیت درخواست. Retry-After می‌تواند زمان یا فاصلهٔ پیشنهادی بدهد؛ آن را ثبت و زمان‌بندی را عقب ببر، نه این‌که با تکرار سریع فشار را بیشتر کنی. retry خطای موقت باید محدود، دارای backoff و jitter و زیر سقف بودجهٔ کل باشد. پاسخ 503، timeout، خطای شبکه و 404 یکسان نیستند. درخواست منقضی یا لغوشده نباید در صف retry بماند. اگر پنجرهٔ مجاز تمام شد، کار را متوقف و علت را گزارش کن.\n\nهم‌زمانی پایین به‌تنهایی رفتار مؤدبانه را تضمین نمی‌کند؛ نرخ شروع درخواست هم اهمیت دارد. limiter باید هر دو را کنترل کند. هنگام انتظار، کار قابل لغو باشد؛ پس از restart هم از زمان مجاز بعدی جلوتر نرو. هیچ‌کدام از این رفتارها را با چرخاندن IP، حساب یا user-agent برای گریز از محدودیت جایگزین نکن.\n\nدر ساعت ساختگیِ زیر، سهمیهٔ مبدأ اول با دومی مشترک نیست. حداقل فاصلهٔ آغازها یک ثانیه است و فقط یک درخواست باز برای هر مبدأ می‌پذیریم. پاسخ‌ها در این شبیه‌سازی سری و از پیش معلوم‌اند. مهلت شروع تا پیش از ثانیهٔ ۹ است. در زمان ۲ پاسخ محدودیت مبدأ نخست می‌رسد و وقفهٔ معتبر شش‌ثانیه‌ای دارد. زمان بعدی، بیشینهٔ سه قید «آخرین شروع به اضافهٔ فاصله»، «پایان کار باز» و «مهلت پاسخ» است. ساعت و شروع‌ها را نگه می‌داریم تا با بازسازی صف، فرصت زودتری نسازیم.",
+        "code": "import assert from 'node:assert/strict';\nconst next = new Map();\nconst attempts = new Map();\nfunction record(origin, start, end, status, delay = 0) {\n  if (start < (next.get(origin) ?? 0) || end < start || start >= 9) throw Error('window');\n  const count = attempts.get(origin) ?? 0;\n  if (count >= 3) throw Error('budget');\n  attempts.set(origin, count + 1);\n  next.set(origin, Math.max(start + 1, end + (status === 429 ? delay : 0)));\n}\nrecord('first', 0, 1, 200);\nrecord('first', 1, 2, 429, 6);\nrecord('second', 2, 3, 200);\nconst snapshot = JSON.stringify([...next]);\nconst restored = new Map(JSON.parse(snapshot));\nconsole.log('next', restored.get('first'), restored.get('second'));\nassert.throws(() => record('first', 7, 8, 200), /window/);\nrecord('first', 8, 9, 200);\nassert.throws(() => record('first', 9, 10, 200), /window/);\nconsole.log('attempts', attempts.get('first'), attempts.get('second'));",
+        "output": "next 8 3\nattempts 3 1",
+        "run": true,
+        "checkpoint": {
+          "task": "چرا برای بازگشت واقعی از توقف، ذخیرهٔ `next` در این برنامه به تنهایی کافی نیست؟",
+          "answer": "از روی زمان بعدی، تعداد تلاش‌های خرج‌شده، هویت کار باز، مهلت معتبر و وضعیت آخرین تحویل معلوم نمی‌شود. اینجا فقط خواندن دوبارهٔ زمان آزمایش شده است. زمان مطلق یا مرجع ساعت قابل بازسازی، شمارنده و وضعیت کار هم باید با هم بازیابی شوند."
+        }
+      },
+      {
+        "title": "شواهد ناقص و متناقض را صریح گزارش کن",
+        "body": "فرض کن sitemap نشانی /catalog/a را دارد، Atom برای آن شناسهٔ x می‌دهد، RSS شناسهٔ y و صفحهٔ فهرست پیوند به /catalog/a?edition=2 دارد. آیا یک مورد است یا دو مورد؟ تا وقتی قرارداد شناسه و پارامترها را بررسی نکرده‌ای، جواب «نامعلوم» است. هر منبع را جدا ثبت کن: مدرک، زمان دریافت، نسخه یا ETag در صورت وجود، وضعیت HTTP، خطای parse، شمار خام و شمار معتبر. بعد جدولی بساز که جفت‌های قطعی، احتمال تکرار و تعارض را جدا کند. اختلاف را با انتخاب دلخواه یک منبع پنهان نکن.\n\nگزارش کشف دست‌کم این حالت‌ها را لازم دارد: کامل طبق شرط توقف؛ محدودشده با بودجه؛ ناقص به علت پاسخ یا parse؛ متوقف به علت مجوز؛ و نامعلوم چون شاهد کافی وجود ندارد. lastmod یا updated قدیمی ممکن است ساعت اشتباه، حذف خوراک قدیمی یا ویرایش ناقص باشد. نبودن پیوند در sitemap اثبات حذف صفحه نیست. 404 ممکن است مقصد قدیمی باشد، اما اگر همان شناسه از feed آمده، اختلاف را نگه دار. خطای parse را به آرایهٔ خالی تبدیل نکن؛ وگرنه خطای برنامه شبیه مجموعهٔ خالی دیده می‌شود.\n\nشرط پایان را از پیش بنویس: صف ورودی تمام شده، کارهای در حال اجرا پایان یافته و هیچ منبع مجاز دیگری برای گسترش صف نداریم. اگر سقف یا خطا جلوی ادامه را گرفته، دلیل توقف را کنار شمارش‌ها ثبت کن. کامل بودن فقط نسبت به همین قرارداد و شواهد قابل ادعاست؛ نه نسبت به همهٔ اینترنت یا محتوایی که هیچ منبعی معرفی نکرده است.",
+        "table": {
+          "caption": "تصمیم را به نوع شاهد محدود کن",
+          "columns": [
+            "مشاهده",
+            "چه داریم؟",
+            "چه چیزی هنوز ثابت نیست؟"
+          ],
+          "rows": [
+            [
+              "دو خوراک و یک نشانی",
+              "دو منشأ کشف",
+              "یکسان بودن مدخل‌ها"
+            ],
+            [
+              "`lastmod` یکسان",
+              "تاریخ ادعایی نقشه",
+              "یکسان بودن محتوای پاسخ"
+            ],
+            [
+              "خوراک خوانده‌نشده",
+              "شکست پردازش",
+              "صفر بودن مدخل‌ها"
+            ],
+            [
+              "صف خالی با یک کار باز",
+              "نبود کار منتظر",
+              "پایان دریافت‌ها"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "کشف را روی fixture محلی با ردپای بازپخش‌پذیر آزمایش کن",
+        "body": "این مرحله جمع‌بندی یک نوبت است؛ فایل‌های کنترل و تکه‌های خوراک از قبل در اختیار ما هستند و خودشان جزو تلاش برای دریافت صفحه نیستند. مرجع نامزدها روی کاغذ تعیین شده است. در حافظه، معرفی‌های دو نقشه، Atom، RSS و پیوندها را کنار هم می‌گذاریم. نامهٔ همین تمرین مشخصاً دو نشانی a (بدون پارامتر و با ویرایش دوم) و private/x را می‌پذیرد، اما راهنمای خزنده private را رد می‌کند. بقیهٔ نشانی‌ها حتی اگر در همان مبدأ باشند حق ورود به صف را ندارند.\n\nکلید دریافت در این نمونه پس از حل مسیر و بررسی مبدأ با حذف فقط قطعهٔ پس از علامت شماره ساخته می‌شود. شمارش معرفی‌های مجاز از شمار نشانی‌های یکتا جداست. آزمون جمع را هم اجرا کن تا ردیف‌های ردشده بی‌ردپا گم نشوند. این روش فقط برای نامزدهای کوچک و از پیش ساختهٔ تمرین است و هیچ نشانی را دریافت نمی‌کند.",
+        "code": "import assert from 'node:assert/strict';\nconst base = new URL('http://127.0.0.1:4173/catalog/list');\nconst letter = new Set(['/catalog/a', '/catalog/a?edition=2', '/catalog/private/x']);\nconst inputs = [\n  ['spring', './a'], ['summer', './a'], ['summer', './private/x'],\n  ['atom-1', './a'], ['atom-2', './a'], ['rss', './a'],\n  ['link-1', './a#part'], ['link-2', './a?edition=2'], ['link-3', 'https://outside.invalid/catalog/x']\n];\nconst queue = new Map();\nconst rejected = [];\nfor (const [source, raw] of inputs) {\n  const url = new URL(raw, base);\n  const scoped = url.origin === base.origin && !url.username && !url.password && url.pathname.startsWith('/catalog/');\n  const allowed = letter.has(url.pathname + url.search);\n  const rep = !url.pathname.startsWith('/catalog/private/');\n  if (!scoped || !allowed || !rep) {\n    rejected.push([source, !scoped ? 'scope' : !allowed ? 'authority' : 'robots']);\n    continue;\n  }\n  url.hash = '';\n  if (!queue.has(url.href)) queue.set(url.href, []);\n  queue.get(url.href).push({ source, raw });\n}\nconst counts = [...queue.values()].map(rows => rows.length);\nassert.deepEqual(counts, [6, 1]);\nassert.equal(counts.reduce((sum, size) => sum + size, 0) + rejected.length, inputs.length);\nconsole.log('raw', inputs.length, 'keys', queue.size, 'evidence', counts.join(','));\nconsole.log(JSON.stringify(rejected));",
+        "output": "raw 9 keys 2 evidence 6,1\n[[\"summer\",\"robots\"],[\"link-3\",\"scope\"]]",
+        "run": true
+      }
+    ],
+    "exercise": "برگهٔ نهایی بخش قبل را بدون نگاه به خروجی بازسازی کن. دو نقشهٔ آماده، هر کدام یک بار a و فقط نقشهٔ دوم یک بار private/x را معرفی کرده‌اند. دو مشاهده از یک شناسهٔ Atom در ۰۶:۳۰ و ۰۷:۰۰ به زمان جهانی و یک شناسهٔ RSS جدا هر سه به a اشاره دارند. سه پیوند هم a با `#part`، ویرایش ۲ با `?edition=2` و نشانی بیرونی‌اند. پوشهٔ مجاز `/catalog/` در همین مبدأ است؛ نامهٔ مالک هر سه مسیر درونی را تأیید می‌کند اما راهنما بخش خصوصی را نمی‌پذیرد. یک بررسی باز برای رابطهٔ احتمالی شناسه‌های دو خوراک ثبت کن.\n\n«معرفی خام» یعنی هر اشارهٔ مستقیم به صفحه، نه خود فایل نقشه. پیش و پس از اعمال مرز مسیر، مجوز، راهنما و ادغام کلید HTTP بشمار. اولین صفحه در صفر شروع می‌شود. دو دریافت نخست هر کدام یک ثانیه طول می‌کشند؛ حداقل فاصلهٔ آغازها یک ثانیه، سقف هم‌زمانی یک، سقف کل سه تلاش و مهلت شروع پیش از ثانیهٔ ۸ است. اولی ۲۰۰ معتبر، دومی ۴۲۹ با تأخیر ۵ ثانیه و تکرار مجازش ۲۰۰ معتبر است. اگر مهلت به «پیش از ۷» عوض شود چه؟",
+    "hint": "شناسهٔ Atom، GUID در RSS و URL را یک کلید فرض نکن. ابتدا scope و robots، بعد canonicalization مستندشده و سپس dedupe را اعمال کن. 429 زمان‌بندی را عقب می‌برد؛ دلیل حذف یا دور زدن نیست.",
+    "solution": "۳ معرفی نقشه + ۳ معرفی خوراک + ۳ پیوند = ۹ شاهد خام. یک پیوند بیرونی رد می‌شود؛ ۸ معرفی در محدوده و هر ۸ با اجازهٔ این تمرین باقی می‌مانند. خصوصی در محدوده است اما راهنما آن را متوقف می‌کند؛ پس ۷ معرفی قابل صف‌بندی داریم. برای a دو نقشه، دو مشاهدهٔ Atom، یک RSS و پیوند دارای قطعه، در مجموع ۶ شاهد یک کلیدند؛ ویرایش دوم ۱ شاهد برای کلید دوم است. ۷ منهای ۲ یعنی ۵ مراجعهٔ تکراری قابل اجتناب، نه ۵ مدخل الزاماً یکسان.\n\nدر خوراک‌ها ۳ مشاهده، ۲ شناسهٔ مجزا با در نظر گرفتن منبع و ۱ رابطهٔ بازبینی داریم. در Atom شاهد ساعت ۰۷:۰۰ جدیدتر است، ولی دادهٔ تاریخی ۰۶:۳۰ حذف نمی‌شود. پاسخ‌ها: شروع ۰، وصول ۱؛ شروع ۱، وصول ۲ با محدودیت؛ اولین تکرار در ۲ + ۵ = ۷ و وصول در ۸ است. اینجا محدودیت روی شروع است، نه پایان. در سه تلاش، فقط دو صفحه پذیرفته می‌شود.\n\nبا مهلت سخت «شروع قبل از ۷»، تکرار مجاز نیست؛ نتیجه یک پاسخ قابل استفاده، دو تلاش، یک کلید ناتمام و توقف به علت مهلت است. نه از موفقیت دو کلید می‌توان پوشش کل کاتالوگ را نتیجه گرفت، نه از یکسانی نشانی خوراک، برابری محتوای همهٔ نسخه‌ها را.",
+    "quiz": {
+      "question": "یک مسیر با robots اجازه دارد و sitemap آن را معرفی می‌کند. چه چیزی هنوز برای شروع دریافت لازم است؟",
+      "options": [
+        "تأیید محدوده و مجوز مستقل پروژه، همراه با بودجهٔ درخواست",
+        "چرخاندن IP تا پاسخ پایدار بماند",
+        "فرض اینکه حضور در sitemap مجوز کامل است"
+      ],
+      "answer": 0,
+      "why": "robots قواعد REP برای خزنده را بیان می‌کند و sitemap مدرک کشف است؛ هیچ‌کدام جایگزین مجوز مستقل، scope و محدودیت عملیاتی نیستند."
+    },
+    "terms": [
+      [
+        "Robots Exclusion Protocol (REP)",
+        "پروتکل قواعد رفتاری خزنده"
+      ],
+      [
+        "sitemap index",
+        "نمایهٔ نقشه‌های سایت"
+      ],
+      [
+        "feed",
+        "خوراک انتشار"
+      ],
+      [
+        "stable identifier",
+        "شناسهٔ پایدار"
+      ],
+      [
+        "canonicalization",
+        "یکسان‌سازی قراردادی نشانی"
+      ],
+      [
+        "politeness",
+        "رعایت نرخ و فشار مجاز"
+      ],
+      [
+        "provenance",
+        "منشأ و ردپای داده"
+      ]
+    ],
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "https://www.sitemaps.org/protocol.html",
+      "https://www.rfc-editor.org/rfc/rfc4287.html",
+      "https://www.rssboard.org/rss-specification",
+      "https://www.rfc-editor.org/rfc/rfc3986.html",
+      "https://url.spec.whatwg.org/",
+      "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "https://www.rfc-editor.org/rfc/rfc6585.html",
+      "https://cheerio.js.org/docs/advanced/configuring-cheerio/"
+    ]
+  }
+]
+

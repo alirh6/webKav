@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8faf9" />
+    <title>وب‌کاو | مهندسی استخراج داده از وب</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/dana.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="startup.js"></script>
+    <script type="module" id="reader-app" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-act="skip">پرش به محتوای صفحه</a>
+    <header id="header"></header>
+    <main id="main" tabindex="-1">
+      <section class="panel startup" id="startup" aria-live="polite">
+        <p id="loading" role="status">در حال آماده‌سازی کتابخانه…</p>
+        <h1 id="load-error" hidden>کتابخانه بارگذاری نشد</h1>
+        <noscript>برای اجرای وب‌کاو، جاوااسکریپت مرورگر را فعال کنید.</noscript>
+        <details>
+          <summary>اگر صفحه باز نشد چه کنم؟</summary>
+          <p>
+            فایل <bdi dir="ltr">Start-WebKav.cmd</bdi> را اجرا کنید و نشانی چاپ‌شده
+            در پنجرهٔ آن را باز کنید. اگر همین نشانی را می‌بینید، دوباره تلاش کنید.
+          </p>
+          <a class="primary" id="retry" href="./">تلاش دوباره</a>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>وب‌کاو · مهندسی استخراج داده از وب</span
+      ><a href="#about">راهنمای دوره و منابع</a>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

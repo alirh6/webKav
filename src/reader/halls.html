@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>اتاق مطالعه | آزمایش محلی وب‌کاو</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="halls.js"></script>
+  </head>
+  <body>
+    <main class="shelf">
+      <article class="paper single panel">
+        <a class="tag" href="./#exam/first">صورت کار تحویل فصل اول</a>
+        <h1>اتاق‌های مطالعهٔ امروز</h1>
+        <p>فقط برای تمرین داخلی · ظرفیت کل ساختمان ۳۰ نفر است. عدد هر ردیف، تعداد صندلی آزاد در یک اتاق است. «—» یعنی عددی نشان داده نشده است.</p>
+        <div class="shelf-controls" role="group" aria-label="نوبت مطالعه">
+          <button type="button" class="primary" data-shift="morning">صبح</button>
+          <button type="button" class="secondary" data-shift="evening">عصر</button>
+          <button type="button" class="secondary" id="restart">از نو</button>
+        </div>
+        <div class="lesson-table" role="region" tabindex="0" aria-label="صندلی‌های آزاد">
+          <table>
+            <caption>فهرست اتاق‌های مجاز</caption>
+            <thead><tr><th scope="col">شناسه</th><th scope="col">نام</th><th scope="col">صندلی آزاد</th></tr></thead>
+            <tbody>
+              <tr data-hall="03"><th scope="row" dir="ltr">03</th><td>زیتون</td><td data-free>—</td></tr>
+              <tr data-hall="3"><th scope="row" dir="ltr">3</th><td>زیتون</td><td data-free>—</td></tr>
+              <tr data-hall="18"><th scope="row" dir="ltr">18</th><td>کاج</td><td data-free>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="result" role="status">هنوز نوبتی انتخاب نشده است.</p>
+        <noscript>برای این نسخه به جاوااسکریپت نیاز است. اگر دسترسی نداری از برگهٔ مشاهدهٔ آماده در صورت کار استفاده کن.</noscript>
+        <p class="step-caption">نام‌ها و شمارش‌ها ساختگی‌اند. «از نو» فقط نمای جدول را به ابتدا برمی‌گرداند و ردیف‌های دفتر شبکه را پاک نمی‌کند.</p>
+      </article>
+    </main>
+  </body>
+</html>

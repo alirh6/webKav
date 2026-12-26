@@ -1,0 +1,3959 @@
+{
+  "schemaVersion": 1,
+  "sourceHash": "f9c2901be088a8b0d485c6c0d2f005c9318189ea92010d4c006a1d936483d438",
+  "expectedTopicLines": [
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715,
+    716,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816
+  ],
+  "unmappedTopicLines": [],
+  "coverage": [
+    {
+      "sourceLine": 319,
+      "sourceTopic": "Web Scraping چیست؟",
+      "conceptId": "C-orientation-319",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-319",
+      "assessmentId": "A-orientation-319",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 320,
+      "sourceTopic": "تفاوت Scraping، Crawling، Indexing و Data Extraction",
+      "conceptId": "C-orientation-320",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-320",
+      "assessmentId": "A-orientation-320",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 321,
+      "sourceTopic": "کاربردهای واقعی",
+      "conceptId": "C-orientation-321",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-321",
+      "assessmentId": "A-orientation-321",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 322,
+      "sourceTopic": "محدودیت‌های فنی و حقوقی",
+      "conceptId": "C-orientation-322",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-322",
+      "assessmentId": "A-orientation-322",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 323,
+      "sourceTopic": "معماری کلی سیستم استخراج",
+      "conceptId": "C-orientation-323",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-323",
+      "assessmentId": "A-orientation-323",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 324,
+      "sourceTopic": "انواع منابع داده",
+      "conceptId": "C-orientation-324",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-324",
+      "assessmentId": "A-orientation-324",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 325,
+      "sourceTopic": "انتخاب روش مناسب",
+      "conceptId": "C-orientation-325",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-325",
+      "assessmentId": "A-orientation-325",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 326,
+      "sourceTopic": "چرخه عمر یک پروژه استخراج داده",
+      "conceptId": "C-orientation-326",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-326",
+      "assessmentId": "A-orientation-326",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 327,
+      "sourceTopic": "تفاوت اسکریپت آزمایشی و سامانه Production",
+      "conceptId": "C-orientation-327",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-327",
+      "assessmentId": "A-orientation-327",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 328,
+      "sourceTopic": "مسئولیت دسترسی و حفاظت از داده",
+      "conceptId": "C-orientation-328",
+      "lessonId": "L-orientation",
+      "exerciseId": "E-orientation-328",
+      "assessmentId": "A-orientation-328",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 807,
+      "sourceTopic": "مجوز دسترسی",
+      "conceptId": "C-rights-807",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-807",
+      "assessmentId": "A-rights-807",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 808,
+      "sourceTopic": "شرایط استفاده سرویس",
+      "conceptId": "C-rights-808",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-808",
+      "assessmentId": "A-rights-808",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 809,
+      "sourceTopic": "Robots Exclusion Protocol",
+      "conceptId": "C-rights-809",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-809",
+      "assessmentId": "A-rights-809",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 810,
+      "sourceTopic": "حریم خصوصی",
+      "conceptId": "C-rights-810",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-810",
+      "assessmentId": "A-rights-810",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 811,
+      "sourceTopic": "مالکیت محتوا",
+      "conceptId": "C-rights-811",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-811",
+      "assessmentId": "A-rights-811",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 812,
+      "sourceTopic": "Copyright",
+      "conceptId": "C-rights-812",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-812",
+      "assessmentId": "A-rights-812",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 813,
+      "sourceTopic": "حفاظت از داده",
+      "conceptId": "C-rights-813",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-813",
+      "assessmentId": "A-rights-813",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 814,
+      "sourceTopic": "سیاست نگهداری و حذف داده",
+      "conceptId": "C-rights-814",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-814",
+      "assessmentId": "A-rights-814",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 816,
+      "sourceTopic": "استفاده مجاز از API",
+      "conceptId": "C-rights-816",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-816",
+      "assessmentId": "A-rights-816",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 815,
+      "sourceTopic": "محدودیت نرخ درخواست",
+      "conceptId": "C-rights-815",
+      "lessonId": "L-rights",
+      "exerciseId": "E-rights-815",
+      "assessmentId": "A-rights-815",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 336,
+      "sourceTopic": "Syntax و ساختار زبان",
+      "conceptId": "C-js-values-336",
+      "lessonId": "L-js-values",
+      "exerciseId": "E-js-values-336",
+      "assessmentId": "A-js-values-336",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 337,
+      "sourceTopic": "Primitive و Reference Values",
+      "conceptId": "C-js-values-337",
+      "lessonId": "L-js-values",
+      "exerciseId": "E-js-values-337",
+      "assessmentId": "A-js-values-337",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 338,
+      "sourceTopic": "Variables و Scope",
+      "conceptId": "C-js-values-338",
+      "lessonId": "L-js-values",
+      "exerciseId": "E-js-values-338",
+      "assessmentId": "A-js-values-338",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 339,
+      "sourceTopic": "Type Coercion",
+      "conceptId": "C-js-values-339",
+      "lessonId": "L-js-values",
+      "exerciseId": "E-js-values-339",
+      "assessmentId": "A-js-values-339",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 340,
+      "sourceTopic": "Operators",
+      "conceptId": "C-js-values-340",
+      "lessonId": "L-js-values",
+      "exerciseId": "E-js-values-340",
+      "assessmentId": "A-js-values-340",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 341,
+      "sourceTopic": "Functions",
+      "conceptId": "C-js-functions-341",
+      "lessonId": "L-js-functions",
+      "exerciseId": "E-js-functions-341",
+      "assessmentId": "A-js-functions-341",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 342,
+      "sourceTopic": "Closures",
+      "conceptId": "C-js-functions-342",
+      "lessonId": "L-js-functions",
+      "exerciseId": "E-js-functions-342",
+      "assessmentId": "A-js-functions-342",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 343,
+      "sourceTopic": "Lexical Environment",
+      "conceptId": "C-js-functions-343",
+      "lessonId": "L-js-functions",
+      "exerciseId": "E-js-functions-343",
+      "assessmentId": "A-js-functions-343",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 344,
+      "sourceTopic": "Execution Context",
+      "conceptId": "C-js-functions-344",
+      "lessonId": "L-js-functions",
+      "exerciseId": "E-js-functions-344",
+      "assessmentId": "A-js-functions-344",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 345,
+      "sourceTopic": "Call Stack",
+      "conceptId": "C-js-functions-345",
+      "lessonId": "L-js-functions",
+      "exerciseId": "E-js-functions-345",
+      "assessmentId": "A-js-functions-345",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 346,
+      "sourceTopic": "Objects و Arrays",
+      "conceptId": "C-js-objects-346",
+      "lessonId": "L-js-objects",
+      "exerciseId": "E-js-objects-346",
+      "assessmentId": "A-js-objects-346",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 347,
+      "sourceTopic": "Property Descriptors",
+      "conceptId": "C-js-objects-347",
+      "lessonId": "L-js-objects",
+      "exerciseId": "E-js-objects-347",
+      "assessmentId": "A-js-objects-347",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 348,
+      "sourceTopic": "Prototype Chain",
+      "conceptId": "C-js-objects-348",
+      "lessonId": "L-js-objects",
+      "exerciseId": "E-js-objects-348",
+      "assessmentId": "A-js-objects-348",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 349,
+      "sourceTopic": "Inheritance",
+      "conceptId": "C-js-objects-349",
+      "lessonId": "L-js-objects",
+      "exerciseId": "E-js-objects-349",
+      "assessmentId": "A-js-objects-349",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 350,
+      "sourceTopic": "Classes",
+      "conceptId": "C-js-objects-350",
+      "lessonId": "L-js-objects",
+      "exerciseId": "E-js-objects-350",
+      "assessmentId": "A-js-objects-350",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 351,
+      "sourceTopic": "Modules",
+      "conceptId": "C-js-modules-351",
+      "lessonId": "L-js-modules",
+      "exerciseId": "E-js-modules-351",
+      "assessmentId": "A-js-modules-351",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 352,
+      "sourceTopic": "Error Handling",
+      "conceptId": "C-js-modules-352",
+      "lessonId": "L-js-modules",
+      "exerciseId": "E-js-modules-352",
+      "assessmentId": "A-js-modules-352",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 433,
+      "sourceTopic": "Package Management",
+      "conceptId": "C-node-packages-433",
+      "lessonId": "L-node-packages",
+      "exerciseId": "E-node-packages-433",
+      "assessmentId": "A-node-packages-433",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 434,
+      "sourceTopic": "npm و ابزارهای مرتبط",
+      "conceptId": "C-node-packages-434",
+      "lessonId": "L-node-packages",
+      "exerciseId": "E-node-packages-434",
+      "assessmentId": "A-node-packages-434",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 353,
+      "sourceTopic": "Iterators و Generators",
+      "conceptId": "C-js-iteration-353",
+      "lessonId": "L-js-iteration",
+      "exerciseId": "E-js-iteration-353",
+      "assessmentId": "A-js-iteration-353",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 354,
+      "sourceTopic": "Memory Management",
+      "conceptId": "C-js-runtime-354",
+      "lessonId": "L-js-runtime",
+      "exerciseId": "E-js-runtime-354",
+      "assessmentId": "A-js-runtime-354",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 355,
+      "sourceTopic": "Garbage Collection",
+      "conceptId": "C-js-runtime-355",
+      "lessonId": "L-js-runtime",
+      "exerciseId": "E-js-runtime-355",
+      "assessmentId": "A-js-runtime-355",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 356,
+      "sourceTopic": "Event Loop",
+      "conceptId": "C-js-runtime-356",
+      "lessonId": "L-js-runtime",
+      "exerciseId": "E-js-runtime-356",
+      "assessmentId": "A-js-runtime-356",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 357,
+      "sourceTopic": "رفتارهای مهم زبان در زمان اجرا",
+      "conceptId": "C-js-runtime-357",
+      "lessonId": "L-js-runtime",
+      "exerciseId": "E-js-runtime-357",
+      "assessmentId": "A-js-runtime-357",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 363,
+      "sourceTopic": "Callback",
+      "conceptId": "C-async-promise-363",
+      "lessonId": "L-async-promise",
+      "exerciseId": "E-async-promise-363",
+      "assessmentId": "A-async-promise-363",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 364,
+      "sourceTopic": "Promise",
+      "conceptId": "C-async-promise-364",
+      "lessonId": "L-async-promise",
+      "exerciseId": "E-async-promise-364",
+      "assessmentId": "A-async-promise-364",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 365,
+      "sourceTopic": "async/await",
+      "conceptId": "C-async-promise-365",
+      "lessonId": "L-async-promise",
+      "exerciseId": "E-async-promise-365",
+      "assessmentId": "A-async-promise-365",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 366,
+      "sourceTopic": "Promise Chaining",
+      "conceptId": "C-async-promise-366",
+      "lessonId": "L-async-promise",
+      "exerciseId": "E-async-promise-366",
+      "assessmentId": "A-async-promise-366",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 367,
+      "sourceTopic": "Promise.all",
+      "conceptId": "C-async-composition-367",
+      "lessonId": "L-async-composition",
+      "exerciseId": "E-async-composition-367",
+      "assessmentId": "A-async-composition-367",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 368,
+      "sourceTopic": "Promise.allSettled",
+      "conceptId": "C-async-composition-368",
+      "lessonId": "L-async-composition",
+      "exerciseId": "E-async-composition-368",
+      "assessmentId": "A-async-composition-368",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 369,
+      "sourceTopic": "Promise.race",
+      "conceptId": "C-async-composition-369",
+      "lessonId": "L-async-composition",
+      "exerciseId": "E-async-composition-369",
+      "assessmentId": "A-async-composition-369",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 370,
+      "sourceTopic": "Promise.any",
+      "conceptId": "C-async-composition-370",
+      "lessonId": "L-async-composition",
+      "exerciseId": "E-async-composition-370",
+      "assessmentId": "A-async-composition-370",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 371,
+      "sourceTopic": "Microtask و Macrotask",
+      "conceptId": "C-async-order-371",
+      "lessonId": "L-async-order",
+      "exerciseId": "E-async-order-371",
+      "assessmentId": "A-async-order-371",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 372,
+      "sourceTopic": "Event Loop",
+      "conceptId": "C-async-order-372",
+      "lessonId": "L-async-order",
+      "exerciseId": "E-async-order-372",
+      "assessmentId": "A-async-order-372",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 373,
+      "sourceTopic": "Error Propagation",
+      "conceptId": "C-async-order-373",
+      "lessonId": "L-async-order",
+      "exerciseId": "E-async-order-373",
+      "assessmentId": "A-async-order-373",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 374,
+      "sourceTopic": "Cancellation",
+      "conceptId": "C-async-cancel-374",
+      "lessonId": "L-async-cancel",
+      "exerciseId": "E-async-cancel-374",
+      "assessmentId": "A-async-cancel-374",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 375,
+      "sourceTopic": "AbortController",
+      "conceptId": "C-async-cancel-375",
+      "lessonId": "L-async-cancel",
+      "exerciseId": "E-async-cancel-375",
+      "assessmentId": "A-async-cancel-375",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 376,
+      "sourceTopic": "Timeout",
+      "conceptId": "C-async-cancel-376",
+      "lessonId": "L-async-cancel",
+      "exerciseId": "E-async-cancel-376",
+      "assessmentId": "A-async-cancel-376",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 377,
+      "sourceTopic": "Concurrency",
+      "conceptId": "C-async-budget-377",
+      "lessonId": "L-async-budget",
+      "exerciseId": "E-async-budget-377",
+      "assessmentId": "A-async-budget-377",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 378,
+      "sourceTopic": "Parallelism",
+      "conceptId": "C-async-budget-378",
+      "lessonId": "L-async-budget",
+      "exerciseId": "E-async-budget-378",
+      "assessmentId": "A-async-budget-378",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 379,
+      "sourceTopic": "محدودسازی هم‌زمانی",
+      "conceptId": "C-async-budget-379",
+      "lessonId": "L-async-budget",
+      "exerciseId": "E-async-budget-379",
+      "assessmentId": "A-async-budget-379",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 380,
+      "sourceTopic": "مدیریت عملیات طولانی",
+      "conceptId": "C-async-budget-380",
+      "lessonId": "L-async-budget",
+      "exerciseId": "E-async-budget-380",
+      "assessmentId": "A-async-budget-380",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 381,
+      "sourceTopic": "Backpressure",
+      "conceptId": "C-async-budget-381",
+      "lessonId": "L-async-budget",
+      "exerciseId": "E-async-budget-381",
+      "assessmentId": "A-async-budget-381",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 387,
+      "sourceTopic": "Type System",
+      "conceptId": "C-ts-foundation-387",
+      "lessonId": "L-ts-foundation",
+      "exerciseId": "E-ts-foundation-387",
+      "assessmentId": "A-ts-foundation-387",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 388,
+      "sourceTopic": "Type Inference",
+      "conceptId": "C-ts-foundation-388",
+      "lessonId": "L-ts-foundation",
+      "exerciseId": "E-ts-foundation-388",
+      "assessmentId": "A-ts-foundation-388",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 389,
+      "sourceTopic": "Structural Typing",
+      "conceptId": "C-ts-foundation-389",
+      "lessonId": "L-ts-foundation",
+      "exerciseId": "E-ts-foundation-389",
+      "assessmentId": "A-ts-foundation-389",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 390,
+      "sourceTopic": "Union و Intersection",
+      "conceptId": "C-ts-foundation-390",
+      "lessonId": "L-ts-foundation",
+      "exerciseId": "E-ts-foundation-390",
+      "assessmentId": "A-ts-foundation-390",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 391,
+      "sourceTopic": "Narrowing",
+      "conceptId": "C-ts-foundation-391",
+      "lessonId": "L-ts-foundation",
+      "exerciseId": "E-ts-foundation-391",
+      "assessmentId": "A-ts-foundation-391",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 392,
+      "sourceTopic": "Generics",
+      "conceptId": "C-ts-generics-392",
+      "lessonId": "L-ts-generics",
+      "exerciseId": "E-ts-generics-392",
+      "assessmentId": "A-ts-generics-392",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 393,
+      "sourceTopic": "Constraints",
+      "conceptId": "C-ts-generics-393",
+      "lessonId": "L-ts-generics",
+      "exerciseId": "E-ts-generics-393",
+      "assessmentId": "A-ts-generics-393",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 394,
+      "sourceTopic": "Conditional Types",
+      "conceptId": "C-ts-generics-394",
+      "lessonId": "L-ts-generics",
+      "exerciseId": "E-ts-generics-394",
+      "assessmentId": "A-ts-generics-394",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 395,
+      "sourceTopic": "Mapped Types",
+      "conceptId": "C-ts-generics-395",
+      "lessonId": "L-ts-generics",
+      "exerciseId": "E-ts-generics-395",
+      "assessmentId": "A-ts-generics-395",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 396,
+      "sourceTopic": "Utility Types",
+      "conceptId": "C-ts-generics-396",
+      "lessonId": "L-ts-generics",
+      "exerciseId": "E-ts-generics-396",
+      "assessmentId": "A-ts-generics-396",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 397,
+      "sourceTopic": "Type Guards",
+      "conceptId": "C-ts-boundary-397",
+      "lessonId": "L-ts-boundary",
+      "exerciseId": "E-ts-boundary-397",
+      "assessmentId": "A-ts-boundary-397",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 398,
+      "sourceTopic": "Discriminated Unions",
+      "conceptId": "C-ts-boundary-398",
+      "lessonId": "L-ts-boundary",
+      "exerciseId": "E-ts-boundary-398",
+      "assessmentId": "A-ts-boundary-398",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 399,
+      "sourceTopic": "Function Overloads",
+      "conceptId": "C-ts-boundary-399",
+      "lessonId": "L-ts-boundary",
+      "exerciseId": "E-ts-boundary-399",
+      "assessmentId": "A-ts-boundary-399",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 400,
+      "sourceTopic": "Type Assertions",
+      "conceptId": "C-ts-boundary-400",
+      "lessonId": "L-ts-boundary",
+      "exerciseId": "E-ts-boundary-400",
+      "assessmentId": "A-ts-boundary-400",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 401,
+      "sourceTopic": "`unknown` و `any`",
+      "conceptId": "C-ts-boundary-401",
+      "lessonId": "L-ts-boundary",
+      "exerciseId": "E-ts-boundary-401",
+      "assessmentId": "A-ts-boundary-401",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 402,
+      "sourceTopic": "`never`",
+      "conceptId": "C-ts-boundary-402",
+      "lessonId": "L-ts-boundary",
+      "exerciseId": "E-ts-boundary-402",
+      "assessmentId": "A-ts-boundary-402",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 403,
+      "sourceTopic": "`readonly`",
+      "conceptId": "C-ts-boundary-403",
+      "lessonId": "L-ts-boundary",
+      "exerciseId": "E-ts-boundary-403",
+      "assessmentId": "A-ts-boundary-403",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 404,
+      "sourceTopic": "Module System",
+      "conceptId": "C-ts-toolchain-404",
+      "lessonId": "L-ts-toolchain",
+      "exerciseId": "E-ts-toolchain-404",
+      "assessmentId": "A-ts-toolchain-404",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 405,
+      "sourceTopic": "Declaration Files",
+      "conceptId": "C-ts-toolchain-405",
+      "lessonId": "L-ts-toolchain",
+      "exerciseId": "E-ts-toolchain-405",
+      "assessmentId": "A-ts-toolchain-405",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 406,
+      "sourceTopic": "Compiler Configuration",
+      "conceptId": "C-ts-toolchain-406",
+      "lessonId": "L-ts-toolchain",
+      "exerciseId": "E-ts-toolchain-406",
+      "assessmentId": "A-ts-toolchain-406",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 407,
+      "sourceTopic": "Strict Mode",
+      "conceptId": "C-ts-toolchain-407",
+      "lessonId": "L-ts-toolchain",
+      "exerciseId": "E-ts-toolchain-407",
+      "assessmentId": "A-ts-toolchain-407",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 408,
+      "sourceTopic": "Type-level Design",
+      "conceptId": "C-ts-toolchain-408",
+      "lessonId": "L-ts-toolchain",
+      "exerciseId": "E-ts-toolchain-408",
+      "assessmentId": "A-ts-toolchain-408",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 409,
+      "sourceTopic": "Runtime Validation",
+      "conceptId": "C-ts-validation-409",
+      "lessonId": "L-ts-validation",
+      "exerciseId": "E-ts-validation-409",
+      "assessmentId": "A-ts-validation-409",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 410,
+      "sourceTopic": "تفاوت Type Safety و Runtime Safety",
+      "conceptId": "C-ts-validation-410",
+      "lessonId": "L-ts-validation",
+      "exerciseId": "E-ts-validation-410",
+      "assessmentId": "A-ts-validation-410",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 416,
+      "sourceTopic": "معماری Node.js",
+      "conceptId": "C-node-runtime-416",
+      "lessonId": "L-node-runtime",
+      "exerciseId": "E-node-runtime-416",
+      "assessmentId": "A-node-runtime-416",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 417,
+      "sourceTopic": "V8",
+      "conceptId": "C-node-runtime-417",
+      "lessonId": "L-node-runtime",
+      "exerciseId": "E-node-runtime-417",
+      "assessmentId": "A-node-runtime-417",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 418,
+      "sourceTopic": "libuv",
+      "conceptId": "C-node-runtime-418",
+      "lessonId": "L-node-runtime",
+      "exerciseId": "E-node-runtime-418",
+      "assessmentId": "A-node-runtime-418",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 419,
+      "sourceTopic": "Event Loop در Node.js",
+      "conceptId": "C-node-runtime-419",
+      "lessonId": "L-node-runtime",
+      "exerciseId": "E-node-runtime-419",
+      "assessmentId": "A-node-runtime-419",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 420,
+      "sourceTopic": "Modules",
+      "conceptId": "C-node-runtime-420",
+      "lessonId": "L-node-runtime",
+      "exerciseId": "E-node-runtime-420",
+      "assessmentId": "A-node-runtime-420",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 421,
+      "sourceTopic": "ESM و CommonJS",
+      "conceptId": "C-node-runtime-421",
+      "lessonId": "L-node-runtime",
+      "exerciseId": "E-node-runtime-421",
+      "assessmentId": "A-node-runtime-421",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 422,
+      "sourceTopic": "File System",
+      "conceptId": "C-node-io-422",
+      "lessonId": "L-node-io",
+      "exerciseId": "E-node-io-422",
+      "assessmentId": "A-node-io-422",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 423,
+      "sourceTopic": "Streams",
+      "conceptId": "C-node-io-423",
+      "lessonId": "L-node-io",
+      "exerciseId": "E-node-io-423",
+      "assessmentId": "A-node-io-423",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 424,
+      "sourceTopic": "Buffers",
+      "conceptId": "C-node-io-424",
+      "lessonId": "L-node-io",
+      "exerciseId": "E-node-io-424",
+      "assessmentId": "A-node-io-424",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 425,
+      "sourceTopic": "Child Processes",
+      "conceptId": "C-node-workers-425",
+      "lessonId": "L-node-workers",
+      "exerciseId": "E-node-workers-425",
+      "assessmentId": "A-node-workers-425",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 426,
+      "sourceTopic": "Worker Threads",
+      "conceptId": "C-node-workers-426",
+      "lessonId": "L-node-workers",
+      "exerciseId": "E-node-workers-426",
+      "assessmentId": "A-node-workers-426",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 427,
+      "sourceTopic": "Environment Variables",
+      "conceptId": "C-node-lifecycle-427",
+      "lessonId": "L-node-lifecycle",
+      "exerciseId": "E-node-lifecycle-427",
+      "assessmentId": "A-node-lifecycle-427",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 428,
+      "sourceTopic": "Process Lifecycle",
+      "conceptId": "C-node-lifecycle-428",
+      "lessonId": "L-node-lifecycle",
+      "exerciseId": "E-node-lifecycle-428",
+      "assessmentId": "A-node-lifecycle-428",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 429,
+      "sourceTopic": "Signals",
+      "conceptId": "C-node-lifecycle-429",
+      "lessonId": "L-node-lifecycle",
+      "exerciseId": "E-node-lifecycle-429",
+      "assessmentId": "A-node-lifecycle-429",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 430,
+      "sourceTopic": "Error Handling",
+      "conceptId": "C-node-lifecycle-430",
+      "lessonId": "L-node-lifecycle",
+      "exerciseId": "E-node-lifecycle-430",
+      "assessmentId": "A-node-lifecycle-430",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 431,
+      "sourceTopic": "Networking APIs",
+      "conceptId": "C-node-network-431",
+      "lessonId": "L-node-network",
+      "exerciseId": "E-node-network-431",
+      "assessmentId": "A-node-network-431",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 432,
+      "sourceTopic": "HTTP Server و Client",
+      "conceptId": "C-node-network-432",
+      "lessonId": "L-node-network",
+      "exerciseId": "E-node-network-432",
+      "assessmentId": "A-node-network-432",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 435,
+      "sourceTopic": "Debugging",
+      "conceptId": "C-node-debug-435",
+      "lessonId": "L-node-debug",
+      "exerciseId": "E-node-debug-435",
+      "assessmentId": "A-node-debug-435",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 436,
+      "sourceTopic": "Memory و CPU Profiling",
+      "conceptId": "C-node-debug-436",
+      "lessonId": "L-node-debug",
+      "exerciseId": "E-node-debug-436",
+      "assessmentId": "A-node-debug-436",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 442,
+      "sourceTopic": "DNS",
+      "conceptId": "C-net-transport-442",
+      "lessonId": "L-net-transport",
+      "exerciseId": "E-net-transport-442",
+      "assessmentId": "A-net-transport-442",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 443,
+      "sourceTopic": "IP",
+      "conceptId": "C-net-transport-443",
+      "lessonId": "L-net-transport",
+      "exerciseId": "E-net-transport-443",
+      "assessmentId": "A-net-transport-443",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 444,
+      "sourceTopic": "TCP",
+      "conceptId": "C-net-transport-444",
+      "lessonId": "L-net-transport",
+      "exerciseId": "E-net-transport-444",
+      "assessmentId": "A-net-transport-444",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 445,
+      "sourceTopic": "TLS",
+      "conceptId": "C-net-transport-445",
+      "lessonId": "L-net-transport",
+      "exerciseId": "E-net-transport-445",
+      "assessmentId": "A-net-transport-445",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 449,
+      "sourceTopic": "Request و Response",
+      "conceptId": "C-http-message-449",
+      "lessonId": "L-http-message",
+      "exerciseId": "E-http-message-449",
+      "assessmentId": "A-http-message-449",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 450,
+      "sourceTopic": "Methods",
+      "conceptId": "C-http-message-450",
+      "lessonId": "L-http-message",
+      "exerciseId": "E-http-message-450",
+      "assessmentId": "A-http-message-450",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 451,
+      "sourceTopic": "Status Codes",
+      "conceptId": "C-http-message-451",
+      "lessonId": "L-http-message",
+      "exerciseId": "E-http-message-451",
+      "assessmentId": "A-http-message-451",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 452,
+      "sourceTopic": "Headers",
+      "conceptId": "C-http-message-452",
+      "lessonId": "L-http-message",
+      "exerciseId": "E-http-message-452",
+      "assessmentId": "A-http-message-452",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 446,
+      "sourceTopic": "HTTP/1.1",
+      "conceptId": "C-http-versions-446",
+      "lessonId": "L-http-versions",
+      "exerciseId": "E-http-versions-446",
+      "assessmentId": "A-http-versions-446",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 447,
+      "sourceTopic": "HTTP/2",
+      "conceptId": "C-http-versions-447",
+      "lessonId": "L-http-versions",
+      "exerciseId": "E-http-versions-447",
+      "assessmentId": "A-http-versions-447",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 448,
+      "sourceTopic": "آشنایی کاربردی با HTTP/3",
+      "conceptId": "C-http-versions-448",
+      "lessonId": "L-http-versions",
+      "exerciseId": "E-http-versions-448",
+      "assessmentId": "A-http-versions-448",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 460,
+      "sourceTopic": "URL Structure",
+      "conceptId": "C-http-url-460",
+      "lessonId": "L-http-url",
+      "exerciseId": "E-http-url-460",
+      "assessmentId": "A-http-url-460",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 461,
+      "sourceTopic": "Query Parameters",
+      "conceptId": "C-http-url-461",
+      "lessonId": "L-http-url",
+      "exerciseId": "E-http-url-461",
+      "assessmentId": "A-http-url-461",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 453,
+      "sourceTopic": "Cookies",
+      "conceptId": "C-http-session-453",
+      "lessonId": "L-http-session",
+      "exerciseId": "E-http-session-453",
+      "assessmentId": "A-http-session-453",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 454,
+      "sourceTopic": "Sessions",
+      "conceptId": "C-http-session-454",
+      "lessonId": "L-http-session",
+      "exerciseId": "E-http-session-454",
+      "assessmentId": "A-http-session-454",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 455,
+      "sourceTopic": "Redirects",
+      "conceptId": "C-http-session-455",
+      "lessonId": "L-http-session",
+      "exerciseId": "E-http-session-455",
+      "assessmentId": "A-http-session-455",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 456,
+      "sourceTopic": "Content Negotiation",
+      "conceptId": "C-http-representation-456",
+      "lessonId": "L-http-representation",
+      "exerciseId": "E-http-representation-456",
+      "assessmentId": "A-http-representation-456",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 457,
+      "sourceTopic": "Content-Type",
+      "conceptId": "C-http-representation-457",
+      "lessonId": "L-http-representation",
+      "exerciseId": "E-http-representation-457",
+      "assessmentId": "A-http-representation-457",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 458,
+      "sourceTopic": "Compression",
+      "conceptId": "C-http-representation-458",
+      "lessonId": "L-http-representation",
+      "exerciseId": "E-http-representation-458",
+      "assessmentId": "A-http-representation-458",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 459,
+      "sourceTopic": "Encoding و Charset",
+      "conceptId": "C-http-representation-459",
+      "lessonId": "L-http-representation",
+      "exerciseId": "E-http-representation-459",
+      "assessmentId": "A-http-representation-459",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 462,
+      "sourceTopic": "Cache",
+      "conceptId": "C-http-cache-462",
+      "lessonId": "L-http-cache",
+      "exerciseId": "E-http-cache-462",
+      "assessmentId": "A-http-cache-462",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 463,
+      "sourceTopic": "ETag",
+      "conceptId": "C-http-cache-463",
+      "lessonId": "L-http-cache",
+      "exerciseId": "E-http-cache-463",
+      "assessmentId": "A-http-cache-463",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 464,
+      "sourceTopic": "Last-Modified",
+      "conceptId": "C-http-cache-464",
+      "lessonId": "L-http-cache",
+      "exerciseId": "E-http-cache-464",
+      "assessmentId": "A-http-cache-464",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 465,
+      "sourceTopic": "Conditional Requests",
+      "conceptId": "C-http-cache-465",
+      "lessonId": "L-http-cache",
+      "exerciseId": "E-http-cache-465",
+      "assessmentId": "A-http-cache-465",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 466,
+      "sourceTopic": "Timeout",
+      "conceptId": "C-http-capacity-466",
+      "lessonId": "L-http-capacity",
+      "exerciseId": "E-http-capacity-466",
+      "assessmentId": "A-http-capacity-466",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 467,
+      "sourceTopic": "Keep-Alive",
+      "conceptId": "C-http-capacity-467",
+      "lessonId": "L-http-capacity",
+      "exerciseId": "E-http-capacity-467",
+      "assessmentId": "A-http-capacity-467",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 468,
+      "sourceTopic": "Connection Pooling",
+      "conceptId": "C-http-capacity-468",
+      "lessonId": "L-http-capacity",
+      "exerciseId": "E-http-capacity-468",
+      "assessmentId": "A-http-capacity-468",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 469,
+      "sourceTopic": "Rate Limiting",
+      "conceptId": "C-http-capacity-469",
+      "lessonId": "L-http-capacity",
+      "exerciseId": "E-http-capacity-469",
+      "assessmentId": "A-http-capacity-469",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 470,
+      "sourceTopic": "Retry-After",
+      "conceptId": "C-http-capacity-470",
+      "lessonId": "L-http-capacity",
+      "exerciseId": "E-http-capacity-470",
+      "assessmentId": "A-http-capacity-470",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 471,
+      "sourceTopic": "Idempotency",
+      "conceptId": "C-http-capacity-471",
+      "lessonId": "L-http-capacity",
+      "exerciseId": "E-http-capacity-471",
+      "assessmentId": "A-http-capacity-471",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 472,
+      "sourceTopic": "Content-Length",
+      "conceptId": "C-http-body-472",
+      "lessonId": "L-http-body",
+      "exerciseId": "E-http-body-472",
+      "assessmentId": "A-http-body-472",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 473,
+      "sourceTopic": "Streaming",
+      "conceptId": "C-http-body-473",
+      "lessonId": "L-http-body",
+      "exerciseId": "E-http-body-473",
+      "assessmentId": "A-http-body-473",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 474,
+      "sourceTopic": "Multipart",
+      "conceptId": "C-http-body-474",
+      "lessonId": "L-http-body",
+      "exerciseId": "E-http-body-474",
+      "assessmentId": "A-http-body-474",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 475,
+      "sourceTopic": "Form Submission",
+      "conceptId": "C-http-body-475",
+      "lessonId": "L-http-body",
+      "exerciseId": "E-http-body-475",
+      "assessmentId": "A-http-body-475",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 476,
+      "sourceTopic": "Authentication در محدوده مجاز",
+      "conceptId": "C-http-api-476",
+      "lessonId": "L-http-api",
+      "exerciseId": "E-http-api-476",
+      "assessmentId": "A-http-api-476",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 477,
+      "sourceTopic": "APIهای وب",
+      "conceptId": "C-http-api-477",
+      "lessonId": "L-http-api",
+      "exerciseId": "E-http-api-477",
+      "assessmentId": "A-http-api-477",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 478,
+      "sourceTopic": "REST و سایر الگوهای رایج API",
+      "conceptId": "C-http-api-478",
+      "lessonId": "L-http-api",
+      "exerciseId": "E-http-api-478",
+      "assessmentId": "A-http-api-478",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 484,
+      "sourceTopic": "HTML Parsing",
+      "conceptId": "C-dom-parsing-484",
+      "lessonId": "L-dom-parsing",
+      "exerciseId": "E-dom-parsing-484",
+      "assessmentId": "A-dom-parsing-484",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 485,
+      "sourceTopic": "DOM Tree",
+      "conceptId": "C-dom-parsing-485",
+      "lessonId": "L-dom-parsing",
+      "exerciseId": "E-dom-parsing-485",
+      "assessmentId": "A-dom-parsing-485",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 486,
+      "sourceTopic": "CSS Selectors",
+      "conceptId": "C-dom-parsing-486",
+      "lessonId": "L-dom-parsing",
+      "exerciseId": "E-dom-parsing-486",
+      "assessmentId": "A-dom-parsing-486",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 487,
+      "sourceTopic": "XPath در حد کاربرد",
+      "conceptId": "C-dom-parsing-487",
+      "lessonId": "L-dom-parsing",
+      "exerciseId": "E-dom-parsing-487",
+      "assessmentId": "A-dom-parsing-487",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 488,
+      "sourceTopic": "CSSOM",
+      "conceptId": "C-browser-render-488",
+      "lessonId": "L-browser-render",
+      "exerciseId": "E-browser-render-488",
+      "assessmentId": "A-browser-render-488",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 489,
+      "sourceTopic": "JavaScript Engine",
+      "conceptId": "C-browser-render-489",
+      "lessonId": "L-browser-render",
+      "exerciseId": "E-browser-render-489",
+      "assessmentId": "A-browser-render-489",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 490,
+      "sourceTopic": "Browser Process",
+      "conceptId": "C-browser-render-490",
+      "lessonId": "L-browser-render",
+      "exerciseId": "E-browser-render-490",
+      "assessmentId": "A-browser-render-490",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 491,
+      "sourceTopic": "Renderer Process",
+      "conceptId": "C-browser-render-491",
+      "lessonId": "L-browser-render",
+      "exerciseId": "E-browser-render-491",
+      "assessmentId": "A-browser-render-491",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 492,
+      "sourceTopic": "Rendering Pipeline",
+      "conceptId": "C-browser-render-492",
+      "lessonId": "L-browser-render",
+      "exerciseId": "E-browser-render-492",
+      "assessmentId": "A-browser-render-492",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 493,
+      "sourceTopic": "Layout و Paint",
+      "conceptId": "C-browser-render-493",
+      "lessonId": "L-browser-render",
+      "exerciseId": "E-browser-render-493",
+      "assessmentId": "A-browser-render-493",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 494,
+      "sourceTopic": "Same-Origin Policy",
+      "conceptId": "C-browser-origin-494",
+      "lessonId": "L-browser-origin",
+      "exerciseId": "E-browser-origin-494",
+      "assessmentId": "A-browser-origin-494",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 495,
+      "sourceTopic": "CORS",
+      "conceptId": "C-browser-origin-495",
+      "lessonId": "L-browser-origin",
+      "exerciseId": "E-browser-origin-495",
+      "assessmentId": "A-browser-origin-495",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 496,
+      "sourceTopic": "Iframe",
+      "conceptId": "C-browser-origin-496",
+      "lessonId": "L-browser-origin",
+      "exerciseId": "E-browser-origin-496",
+      "assessmentId": "A-browser-origin-496",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 497,
+      "sourceTopic": "Shadow DOM",
+      "conceptId": "C-browser-origin-497",
+      "lessonId": "L-browser-origin",
+      "exerciseId": "E-browser-origin-497",
+      "assessmentId": "A-browser-origin-497",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 498,
+      "sourceTopic": "Service Worker",
+      "conceptId": "C-browser-origin-498",
+      "lessonId": "L-browser-origin",
+      "exerciseId": "E-browser-origin-498",
+      "assessmentId": "A-browser-origin-498",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 499,
+      "sourceTopic": "Browser Context",
+      "conceptId": "C-browser-state-499",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-499",
+      "assessmentId": "A-browser-state-499",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 500,
+      "sourceTopic": "Page Lifecycle",
+      "conceptId": "C-browser-state-500",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-500",
+      "assessmentId": "A-browser-state-500",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 501,
+      "sourceTopic": "Navigation",
+      "conceptId": "C-browser-state-501",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-501",
+      "assessmentId": "A-browser-state-501",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 502,
+      "sourceTopic": "Browser Storage",
+      "conceptId": "C-browser-state-502",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-502",
+      "assessmentId": "A-browser-state-502",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 503,
+      "sourceTopic": "Cookies",
+      "conceptId": "C-browser-state-503",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-503",
+      "assessmentId": "A-browser-state-503",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 504,
+      "sourceTopic": "LocalStorage",
+      "conceptId": "C-browser-state-504",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-504",
+      "assessmentId": "A-browser-state-504",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 505,
+      "sourceTopic": "SessionStorage",
+      "conceptId": "C-browser-state-505",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-505",
+      "assessmentId": "A-browser-state-505",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 506,
+      "sourceTopic": "IndexedDB",
+      "conceptId": "C-browser-state-506",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-506",
+      "assessmentId": "A-browser-state-506",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 507,
+      "sourceTopic": "Network Activity",
+      "conceptId": "C-browser-state-507",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-507",
+      "assessmentId": "A-browser-state-507",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 508,
+      "sourceTopic": "Dynamic Rendering",
+      "conceptId": "C-browser-state-508",
+      "lessonId": "L-browser-state",
+      "exerciseId": "E-browser-state-508",
+      "assessmentId": "A-browser-state-508",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 512,
+      "sourceTopic": "تشخیص منبع داده",
+      "conceptId": "C-cheerio-select-512",
+      "lessonId": "L-cheerio-select",
+      "exerciseId": "E-cheerio-select-512",
+      "assessmentId": "A-cheerio-select-512",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 513,
+      "sourceTopic": "بررسی ساختار HTML",
+      "conceptId": "C-cheerio-select-513",
+      "lessonId": "L-cheerio-select",
+      "exerciseId": "E-cheerio-select-513",
+      "assessmentId": "A-cheerio-select-513",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 514,
+      "sourceTopic": "انتخاب Selector",
+      "conceptId": "C-cheerio-select-514",
+      "lessonId": "L-cheerio-select",
+      "exerciseId": "E-cheerio-select-514",
+      "assessmentId": "A-cheerio-select-514",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 515,
+      "sourceTopic": "استخراج متن و Attribute",
+      "conceptId": "C-cheerio-select-515",
+      "lessonId": "L-cheerio-select",
+      "exerciseId": "E-cheerio-select-515",
+      "assessmentId": "A-cheerio-select-515",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 516,
+      "sourceTopic": "پردازش جدول",
+      "conceptId": "C-cheerio-structure-516",
+      "lessonId": "L-cheerio-structure",
+      "exerciseId": "E-cheerio-structure-516",
+      "assessmentId": "A-cheerio-structure-516",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 517,
+      "sourceTopic": "استخراج لینک",
+      "conceptId": "C-cheerio-structure-517",
+      "lessonId": "L-cheerio-structure",
+      "exerciseId": "E-cheerio-structure-517",
+      "assessmentId": "A-cheerio-structure-517",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 518,
+      "sourceTopic": "پردازش فرم",
+      "conceptId": "C-cheerio-structure-518",
+      "lessonId": "L-cheerio-structure",
+      "exerciseId": "E-cheerio-structure-518",
+      "assessmentId": "A-cheerio-structure-518",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 519,
+      "sourceTopic": "داده‌های تو در تو",
+      "conceptId": "C-cheerio-structure-519",
+      "lessonId": "L-cheerio-structure",
+      "exerciseId": "E-cheerio-structure-519",
+      "assessmentId": "A-cheerio-structure-519",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 520,
+      "sourceTopic": "صفحات چندبخشی",
+      "conceptId": "C-cheerio-structure-520",
+      "lessonId": "L-cheerio-structure",
+      "exerciseId": "E-cheerio-structure-520",
+      "assessmentId": "A-cheerio-structure-520",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 521,
+      "sourceTopic": "HTML ناقص",
+      "conceptId": "C-cheerio-quality-521",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-521",
+      "assessmentId": "A-cheerio-quality-521",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 522,
+      "sourceTopic": "HTML نامعتبر",
+      "conceptId": "C-cheerio-quality-522",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-522",
+      "assessmentId": "A-cheerio-quality-522",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 523,
+      "sourceTopic": "Encoding",
+      "conceptId": "C-cheerio-quality-523",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-523",
+      "assessmentId": "A-cheerio-quality-523",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 524,
+      "sourceTopic": "Normalization",
+      "conceptId": "C-cheerio-quality-524",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-524",
+      "assessmentId": "A-cheerio-quality-524",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 525,
+      "sourceTopic": "Deduplication",
+      "conceptId": "C-cheerio-quality-525",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-525",
+      "assessmentId": "A-cheerio-quality-525",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 526,
+      "sourceTopic": "Schema Validation",
+      "conceptId": "C-cheerio-quality-526",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-526",
+      "assessmentId": "A-cheerio-quality-526",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 527,
+      "sourceTopic": "تشخیص داده ناقص",
+      "conceptId": "C-cheerio-quality-527",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-527",
+      "assessmentId": "A-cheerio-quality-527",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 528,
+      "sourceTopic": "تشخیص داده متناقض",
+      "conceptId": "C-cheerio-quality-528",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-528",
+      "assessmentId": "A-cheerio-quality-528",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 529,
+      "sourceTopic": "مدیریت تغییر ساختار صفحه",
+      "conceptId": "C-cheerio-quality-529",
+      "lessonId": "L-cheerio-quality",
+      "exerciseId": "E-cheerio-quality-529",
+      "assessmentId": "A-cheerio-quality-529",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 537,
+      "sourceTopic": "درخواست و پاسخ",
+      "conceptId": "C-http-client-537",
+      "lessonId": "L-http-client",
+      "exerciseId": "E-http-client-537",
+      "assessmentId": "A-http-client-537",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 538,
+      "sourceTopic": "Header Management",
+      "conceptId": "C-http-client-538",
+      "lessonId": "L-http-client",
+      "exerciseId": "E-http-client-538",
+      "assessmentId": "A-http-client-538",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 539,
+      "sourceTopic": "Cookie Management در محدوده مجاز",
+      "conceptId": "C-http-client-539",
+      "lessonId": "L-http-client",
+      "exerciseId": "E-http-client-539",
+      "assessmentId": "A-http-client-539",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 540,
+      "sourceTopic": "Session Management",
+      "conceptId": "C-http-client-540",
+      "lessonId": "L-http-client",
+      "exerciseId": "E-http-client-540",
+      "assessmentId": "A-http-client-540",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 541,
+      "sourceTopic": "Timeout",
+      "conceptId": "C-http-policy-541",
+      "lessonId": "L-http-policy",
+      "exerciseId": "E-http-policy-541",
+      "assessmentId": "A-http-policy-541",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 542,
+      "sourceTopic": "Retry",
+      "conceptId": "C-http-policy-542",
+      "lessonId": "L-http-policy",
+      "exerciseId": "E-http-policy-542",
+      "assessmentId": "A-http-policy-542",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 543,
+      "sourceTopic": "Rate Limit",
+      "conceptId": "C-http-policy-543",
+      "lessonId": "L-http-policy",
+      "exerciseId": "E-http-policy-543",
+      "assessmentId": "A-http-policy-543",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 544,
+      "sourceTopic": "Pagination",
+      "conceptId": "C-http-pages-544",
+      "lessonId": "L-http-pages",
+      "exerciseId": "E-http-pages-544",
+      "assessmentId": "A-http-pages-544",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 545,
+      "sourceTopic": "URL Management",
+      "conceptId": "C-http-pages-545",
+      "lessonId": "L-http-pages",
+      "exerciseId": "E-http-pages-545",
+      "assessmentId": "A-http-pages-545",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 546,
+      "sourceTopic": "HTML Parsing",
+      "conceptId": "C-http-pages-546",
+      "lessonId": "L-http-pages",
+      "exerciseId": "E-http-pages-546",
+      "assessmentId": "A-http-pages-546",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 547,
+      "sourceTopic": "API Extraction",
+      "conceptId": "C-http-pages-547",
+      "lessonId": "L-http-pages",
+      "exerciseId": "E-http-pages-547",
+      "assessmentId": "A-http-pages-547",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 548,
+      "sourceTopic": "Error Classification",
+      "conceptId": "C-http-pages-548",
+      "lessonId": "L-http-pages",
+      "exerciseId": "E-http-pages-548",
+      "assessmentId": "A-http-pages-548",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 549,
+      "sourceTopic": "Data Validation",
+      "conceptId": "C-http-output-549",
+      "lessonId": "L-http-output",
+      "exerciseId": "E-http-output-549",
+      "assessmentId": "A-http-output-549",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 550,
+      "sourceTopic": "Storage",
+      "conceptId": "C-http-output-550",
+      "lessonId": "L-http-output",
+      "exerciseId": "E-http-output-550",
+      "assessmentId": "A-http-output-550",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 551,
+      "sourceTopic": "Logging",
+      "conceptId": "C-http-output-551",
+      "lessonId": "L-http-output",
+      "exerciseId": "E-http-output-551",
+      "assessmentId": "A-http-output-551",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 552,
+      "sourceTopic": "Testing",
+      "conceptId": "C-http-tests-552",
+      "lessonId": "L-http-tests",
+      "exerciseId": "E-http-tests-552",
+      "assessmentId": "A-http-tests-552",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 553,
+      "sourceTopic": "مدیریت منابع",
+      "conceptId": "C-http-tests-553",
+      "lessonId": "L-http-tests",
+      "exerciseId": "E-http-tests-553",
+      "assessmentId": "A-http-tests-553",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 554,
+      "sourceTopic": "معماری ماژولار",
+      "conceptId": "C-http-tests-554",
+      "lessonId": "L-http-tests",
+      "exerciseId": "E-http-tests-554",
+      "assessmentId": "A-http-tests-554",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 560,
+      "sourceTopic": "نصب و معماری Playwright",
+      "conceptId": "C-pw-lifecycle-560",
+      "lessonId": "L-pw-lifecycle",
+      "exerciseId": "E-pw-lifecycle-560",
+      "assessmentId": "A-pw-lifecycle-560",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 561,
+      "sourceTopic": "Browser",
+      "conceptId": "C-pw-lifecycle-561",
+      "lessonId": "L-pw-lifecycle",
+      "exerciseId": "E-pw-lifecycle-561",
+      "assessmentId": "A-pw-lifecycle-561",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 562,
+      "sourceTopic": "Browser Context",
+      "conceptId": "C-pw-lifecycle-562",
+      "lessonId": "L-pw-lifecycle",
+      "exerciseId": "E-pw-lifecycle-562",
+      "assessmentId": "A-pw-lifecycle-562",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 563,
+      "sourceTopic": "Page",
+      "conceptId": "C-pw-lifecycle-563",
+      "lessonId": "L-pw-lifecycle",
+      "exerciseId": "E-pw-lifecycle-563",
+      "assessmentId": "A-pw-lifecycle-563",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 564,
+      "sourceTopic": "Locator",
+      "conceptId": "C-pw-locators-564",
+      "lessonId": "L-pw-locators",
+      "exerciseId": "E-pw-locators-564",
+      "assessmentId": "A-pw-locators-564",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 565,
+      "sourceTopic": "Selector",
+      "conceptId": "C-pw-locators-565",
+      "lessonId": "L-pw-locators",
+      "exerciseId": "E-pw-locators-565",
+      "assessmentId": "A-pw-locators-565",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 566,
+      "sourceTopic": "Navigation",
+      "conceptId": "C-pw-locators-566",
+      "lessonId": "L-pw-locators",
+      "exerciseId": "E-pw-locators-566",
+      "assessmentId": "A-pw-locators-566",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 567,
+      "sourceTopic": "Wait Strategy",
+      "conceptId": "C-pw-locators-567",
+      "lessonId": "L-pw-locators",
+      "exerciseId": "E-pw-locators-567",
+      "assessmentId": "A-pw-locators-567",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 568,
+      "sourceTopic": "Auto-waiting",
+      "conceptId": "C-pw-locators-568",
+      "lessonId": "L-pw-locators",
+      "exerciseId": "E-pw-locators-568",
+      "assessmentId": "A-pw-locators-568",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 569,
+      "sourceTopic": "Network Events",
+      "conceptId": "C-pw-network-569",
+      "lessonId": "L-pw-network",
+      "exerciseId": "E-pw-network-569",
+      "assessmentId": "A-pw-network-569",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 570,
+      "sourceTopic": "Request و Response",
+      "conceptId": "C-pw-network-570",
+      "lessonId": "L-pw-network",
+      "exerciseId": "E-pw-network-570",
+      "assessmentId": "A-pw-network-570",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 571,
+      "sourceTopic": "Interception",
+      "conceptId": "C-pw-network-571",
+      "lessonId": "L-pw-network",
+      "exerciseId": "E-pw-network-571",
+      "assessmentId": "A-pw-network-571",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 572,
+      "sourceTopic": "Frame",
+      "conceptId": "C-pw-interaction-572",
+      "lessonId": "L-pw-interaction",
+      "exerciseId": "E-pw-interaction-572",
+      "assessmentId": "A-pw-interaction-572",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 573,
+      "sourceTopic": "Shadow DOM",
+      "conceptId": "C-pw-interaction-573",
+      "lessonId": "L-pw-interaction",
+      "exerciseId": "E-pw-interaction-573",
+      "assessmentId": "A-pw-interaction-573",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 574,
+      "sourceTopic": "Dialog",
+      "conceptId": "C-pw-interaction-574",
+      "lessonId": "L-pw-interaction",
+      "exerciseId": "E-pw-interaction-574",
+      "assessmentId": "A-pw-interaction-574",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 575,
+      "sourceTopic": "Download",
+      "conceptId": "C-pw-interaction-575",
+      "lessonId": "L-pw-interaction",
+      "exerciseId": "E-pw-interaction-575",
+      "assessmentId": "A-pw-interaction-575",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 576,
+      "sourceTopic": "File Handling",
+      "conceptId": "C-pw-interaction-576",
+      "lessonId": "L-pw-interaction",
+      "exerciseId": "E-pw-interaction-576",
+      "assessmentId": "A-pw-interaction-576",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 577,
+      "sourceTopic": "Browser Storage",
+      "conceptId": "C-pw-storage-577",
+      "lessonId": "L-pw-storage",
+      "exerciseId": "E-pw-storage-577",
+      "assessmentId": "A-pw-storage-577",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 578,
+      "sourceTopic": "Authentication مجاز",
+      "conceptId": "C-pw-storage-578",
+      "lessonId": "L-pw-storage",
+      "exerciseId": "E-pw-storage-578",
+      "assessmentId": "A-pw-storage-578",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 579,
+      "sourceTopic": "Session Isolation",
+      "conceptId": "C-pw-storage-579",
+      "lessonId": "L-pw-storage",
+      "exerciseId": "E-pw-storage-579",
+      "assessmentId": "A-pw-storage-579",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 580,
+      "sourceTopic": "JavaScript Evaluation",
+      "conceptId": "C-pw-debug-580",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-580",
+      "assessmentId": "A-pw-debug-580",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 581,
+      "sourceTopic": "Browser Errors",
+      "conceptId": "C-pw-debug-581",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-581",
+      "assessmentId": "A-pw-debug-581",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 582,
+      "sourceTopic": "Trace و Debugging",
+      "conceptId": "C-pw-debug-582",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-582",
+      "assessmentId": "A-pw-debug-582",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 583,
+      "sourceTopic": "Screenshot",
+      "conceptId": "C-pw-debug-583",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-583",
+      "assessmentId": "A-pw-debug-583",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 584,
+      "sourceTopic": "Performance",
+      "conceptId": "C-pw-debug-584",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-584",
+      "assessmentId": "A-pw-debug-584",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 585,
+      "sourceTopic": "مدیریت حافظه و منابع",
+      "conceptId": "C-pw-debug-585",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-585",
+      "assessmentId": "A-pw-debug-585",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 586,
+      "sourceTopic": "اجرای Headless و Headed",
+      "conceptId": "C-pw-debug-586",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-586",
+      "assessmentId": "A-pw-debug-586",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 587,
+      "sourceTopic": "مدیریت شکست مرورگر",
+      "conceptId": "C-pw-debug-587",
+      "lessonId": "L-pw-debug",
+      "exerciseId": "E-pw-debug-587",
+      "assessmentId": "A-pw-debug-587",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 591,
+      "sourceTopic": "معماری Crawlee",
+      "conceptId": "C-crawlee-core-591",
+      "lessonId": "L-crawlee-core",
+      "exerciseId": "E-crawlee-core-591",
+      "assessmentId": "A-crawlee-core-591",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 592,
+      "sourceTopic": "RequestQueue",
+      "conceptId": "C-crawlee-core-592",
+      "lessonId": "L-crawlee-core",
+      "exerciseId": "E-crawlee-core-592",
+      "assessmentId": "A-crawlee-core-592",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 593,
+      "sourceTopic": "Request",
+      "conceptId": "C-crawlee-core-593",
+      "lessonId": "L-crawlee-core",
+      "exerciseId": "E-crawlee-core-593",
+      "assessmentId": "A-crawlee-core-593",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 594,
+      "sourceTopic": "Request Handler",
+      "conceptId": "C-crawlee-core-594",
+      "lessonId": "L-crawlee-core",
+      "exerciseId": "E-crawlee-core-594",
+      "assessmentId": "A-crawlee-core-594",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 595,
+      "sourceTopic": "Router",
+      "conceptId": "C-crawlee-core-595",
+      "lessonId": "L-crawlee-core",
+      "exerciseId": "E-crawlee-core-595",
+      "assessmentId": "A-crawlee-core-595",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 596,
+      "sourceTopic": "Dataset",
+      "conceptId": "C-crawlee-core-596",
+      "lessonId": "L-crawlee-core",
+      "exerciseId": "E-crawlee-core-596",
+      "assessmentId": "A-crawlee-core-596",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 597,
+      "sourceTopic": "Storage",
+      "conceptId": "C-crawlee-core-597",
+      "lessonId": "L-crawlee-core",
+      "exerciseId": "E-crawlee-core-597",
+      "assessmentId": "A-crawlee-core-597",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 598,
+      "sourceTopic": "CheerioCrawler",
+      "conceptId": "C-crawlee-tools-598",
+      "lessonId": "L-crawlee-tools",
+      "exerciseId": "E-crawlee-tools-598",
+      "assessmentId": "A-crawlee-tools-598",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 599,
+      "sourceTopic": "PlaywrightCrawler",
+      "conceptId": "C-crawlee-tools-599",
+      "lessonId": "L-crawlee-tools",
+      "exerciseId": "E-crawlee-tools-599",
+      "assessmentId": "A-crawlee-tools-599",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 600,
+      "sourceTopic": "Adaptive Crawling در صورت کاربرد",
+      "conceptId": "C-crawlee-tools-600",
+      "lessonId": "L-crawlee-tools",
+      "exerciseId": "E-crawlee-tools-600",
+      "assessmentId": "A-crawlee-tools-600",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 601,
+      "sourceTopic": "Session Management",
+      "conceptId": "C-crawlee-policy-601",
+      "lessonId": "L-crawlee-policy",
+      "exerciseId": "E-crawlee-policy-601",
+      "assessmentId": "A-crawlee-policy-601",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 602,
+      "sourceTopic": "Concurrency",
+      "conceptId": "C-crawlee-policy-602",
+      "lessonId": "L-crawlee-policy",
+      "exerciseId": "E-crawlee-policy-602",
+      "assessmentId": "A-crawlee-policy-602",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 603,
+      "sourceTopic": "Retry",
+      "conceptId": "C-crawlee-policy-603",
+      "lessonId": "L-crawlee-policy",
+      "exerciseId": "E-crawlee-policy-603",
+      "assessmentId": "A-crawlee-policy-603",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 604,
+      "sourceTopic": "Error Handling",
+      "conceptId": "C-crawlee-policy-604",
+      "lessonId": "L-crawlee-policy",
+      "exerciseId": "E-crawlee-policy-604",
+      "assessmentId": "A-crawlee-policy-604",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 605,
+      "sourceTopic": "Crawling Strategy",
+      "conceptId": "C-crawlee-ops-605",
+      "lessonId": "L-crawlee-ops",
+      "exerciseId": "E-crawlee-ops-605",
+      "assessmentId": "A-crawlee-ops-605",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 606,
+      "sourceTopic": "Request Scheduling",
+      "conceptId": "C-crawlee-ops-606",
+      "lessonId": "L-crawlee-ops",
+      "exerciseId": "E-crawlee-ops-606",
+      "assessmentId": "A-crawlee-ops-606",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 607,
+      "sourceTopic": "Data Persistence",
+      "conceptId": "C-crawlee-ops-607",
+      "lessonId": "L-crawlee-ops",
+      "exerciseId": "E-crawlee-ops-607",
+      "assessmentId": "A-crawlee-ops-607",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 608,
+      "sourceTopic": "Lifecycle",
+      "conceptId": "C-crawlee-ops-608",
+      "lessonId": "L-crawlee-ops",
+      "exerciseId": "E-crawlee-ops-608",
+      "assessmentId": "A-crawlee-ops-608",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 609,
+      "sourceTopic": "Observability",
+      "conceptId": "C-crawlee-ops-609",
+      "lessonId": "L-crawlee-ops",
+      "exerciseId": "E-crawlee-ops-609",
+      "assessmentId": "A-crawlee-ops-609",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 615,
+      "sourceTopic": "URL Frontier",
+      "conceptId": "C-frontier-scope-615",
+      "lessonId": "L-frontier-scope",
+      "exerciseId": "E-frontier-scope-615",
+      "assessmentId": "A-frontier-scope-615",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 616,
+      "sourceTopic": "URL Normalization",
+      "conceptId": "C-frontier-scope-616",
+      "lessonId": "L-frontier-scope",
+      "exerciseId": "E-frontier-scope-616",
+      "assessmentId": "A-frontier-scope-616",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 617,
+      "sourceTopic": "Canonicalization",
+      "conceptId": "C-frontier-scope-617",
+      "lessonId": "L-frontier-scope",
+      "exerciseId": "E-frontier-scope-617",
+      "assessmentId": "A-frontier-scope-617",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 618,
+      "sourceTopic": "Crawl Scope",
+      "conceptId": "C-frontier-scope-618",
+      "lessonId": "L-frontier-scope",
+      "exerciseId": "E-frontier-scope-618",
+      "assessmentId": "A-frontier-scope-618",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 619,
+      "sourceTopic": "Crawl Depth",
+      "conceptId": "C-frontier-scope-619",
+      "lessonId": "L-frontier-scope",
+      "exerciseId": "E-frontier-scope-619",
+      "assessmentId": "A-frontier-scope-619",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 620,
+      "sourceTopic": "Link Discovery",
+      "conceptId": "C-frontier-scope-620",
+      "lessonId": "L-frontier-scope",
+      "exerciseId": "E-frontier-scope-620",
+      "assessmentId": "A-frontier-scope-620",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 621,
+      "sourceTopic": "Sitemap",
+      "conceptId": "C-frontier-discovery-621",
+      "lessonId": "L-frontier-discovery",
+      "exerciseId": "E-frontier-discovery-621",
+      "assessmentId": "A-frontier-discovery-621",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 622,
+      "sourceTopic": "Pagination Strategy",
+      "conceptId": "C-frontier-discovery-622",
+      "lessonId": "L-frontier-discovery",
+      "exerciseId": "E-frontier-discovery-622",
+      "assessmentId": "A-frontier-discovery-622",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 623,
+      "sourceTopic": "Infinite Scroll",
+      "conceptId": "C-frontier-discovery-623",
+      "lessonId": "L-frontier-discovery",
+      "exerciseId": "E-frontier-discovery-623",
+      "assessmentId": "A-frontier-discovery-623",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 624,
+      "sourceTopic": "Crawl Loop",
+      "conceptId": "C-frontier-discovery-624",
+      "lessonId": "L-frontier-discovery",
+      "exerciseId": "E-frontier-discovery-624",
+      "assessmentId": "A-frontier-discovery-624",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 625,
+      "sourceTopic": "Duplicate URL Detection",
+      "conceptId": "C-frontier-discovery-625",
+      "lessonId": "L-frontier-discovery",
+      "exerciseId": "E-frontier-discovery-625",
+      "assessmentId": "A-frontier-discovery-625",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 626,
+      "sourceTopic": "Content Fingerprinting",
+      "conceptId": "C-frontier-schedule-626",
+      "lessonId": "L-frontier-schedule",
+      "exerciseId": "E-frontier-schedule-626",
+      "assessmentId": "A-frontier-schedule-626",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 627,
+      "sourceTopic": "Deduplication",
+      "conceptId": "C-frontier-schedule-627",
+      "lessonId": "L-frontier-schedule",
+      "exerciseId": "E-frontier-schedule-627",
+      "assessmentId": "A-frontier-schedule-627",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 628,
+      "sourceTopic": "Prioritization",
+      "conceptId": "C-frontier-schedule-628",
+      "lessonId": "L-frontier-schedule",
+      "exerciseId": "E-frontier-schedule-628",
+      "assessmentId": "A-frontier-schedule-628",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 629,
+      "sourceTopic": "Scheduling",
+      "conceptId": "C-frontier-schedule-629",
+      "lessonId": "L-frontier-schedule",
+      "exerciseId": "E-frontier-schedule-629",
+      "assessmentId": "A-frontier-schedule-629",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 630,
+      "sourceTopic": "Queue Design",
+      "conceptId": "C-frontier-schedule-630",
+      "lessonId": "L-frontier-schedule",
+      "exerciseId": "E-frontier-schedule-630",
+      "assessmentId": "A-frontier-schedule-630",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 631,
+      "sourceTopic": "Backpressure",
+      "conceptId": "C-frontier-recovery-631",
+      "lessonId": "L-frontier-recovery",
+      "exerciseId": "E-frontier-recovery-631",
+      "assessmentId": "A-frontier-recovery-631",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 632,
+      "sourceTopic": "Rate Control",
+      "conceptId": "C-frontier-recovery-632",
+      "lessonId": "L-frontier-recovery",
+      "exerciseId": "E-frontier-recovery-632",
+      "assessmentId": "A-frontier-recovery-632",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 633,
+      "sourceTopic": "Fault Recovery",
+      "conceptId": "C-frontier-recovery-633",
+      "lessonId": "L-frontier-recovery",
+      "exerciseId": "E-frontier-recovery-633",
+      "assessmentId": "A-frontier-recovery-633",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 634,
+      "sourceTopic": "State Management",
+      "conceptId": "C-frontier-recovery-634",
+      "lessonId": "L-frontier-recovery",
+      "exerciseId": "E-frontier-recovery-634",
+      "assessmentId": "A-frontier-recovery-634",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 635,
+      "sourceTopic": "Multi-source Crawling",
+      "conceptId": "C-frontier-recovery-635",
+      "lessonId": "L-frontier-recovery",
+      "exerciseId": "E-frontier-recovery-635",
+      "assessmentId": "A-frontier-recovery-635",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 636,
+      "sourceTopic": "Resource Budgeting",
+      "conceptId": "C-frontier-recovery-636",
+      "lessonId": "L-frontier-recovery",
+      "exerciseId": "E-frontier-recovery-636",
+      "assessmentId": "A-frontier-recovery-636",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 640,
+      "sourceTopic": "Data Modeling",
+      "conceptId": "C-data-model-640",
+      "lessonId": "L-data-model",
+      "exerciseId": "E-data-model-640",
+      "assessmentId": "A-data-model-640",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 641,
+      "sourceTopic": "Schema Design",
+      "conceptId": "C-data-model-641",
+      "lessonId": "L-data-model",
+      "exerciseId": "E-data-model-641",
+      "assessmentId": "A-data-model-641",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 642,
+      "sourceTopic": "Validation",
+      "conceptId": "C-data-model-642",
+      "lessonId": "L-data-model",
+      "exerciseId": "E-data-model-642",
+      "assessmentId": "A-data-model-642",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 643,
+      "sourceTopic": "Normalization",
+      "conceptId": "C-data-model-643",
+      "lessonId": "L-data-model",
+      "exerciseId": "E-data-model-643",
+      "assessmentId": "A-data-model-643",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 644,
+      "sourceTopic": "Deduplication",
+      "conceptId": "C-data-model-644",
+      "lessonId": "L-data-model",
+      "exerciseId": "E-data-model-644",
+      "assessmentId": "A-data-model-644",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 645,
+      "sourceTopic": "Data Cleaning",
+      "conceptId": "C-data-model-645",
+      "lessonId": "L-data-model",
+      "exerciseId": "E-data-model-645",
+      "assessmentId": "A-data-model-645",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 646,
+      "sourceTopic": "Data Quality",
+      "conceptId": "C-data-model-646",
+      "lessonId": "L-data-model",
+      "exerciseId": "E-data-model-646",
+      "assessmentId": "A-data-model-646",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 647,
+      "sourceTopic": "Data Lineage",
+      "conceptId": "C-data-lineage-647",
+      "lessonId": "L-data-lineage",
+      "exerciseId": "E-data-lineage-647",
+      "assessmentId": "A-data-lineage-647",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 648,
+      "sourceTopic": "Provenance",
+      "conceptId": "C-data-lineage-648",
+      "lessonId": "L-data-lineage",
+      "exerciseId": "E-data-lineage-648",
+      "assessmentId": "A-data-lineage-648",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 649,
+      "sourceTopic": "Data Versioning",
+      "conceptId": "C-data-lineage-649",
+      "lessonId": "L-data-lineage",
+      "exerciseId": "E-data-lineage-649",
+      "assessmentId": "A-data-lineage-649",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 650,
+      "sourceTopic": "Change Detection",
+      "conceptId": "C-data-incremental-650",
+      "lessonId": "L-data-incremental",
+      "exerciseId": "E-data-incremental-650",
+      "assessmentId": "A-data-incremental-650",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 651,
+      "sourceTopic": "Incremental Extraction",
+      "conceptId": "C-data-incremental-651",
+      "lessonId": "L-data-incremental",
+      "exerciseId": "E-data-incremental-651",
+      "assessmentId": "A-data-incremental-651",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 652,
+      "sourceTopic": "Snapshot",
+      "conceptId": "C-data-incremental-652",
+      "lessonId": "L-data-incremental",
+      "exerciseId": "E-data-incremental-652",
+      "assessmentId": "A-data-incremental-652",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 653,
+      "sourceTopic": "Historical Data",
+      "conceptId": "C-data-incremental-653",
+      "lessonId": "L-data-incremental",
+      "exerciseId": "E-data-incremental-653",
+      "assessmentId": "A-data-incremental-653",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 654,
+      "sourceTopic": "Storage Design",
+      "conceptId": "C-data-incremental-654",
+      "lessonId": "L-data-incremental",
+      "exerciseId": "E-data-incremental-654",
+      "assessmentId": "A-data-incremental-654",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 655,
+      "sourceTopic": "SQLite",
+      "conceptId": "C-data-storage-655",
+      "lessonId": "L-data-storage",
+      "exerciseId": "E-data-storage-655",
+      "assessmentId": "A-data-storage-655",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 656,
+      "sourceTopic": "PostgreSQL",
+      "conceptId": "C-data-storage-656",
+      "lessonId": "L-data-storage",
+      "exerciseId": "E-data-storage-656",
+      "assessmentId": "A-data-storage-656",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 657,
+      "sourceTopic": "File Formats",
+      "conceptId": "C-data-storage-657",
+      "lessonId": "L-data-storage",
+      "exerciseId": "E-data-storage-657",
+      "assessmentId": "A-data-storage-657",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 658,
+      "sourceTopic": "JSON",
+      "conceptId": "C-data-storage-658",
+      "lessonId": "L-data-storage",
+      "exerciseId": "E-data-storage-658",
+      "assessmentId": "A-data-storage-658",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 659,
+      "sourceTopic": "CSV",
+      "conceptId": "C-data-storage-659",
+      "lessonId": "L-data-storage",
+      "exerciseId": "E-data-storage-659",
+      "assessmentId": "A-data-storage-659",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 660,
+      "sourceTopic": "NDJSON",
+      "conceptId": "C-data-storage-660",
+      "lessonId": "L-data-storage",
+      "exerciseId": "E-data-storage-660",
+      "assessmentId": "A-data-storage-660",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 661,
+      "sourceTopic": "Data Pipelines",
+      "conceptId": "C-data-pipeline-661",
+      "lessonId": "L-data-pipeline",
+      "exerciseId": "E-data-pipeline-661",
+      "assessmentId": "A-data-pipeline-661",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 662,
+      "sourceTopic": "Transaction",
+      "conceptId": "C-data-pipeline-662",
+      "lessonId": "L-data-pipeline",
+      "exerciseId": "E-data-pipeline-662",
+      "assessmentId": "A-data-pipeline-662",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 663,
+      "sourceTopic": "Consistency",
+      "conceptId": "C-data-pipeline-663",
+      "lessonId": "L-data-pipeline",
+      "exerciseId": "E-data-pipeline-663",
+      "assessmentId": "A-data-pipeline-663",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 664,
+      "sourceTopic": "Migration",
+      "conceptId": "C-data-pipeline-664",
+      "lessonId": "L-data-pipeline",
+      "exerciseId": "E-data-pipeline-664",
+      "assessmentId": "A-data-pipeline-664",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 665,
+      "sourceTopic": "Data Export",
+      "conceptId": "C-data-pipeline-665",
+      "lessonId": "L-data-pipeline",
+      "exerciseId": "E-data-pipeline-665",
+      "assessmentId": "A-data-pipeline-665",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 671,
+      "sourceTopic": "Unit Testing",
+      "conceptId": "C-test-layers-671",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-671",
+      "assessmentId": "A-test-layers-671",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 672,
+      "sourceTopic": "Integration Testing",
+      "conceptId": "C-test-layers-672",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-672",
+      "assessmentId": "A-test-layers-672",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 673,
+      "sourceTopic": "Contract Testing",
+      "conceptId": "C-test-layers-673",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-673",
+      "assessmentId": "A-test-layers-673",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 674,
+      "sourceTopic": "End-to-End Testing",
+      "conceptId": "C-test-layers-674",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-674",
+      "assessmentId": "A-test-layers-674",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 675,
+      "sourceTopic": "Browser Testing",
+      "conceptId": "C-test-layers-675",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-675",
+      "assessmentId": "A-test-layers-675",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 676,
+      "sourceTopic": "Fixture",
+      "conceptId": "C-test-layers-676",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-676",
+      "assessmentId": "A-test-layers-676",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 677,
+      "sourceTopic": "Mock و Stub",
+      "conceptId": "C-test-layers-677",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-677",
+      "assessmentId": "A-test-layers-677",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 678,
+      "sourceTopic": "Deterministic Testing",
+      "conceptId": "C-test-layers-678",
+      "lessonId": "L-test-layers",
+      "exerciseId": "E-test-layers-678",
+      "assessmentId": "A-test-layers-678",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 679,
+      "sourceTopic": "Property-Based Testing",
+      "conceptId": "C-test-failure-679",
+      "lessonId": "L-test-failure",
+      "exerciseId": "E-test-failure-679",
+      "assessmentId": "A-test-failure-679",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 680,
+      "sourceTopic": "Regression Testing",
+      "conceptId": "C-test-failure-680",
+      "lessonId": "L-test-failure",
+      "exerciseId": "E-test-failure-680",
+      "assessmentId": "A-test-failure-680",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 681,
+      "sourceTopic": "Snapshot Testing در موارد مناسب",
+      "conceptId": "C-test-failure-681",
+      "lessonId": "L-test-failure",
+      "exerciseId": "E-test-failure-681",
+      "assessmentId": "A-test-failure-681",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 682,
+      "sourceTopic": "Failure Injection",
+      "conceptId": "C-test-failure-682",
+      "lessonId": "L-test-failure",
+      "exerciseId": "E-test-failure-682",
+      "assessmentId": "A-test-failure-682",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 683,
+      "sourceTopic": "Test Isolation",
+      "conceptId": "C-test-failure-683",
+      "lessonId": "L-test-failure",
+      "exerciseId": "E-test-failure-683",
+      "assessmentId": "A-test-failure-683",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 687,
+      "sourceTopic": "Timeout Policy",
+      "conceptId": "C-reliability-policy-687",
+      "lessonId": "L-reliability-policy",
+      "exerciseId": "E-reliability-policy-687",
+      "assessmentId": "A-reliability-policy-687",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 688,
+      "sourceTopic": "Retry Policy",
+      "conceptId": "C-reliability-policy-688",
+      "lessonId": "L-reliability-policy",
+      "exerciseId": "E-reliability-policy-688",
+      "assessmentId": "A-reliability-policy-688",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 689,
+      "sourceTopic": "Exponential Backoff",
+      "conceptId": "C-reliability-policy-689",
+      "lessonId": "L-reliability-policy",
+      "exerciseId": "E-reliability-policy-689",
+      "assessmentId": "A-reliability-policy-689",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 690,
+      "sourceTopic": "Jitter",
+      "conceptId": "C-reliability-policy-690",
+      "lessonId": "L-reliability-policy",
+      "exerciseId": "E-reliability-policy-690",
+      "assessmentId": "A-reliability-policy-690",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 691,
+      "sourceTopic": "Circuit Breaker",
+      "conceptId": "C-reliability-policy-691",
+      "lessonId": "L-reliability-policy",
+      "exerciseId": "E-reliability-policy-691",
+      "assessmentId": "A-reliability-policy-691",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 692,
+      "sourceTopic": "Bulkhead",
+      "conceptId": "C-reliability-policy-692",
+      "lessonId": "L-reliability-policy",
+      "exerciseId": "E-reliability-policy-692",
+      "assessmentId": "A-reliability-policy-692",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 693,
+      "sourceTopic": "Idempotency",
+      "conceptId": "C-reliability-recovery-693",
+      "lessonId": "L-reliability-recovery",
+      "exerciseId": "E-reliability-recovery-693",
+      "assessmentId": "A-reliability-recovery-693",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 694,
+      "sourceTopic": "Checkpointing",
+      "conceptId": "C-reliability-recovery-694",
+      "lessonId": "L-reliability-recovery",
+      "exerciseId": "E-reliability-recovery-694",
+      "assessmentId": "A-reliability-recovery-694",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 695,
+      "sourceTopic": "Recovery",
+      "conceptId": "C-reliability-recovery-695",
+      "lessonId": "L-reliability-recovery",
+      "exerciseId": "E-reliability-recovery-695",
+      "assessmentId": "A-reliability-recovery-695",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 696,
+      "sourceTopic": "Graceful Shutdown",
+      "conceptId": "C-reliability-recovery-696",
+      "lessonId": "L-reliability-recovery",
+      "exerciseId": "E-reliability-recovery-696",
+      "assessmentId": "A-reliability-recovery-696",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 697,
+      "sourceTopic": "Crash Recovery",
+      "conceptId": "C-reliability-recovery-697",
+      "lessonId": "L-reliability-recovery",
+      "exerciseId": "E-reliability-recovery-697",
+      "assessmentId": "A-reliability-recovery-697",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 698,
+      "sourceTopic": "Data Integrity",
+      "conceptId": "C-reliability-recovery-698",
+      "lessonId": "L-reliability-recovery",
+      "exerciseId": "E-reliability-recovery-698",
+      "assessmentId": "A-reliability-recovery-698",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 702,
+      "sourceTopic": "SSRF",
+      "conceptId": "C-security-network-702",
+      "lessonId": "L-security-network",
+      "exerciseId": "E-security-network-702",
+      "assessmentId": "A-security-network-702",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 703,
+      "sourceTopic": "URL Validation",
+      "conceptId": "C-security-network-703",
+      "lessonId": "L-security-network",
+      "exerciseId": "E-security-network-703",
+      "assessmentId": "A-security-network-703",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 704,
+      "sourceTopic": "Redirect Validation",
+      "conceptId": "C-security-network-704",
+      "lessonId": "L-security-network",
+      "exerciseId": "E-security-network-704",
+      "assessmentId": "A-security-network-704",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 705,
+      "sourceTopic": "Private IP Protection",
+      "conceptId": "C-security-network-705",
+      "lessonId": "L-security-network",
+      "exerciseId": "E-security-network-705",
+      "assessmentId": "A-security-network-705",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 706,
+      "sourceTopic": "DNS Rebinding",
+      "conceptId": "C-security-network-706",
+      "lessonId": "L-security-network",
+      "exerciseId": "E-security-network-706",
+      "assessmentId": "A-security-network-706",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 707,
+      "sourceTopic": "Secret Management",
+      "conceptId": "C-security-secrets-707",
+      "lessonId": "L-security-secrets",
+      "exerciseId": "E-security-secrets-707",
+      "assessmentId": "A-security-secrets-707",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 708,
+      "sourceTopic": "Credential Protection",
+      "conceptId": "C-security-secrets-708",
+      "lessonId": "L-security-secrets",
+      "exerciseId": "E-security-secrets-708",
+      "assessmentId": "A-security-secrets-708",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 709,
+      "sourceTopic": "Log Redaction",
+      "conceptId": "C-security-secrets-709",
+      "lessonId": "L-security-secrets",
+      "exerciseId": "E-security-secrets-709",
+      "assessmentId": "A-security-secrets-709",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 710,
+      "sourceTopic": "Dependency Security",
+      "conceptId": "C-security-secrets-710",
+      "lessonId": "L-security-secrets",
+      "exerciseId": "E-security-secrets-710",
+      "assessmentId": "A-security-secrets-710",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 711,
+      "sourceTopic": "Supply Chain Security",
+      "conceptId": "C-security-secrets-711",
+      "lessonId": "L-security-secrets",
+      "exerciseId": "E-security-secrets-711",
+      "assessmentId": "A-security-secrets-711",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 712,
+      "sourceTopic": "Browser Isolation",
+      "conceptId": "C-security-data-712",
+      "lessonId": "L-security-data",
+      "exerciseId": "E-security-data-712",
+      "assessmentId": "A-security-data-712",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 713,
+      "sourceTopic": "Input Validation",
+      "conceptId": "C-security-data-713",
+      "lessonId": "L-security-data",
+      "exerciseId": "E-security-data-713",
+      "assessmentId": "A-security-data-713",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 714,
+      "sourceTopic": "Data Retention",
+      "conceptId": "C-security-data-714",
+      "lessonId": "L-security-data",
+      "exerciseId": "E-security-data-714",
+      "assessmentId": "A-security-data-714",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 715,
+      "sourceTopic": "Privacy",
+      "conceptId": "C-security-data-715",
+      "lessonId": "L-security-data",
+      "exerciseId": "E-security-data-715",
+      "assessmentId": "A-security-data-715",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 716,
+      "sourceTopic": "Secure Configuration",
+      "conceptId": "C-security-data-716",
+      "lessonId": "L-security-data",
+      "exerciseId": "E-security-data-716",
+      "assessmentId": "A-security-data-716",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 720,
+      "sourceTopic": "Logging",
+      "conceptId": "C-ops-observe-720",
+      "lessonId": "L-ops-observe",
+      "exerciseId": "E-ops-observe-720",
+      "assessmentId": "A-ops-observe-720",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 721,
+      "sourceTopic": "Metrics",
+      "conceptId": "C-ops-observe-721",
+      "lessonId": "L-ops-observe",
+      "exerciseId": "E-ops-observe-721",
+      "assessmentId": "A-ops-observe-721",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 722,
+      "sourceTopic": "Tracing",
+      "conceptId": "C-ops-observe-722",
+      "lessonId": "L-ops-observe",
+      "exerciseId": "E-ops-observe-722",
+      "assessmentId": "A-ops-observe-722",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 723,
+      "sourceTopic": "Observability",
+      "conceptId": "C-ops-observe-723",
+      "lessonId": "L-ops-observe",
+      "exerciseId": "E-ops-observe-723",
+      "assessmentId": "A-ops-observe-723",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 724,
+      "sourceTopic": "Monitoring",
+      "conceptId": "C-ops-observe-724",
+      "lessonId": "L-ops-observe",
+      "exerciseId": "E-ops-observe-724",
+      "assessmentId": "A-ops-observe-724",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 725,
+      "sourceTopic": "Alerting",
+      "conceptId": "C-ops-observe-725",
+      "lessonId": "L-ops-observe",
+      "exerciseId": "E-ops-observe-725",
+      "assessmentId": "A-ops-observe-725",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 726,
+      "sourceTopic": "Deployment",
+      "conceptId": "C-ops-deploy-726",
+      "lessonId": "L-ops-deploy",
+      "exerciseId": "E-ops-deploy-726",
+      "assessmentId": "A-ops-deploy-726",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 727,
+      "sourceTopic": "Docker",
+      "conceptId": "C-ops-deploy-727",
+      "lessonId": "L-ops-deploy",
+      "exerciseId": "E-ops-deploy-727",
+      "assessmentId": "A-ops-deploy-727",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 728,
+      "sourceTopic": "Environment Management",
+      "conceptId": "C-ops-deploy-728",
+      "lessonId": "L-ops-deploy",
+      "exerciseId": "E-ops-deploy-728",
+      "assessmentId": "A-ops-deploy-728",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 729,
+      "sourceTopic": "Configuration Management",
+      "conceptId": "C-ops-deploy-729",
+      "lessonId": "L-ops-deploy",
+      "exerciseId": "E-ops-deploy-729",
+      "assessmentId": "A-ops-deploy-729",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 730,
+      "sourceTopic": "Resource Limits",
+      "conceptId": "C-ops-deploy-730",
+      "lessonId": "L-ops-deploy",
+      "exerciseId": "E-ops-deploy-730",
+      "assessmentId": "A-ops-deploy-730",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 731,
+      "sourceTopic": "CPU Profiling",
+      "conceptId": "C-ops-performance-731",
+      "lessonId": "L-ops-performance",
+      "exerciseId": "E-ops-performance-731",
+      "assessmentId": "A-ops-performance-731",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 732,
+      "sourceTopic": "Memory Profiling",
+      "conceptId": "C-ops-performance-732",
+      "lessonId": "L-ops-performance",
+      "exerciseId": "E-ops-performance-732",
+      "assessmentId": "A-ops-performance-732",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 733,
+      "sourceTopic": "Performance Testing",
+      "conceptId": "C-ops-performance-733",
+      "lessonId": "L-ops-performance",
+      "exerciseId": "E-ops-performance-733",
+      "assessmentId": "A-ops-performance-733",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 734,
+      "sourceTopic": "Capacity Planning",
+      "conceptId": "C-ops-performance-734",
+      "lessonId": "L-ops-performance",
+      "exerciseId": "E-ops-performance-734",
+      "assessmentId": "A-ops-performance-734",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 735,
+      "sourceTopic": "Queue Monitoring",
+      "conceptId": "C-ops-performance-735",
+      "lessonId": "L-ops-performance",
+      "exerciseId": "E-ops-performance-735",
+      "assessmentId": "A-ops-performance-735",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 736,
+      "sourceTopic": "Worker Management",
+      "conceptId": "C-ops-performance-736",
+      "lessonId": "L-ops-performance",
+      "exerciseId": "E-ops-performance-736",
+      "assessmentId": "A-ops-performance-736",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 737,
+      "sourceTopic": "Graceful Shutdown",
+      "conceptId": "C-ops-recovery-737",
+      "lessonId": "L-ops-recovery",
+      "exerciseId": "E-ops-recovery-737",
+      "assessmentId": "A-ops-recovery-737",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 738,
+      "sourceTopic": "Recovery",
+      "conceptId": "C-ops-recovery-738",
+      "lessonId": "L-ops-recovery",
+      "exerciseId": "E-ops-recovery-738",
+      "assessmentId": "A-ops-recovery-738",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 739,
+      "sourceTopic": "Backup",
+      "conceptId": "C-ops-recovery-739",
+      "lessonId": "L-ops-recovery",
+      "exerciseId": "E-ops-recovery-739",
+      "assessmentId": "A-ops-recovery-739",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 740,
+      "sourceTopic": "Operational Documentation",
+      "conceptId": "C-ops-recovery-740",
+      "lessonId": "L-ops-recovery",
+      "exerciseId": "E-ops-recovery-740",
+      "assessmentId": "A-ops-recovery-740",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 746,
+      "sourceTopic": "Worker Architecture",
+      "conceptId": "C-distributed-lease-746",
+      "lessonId": "L-distributed-lease",
+      "exerciseId": "E-distributed-lease-746",
+      "assessmentId": "A-distributed-lease-746",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 747,
+      "sourceTopic": "Job Queue",
+      "conceptId": "C-distributed-lease-747",
+      "lessonId": "L-distributed-lease",
+      "exerciseId": "E-distributed-lease-747",
+      "assessmentId": "A-distributed-lease-747",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 748,
+      "sourceTopic": "Distributed Coordination",
+      "conceptId": "C-distributed-lease-748",
+      "lessonId": "L-distributed-lease",
+      "exerciseId": "E-distributed-lease-748",
+      "assessmentId": "A-distributed-lease-748",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 749,
+      "sourceTopic": "Distributed Locking",
+      "conceptId": "C-distributed-lease-749",
+      "lessonId": "L-distributed-lease",
+      "exerciseId": "E-distributed-lease-749",
+      "assessmentId": "A-distributed-lease-749",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 750,
+      "sourceTopic": "Lease",
+      "conceptId": "C-distributed-lease-750",
+      "lessonId": "L-distributed-lease",
+      "exerciseId": "E-distributed-lease-750",
+      "assessmentId": "A-distributed-lease-750",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 751,
+      "sourceTopic": "Idempotent Effects",
+      "conceptId": "C-distributed-effects-751",
+      "lessonId": "L-distributed-effects",
+      "exerciseId": "E-distributed-effects-751",
+      "assessmentId": "A-distributed-effects-751",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 752,
+      "sourceTopic": "At-least-once Processing",
+      "conceptId": "C-distributed-effects-752",
+      "lessonId": "L-distributed-effects",
+      "exerciseId": "E-distributed-effects-752",
+      "assessmentId": "A-distributed-effects-752",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 753,
+      "sourceTopic": "Duplicate Processing",
+      "conceptId": "C-distributed-effects-753",
+      "lessonId": "L-distributed-effects",
+      "exerciseId": "E-distributed-effects-753",
+      "assessmentId": "A-distributed-effects-753",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 754,
+      "sourceTopic": "Checkpoint",
+      "conceptId": "C-distributed-effects-754",
+      "lessonId": "L-distributed-effects",
+      "exerciseId": "E-distributed-effects-754",
+      "assessmentId": "A-distributed-effects-754",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 755,
+      "sourceTopic": "State Recovery",
+      "conceptId": "C-distributed-effects-755",
+      "lessonId": "L-distributed-effects",
+      "exerciseId": "E-distributed-effects-755",
+      "assessmentId": "A-distributed-effects-755",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 756,
+      "sourceTopic": "Retry Across Workers",
+      "conceptId": "C-distributed-failure-756",
+      "lessonId": "L-distributed-failure",
+      "exerciseId": "E-distributed-failure-756",
+      "assessmentId": "A-distributed-failure-756",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 757,
+      "sourceTopic": "Dead Letter Queue",
+      "conceptId": "C-distributed-failure-757",
+      "lessonId": "L-distributed-failure",
+      "exerciseId": "E-distributed-failure-757",
+      "assessmentId": "A-distributed-failure-757",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 758,
+      "sourceTopic": "Failure Domains",
+      "conceptId": "C-distributed-failure-758",
+      "lessonId": "L-distributed-failure",
+      "exerciseId": "E-distributed-failure-758",
+      "assessmentId": "A-distributed-failure-758",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 759,
+      "sourceTopic": "Horizontal Scaling",
+      "conceptId": "C-distributed-failure-759",
+      "lessonId": "L-distributed-failure",
+      "exerciseId": "E-distributed-failure-759",
+      "assessmentId": "A-distributed-failure-759",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 760,
+      "sourceTopic": "Consistency",
+      "conceptId": "C-distributed-guarantees-760",
+      "lessonId": "L-distributed-guarantees",
+      "exerciseId": "E-distributed-guarantees-760",
+      "assessmentId": "A-distributed-guarantees-760",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 761,
+      "sourceTopic": "Backpressure",
+      "conceptId": "C-distributed-guarantees-761",
+      "lessonId": "L-distributed-guarantees",
+      "exerciseId": "E-distributed-guarantees-761",
+      "assessmentId": "A-distributed-guarantees-761",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 762,
+      "sourceTopic": "Exactly-Once Claims و محدودیت‌های آن",
+      "conceptId": "C-distributed-guarantees-762",
+      "lessonId": "L-distributed-guarantees",
+      "exerciseId": "E-distributed-guarantees-762",
+      "assessmentId": "A-distributed-guarantees-762",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 776,
+      "sourceTopic": "استخراج فایل‌های PDF",
+      "conceptId": "C-documents-formats-776",
+      "lessonId": "L-documents-formats",
+      "exerciseId": "E-documents-formats-776",
+      "assessmentId": "A-documents-formats-776",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 777,
+      "sourceTopic": "استخراج داده از اسناد Office در محدوده مجاز",
+      "conceptId": "C-documents-formats-777",
+      "lessonId": "L-documents-formats",
+      "exerciseId": "E-documents-formats-777",
+      "assessmentId": "A-documents-formats-777",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 778,
+      "sourceTopic": "پردازش XML",
+      "conceptId": "C-documents-formats-778",
+      "lessonId": "L-documents-formats",
+      "exerciseId": "E-documents-formats-778",
+      "assessmentId": "A-documents-formats-778",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 779,
+      "sourceTopic": "پردازش RSS و Atom",
+      "conceptId": "C-documents-formats-779",
+      "lessonId": "L-documents-formats",
+      "exerciseId": "E-documents-formats-779",
+      "assessmentId": "A-documents-formats-779",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 780,
+      "sourceTopic": "پردازش JSON",
+      "conceptId": "C-documents-formats-780",
+      "lessonId": "L-documents-formats",
+      "exerciseId": "E-documents-formats-780",
+      "assessmentId": "A-documents-formats-780",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 781,
+      "sourceTopic": "استخراج تصاویر و متادیتا",
+      "conceptId": "C-documents-formats-781",
+      "lessonId": "L-documents-formats",
+      "exerciseId": "E-documents-formats-781",
+      "assessmentId": "A-documents-formats-781",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 782,
+      "sourceTopic": "پردازش صفحات چندزبانه",
+      "conceptId": "C-documents-text-782",
+      "lessonId": "L-documents-text",
+      "exerciseId": "E-documents-text-782",
+      "assessmentId": "A-documents-text-782",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 783,
+      "sourceTopic": "Unicode و مشکلات متن",
+      "conceptId": "C-documents-text-783",
+      "lessonId": "L-documents-text",
+      "exerciseId": "E-documents-text-783",
+      "assessmentId": "A-documents-text-783",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 784,
+      "sourceTopic": "تاریخ، منطقه زمانی و قالب‌بندی",
+      "conceptId": "C-documents-text-784",
+      "lessonId": "L-documents-text",
+      "exerciseId": "E-documents-text-784",
+      "assessmentId": "A-documents-text-784",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 785,
+      "sourceTopic": "داده‌های ناقص و متناقض",
+      "conceptId": "C-documents-change-785",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-785",
+      "assessmentId": "A-documents-change-785",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 786,
+      "sourceTopic": "منابع داده با ساختار متغیر",
+      "conceptId": "C-documents-change-786",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-786",
+      "assessmentId": "A-documents-change-786",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 787,
+      "sourceTopic": "تشخیص تغییرات ساختاری",
+      "conceptId": "C-documents-change-787",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-787",
+      "assessmentId": "A-documents-change-787",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 788,
+      "sourceTopic": "استخراج افزایشی",
+      "conceptId": "C-documents-change-788",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-788",
+      "assessmentId": "A-documents-change-788",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 789,
+      "sourceTopic": "تشخیص تغییر محتوا",
+      "conceptId": "C-documents-change-789",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-789",
+      "assessmentId": "A-documents-change-789",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 790,
+      "sourceTopic": "مدیریت منابع محدود",
+      "conceptId": "C-documents-change-790",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-790",
+      "assessmentId": "A-documents-change-790",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 791,
+      "sourceTopic": "ذخیره‌سازی و آرشیو",
+      "conceptId": "C-documents-change-791",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-791",
+      "assessmentId": "A-documents-change-791",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 792,
+      "sourceTopic": "کیفیت و اعتبار داده",
+      "conceptId": "C-documents-change-792",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-792",
+      "assessmentId": "A-documents-change-792",
+      "status": "planned"
+    },
+    {
+      "sourceLine": 793,
+      "sourceTopic": "مستندسازی و قابلیت نگهداری",
+      "conceptId": "C-documents-change-793",
+      "lessonId": "L-documents-change",
+      "exerciseId": "E-documents-change-793",
+      "assessmentId": "A-documents-change-793",
+      "status": "planned"
+    }
+  ]
+}

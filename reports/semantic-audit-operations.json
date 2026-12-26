@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "scope": {
+    "workspace": ".",
+    "reviewType": "separate-agent-bounded-semantic-review",
+    "phases": [14, 15, 16],
+    "populationRule": "تمام مفاهیمی که phase درس متناظرشان در lessons.json برابر ۱۴، ۱۵ یا ۱۶ است؛ اتصال تمرین و ارزیابی با ID و کنترل conceptId برگشتی انجام شد.",
+    "counts": {
+      "concepts": 39,
+      "exercises": 39,
+      "assessments": 39,
+      "lessons": 9,
+      "byPhase": {"14": 21, "15": 17, "16": 1},
+      "verdicts": {"defect": 39, "adequate-plan": 0, "needs-review": 0},
+      "findings": 45,
+      "missingOrAmbiguousMappings": 0,
+      "assessmentRubricVariants": 1,
+      "plannedConcepts": 39,
+      "L5Targets": 4
+    },
+    "requiredReading": [
+      "docs/project-control/HANDOFF.md",
+      "docs/project-control/PROJECT_CHARTER.md#5",
+      "docs/project-control/PROJECT_CHARTER.md#6",
+      "docs/project-control/PROJECT_CHARTER.md#7",
+      "docs/project-control/PROJECT_CHARTER.md#18"
+    ],
+    "inspectedSources": [
+      "docs/curriculum/data/concepts.json",
+      "docs/curriculum/data/lessons.json",
+      "docs/curriculum/data/exercises.json",
+      "docs/curriculum/data/assessments.json",
+      "docs/curriculum/data/planning-policy.json",
+      "docs/curriculum/mastery-rubric.md",
+      "docs/curriculum/assessment-strategy.md",
+      "docs/curriculum/diagnostic-and-final-assessment.md",
+      "docs/curriculum/data/projects.json (قراردادهای P-C و P-E به‌عنوان شاهد مکمل)",
+      "scripts/build-curriculum.mjs (ساخت task و معیارهای پیش‌فرض و targetLevel)",
+      "scripts/check-planning.mjs (کنترل policy نهایی و L5)",
+      "src/course-checker/validate.ts (تطابق سطح هدف و وضعیت؛ بررسی محدود مرتبط)"
+    ],
+    "inspectedFieldsForEveryRecord": [
+      "concept.scope",
+      "concept.depth",
+      "concept.masteryLevel",
+      "concept.masteryCriteria",
+      "concept.plannedArtifact",
+      "concept.status",
+      "assessment.taskSpec",
+      "assessment.type",
+      "assessment.targetLevel",
+      "assessment.rubric",
+      "assessment.criticalFailures",
+      "assessment.reviewStatus",
+      "assessment.evidenceContract",
+      "exercise.inputSpec",
+      "exercise.expectedArtifact",
+      "exercise.acceptanceCriteria",
+      "exercise.status"
+    ],
+    "method": "متن واقعی تمام قراردادهای ۳۹ سه‌تایی concept/exercise/assessment خوانده و با عملیات لازم برای سنجش همان مفهوم مقایسه شد. وجود نام موضوع یا جملهٔ «بخش مورد داوری» پوشش معنایی تلقی نشد. هم‌راستایی task، تازگی و کفایت قرارداد input، الزام artifact، معیار مشاهده‌پذیر rubric و تناسب سطح هدف جدا سنجیده شد. تکلیف و ورودی مشترک در سطح درس به‌خودی‌خود نقص نیست؛ امکان تحویل پاسخی که عملیات اصلی مفهوم را نشان ندهد و نبود معیار داوری مختص آن، مبنای ثبت نقص است.",
+    "verdictMeaning": {
+      "defect": "نقص قابل استناد در قرارداد برنامه‌ریزی فعلی؛ حتی اگر جهت تکلیف درست باشد، نبود معیار مشاهده‌پذیر مختص مفهوم با الزام rubric در mastery-rubric.md و بخش‌های ۵ تا ۷ منشور سازگار نیست.",
+      "adequate-plan": "کفایت قرارداد در حد برنامه‌ریزی؛ نه اجرای موفق، نه اعطای mastery و نه پذیرش Gate.",
+      "needs-review": "برای حکم دربارهٔ کفایت قرارداد، اطلاعات موجود کافی نیست. اجرای انجام‌نشده جدا در limitations ثبت می‌شود و نقص اثبات‌شدهٔ طرح را به این وضعیت تبدیل نمی‌کند."
+    },
+    "sharedEvidence": {
+      "allRubrics": "هر ۳۹ ارزیابی دقیقاً چهار معیار یکسان دارد: «صحت مفهوم و نتیجه» ۴۰، «تشخیص شکست و حفظ مرز تضمین» ۳۰، «انتقال مستقل به ورودی جدید» ۲۰، «استدلال و شواهد قابل بازبینی» ۱۰. این عنوان‌ها مشاهدهٔ لازم و مرز قبولی خاص هر مفهوم را تعیین نمی‌کنند.",
+      "allExerciseArtifacts": "expectedArtifact هر ۳۹ تمرین دقیقاً «کد/تحلیل مستقل، ورودی و خروجی، فرمان اجرا، نسخه، سناریوی شکست و دلیل انتخاب» است. مسیر plannedArtifact نیز فقط محل آیندهٔ شاهد است؛ نوع شاهد تخصصی را تعیین نمی‌کند.",
+      "allExerciseInputs": "ورودی هر مورد به fixture نسخهٔ درس و «یک تغییر اعلام‌نشده» در نام موضوع اشاره می‌کند؛ فایل اجرایی به Gate تولید درس موکول شده است. این تعویق اجرایی مجاز است، اما جای تعیین نوع داده، تغییر مؤثر و خروجی قابل داوری در قرارداد طرح را نمی‌گیرد.",
+      "masteryCriteria": "در هر مورد سه معیار شامل پیش‌بینی رفتار موضوع، تکلیف مشترک درس و معرفی یک counterexample است؛ عبارت عمومی پیش‌بینی یا counterexample به‌تنهایی عملیات اختصاصی موضوع را الزام نمی‌کند.",
+      "statusBoundary": "تمام ۳۹ مفهوم و تمرین planned و تمام ۳۹ ارزیابی reviewStatus=planned و independentReview=not-performed دارند. نتیجه یا artifact اجراشده‌ای از این داده‌ها استنتاج نشد."
+    },
+    "L5Check": {
+      "targetConceptIds": ["C-distributed-guarantees-760", "C-distributed-guarantees-761", "C-distributed-guarantees-762", "C-capstone-01"],
+      "automaticAwardObserved": false,
+      "result": "اعطای خودکار L5 در مسیر بررسی‌شده مشاهده نشد. generator صرفاً سطح هدف L5 را برای واحدهای distributed-guarantees و capstone می‌نویسد؛ این مقدار سطح کسب‌شده نیست. mastery-rubric.md اعطای L5 با امتیاز خودکار را منع می‌کند و F-001 و planning-policy.final.L5Requires دفاع معماری و review مستقل را شرط می‌دانند. check-planning این شرط policy را ساختاری کنترل می‌کند، نه تحقق بازبینی دانشجو را. چهار قرارداد اتمیک L5 خودشان معیار طراحی و شرط صریح احراز بازبینی را ندارند؛ نقص اتصال و کفایت قرارداد در رکوردها آمده است، نه ادعای وجود سامانهٔ اعطای خودکار."
+    },
+    "finalDesignCheck": "F-001 در سطح سند طرح، مسئلهٔ تازه، انتخاب روش، معماری، requirements، ADR، کد اجرایی، آزمون، failure، security review، recovery و runbook را می‌خواهد؛ rubric نیز معماری ۱۵ و دفاع/نگهداری ۵ و کف‌های مستقل حوزه‌ای دارد. پس طراحی مستقل کاملاً غایب نیست. بااین‌حال A-capstone-01/E-capstone-01 به قرارداد F-001 ارجاع صریح ندارند و rubric عمومی اتمیک، مشاهده و پذیرش طراحی مستقل را عملیاتی نمی‌کند؛ این فاصله در SAO-039 تا SAO-041 ثبت شده است."
+  },
+  "limitations": [
+    "این خروجی بازبینی معنایی محدود توسط ایجنت جداست؛ پذیرش کامل مستقل علمی، آموزشی یا فنی موضوع بخش ۱۸ منشور و تأیید مالک نیست و هیچ Gate را نمی‌بندد.",
+    "درس، fixture، harness، پاسخ دانشجو و ارزیابی اجرایی در این نوبت ساخته یا اجرا نشد. absence اجرای آن‌ها نقص زمان‌بندی Gate 1 اعلام نشده است؛ ایرادها متوجه قرارداد قابل داوری برنامه‌ریزی‌اند.",
+    "صحت تمام APIها، اسناد رسمی و نسخه‌ها، گراف کامل پیش‌نیازها، hard-edge rationale و کل traceability دوره ممیزی نشد. پروژه‌های P-C و P-E فقط برای روشن‌کردن قرارداد طراحی نهایی خوانده شدند؛ تمام پروژه‌ها موضوع این گزارش نیستند.",
+    "تضمین عدم اعطای خودکار L5 در runtime آینده آزموده نشده است؛ شواهد فعلی فقط منع سیاستی، کنترل ساختاری policy، وضعیت planned و نبود اعطای مشاهده‌شده در مسیر بررسی‌شده را پشتیبانی می‌کنند.",
+    "برای بعضی مفهوم‌ها مانند Metrics، Docker، Performance Testing، Recovery، Lease و DLQ جهت تکلیف مناسب است؛ verdict نقص به کمبود معیار تخصصی و قرارداد شاهد مربوط است و به معنی نادرستی تمام متن آن‌ها نیست.",
+    "نمونه‌های فرضی داخل example برای نشان‌دادن راه عبور پاسخ ناکافی‌اند، نه نتیجهٔ اجرای آزمون. عبارت‌های نقل‌شده از taskSpec و expectedArtifact شاهد متنی فعلی‌اند.",
+    "هیچ generator، دادهٔ مشترک، سند کنترل، درس یا محتوای آموزشی تغییر نکرد. فقط reports/semantic-audit-operations.json نوشته شد. آزمون‌های تولیدکنندهٔ گزارش‌های مشترک اجرا نشدند؛ اعتبار JSON، پوشش ۳۹ ID و نگاشت و شمارش همین گزارش کنترل می‌شود.",
+    "workspace مخزن Git نیست؛ این گزارش ادعای diff یا تاریخچهٔ تغییرات قابل اتکا ندارد."
+  ],
+  "records": [
+    {
+      "conceptId": "C-ops-observe-720", "assessmentId": "A-ops-observe-720", "exerciseId": "E-ops-observe-720", "verdict": "defect",
+      "reason": "تکلیف ثبت رخداد عملاً تعریف نسبت سنجه و مرز span است؛ تولید و تحلیل log ساخت‌یافته، هم‌بستگی job/attempt و حذف دادهٔ حساس الزام نشده‌اند. ورودی فقط تغییر نامشخص Logging و artifact عمومی دارد و rubric عمومی برای احراز L4 ثبت رخداد کافی نیست.",
+      "findings": [{"id": "SAO-001", "field": "assessment.taskSpec; exercise.inputSpec/expectedArtifact/acceptanceCriteria; assessment.rubric; concept.masteryCriteria", "problem": "نام Logging به تکلیف مشاهده‌پذیری افزوده شده، اما عملکرد اختصاصی logging موضوع داوری قابل مشاهده نیست.", "example": "taskSpec: «صورت و مخرج success/retry ratio و boundary span را تعریف و هشدار دادهٔ ناقص را از HTTP موفق جدا کنید. بخش مورد داوری: Logging. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» پاسخ می‌تواند فقط نسبت‌ها را تعریف کند و هیچ log قابل تحلیل ارائه ندهد.", "requiredChange": "در قرارداد همین ID، رخدادهای ورودی و شکست، خروجی log ساخت‌یافته و معیارهای correlation، سطح رخداد و redaction و تحلیل خطا را مشخص و به rubric و mastery متصل کنید؛ اجرای fixture در Gate بعد باقی بماند."}]
+    },
+    {
+      "conceptId": "C-ops-observe-721", "assessmentId": "A-ops-observe-721", "exerciseId": "E-ops-observe-721", "verdict": "defect",
+      "reason": "تعریف صورت و مخرج success/retry با Metrics هم‌راستاست و جداسازی HTTP موفق از دادهٔ معتبر نقطهٔ قوت طرح است؛ ولی input جمعیت شمارش و حالت مرزی را نمی‌بندد، artifact عدد/شاهد محاسبه را الزام نمی‌کند و rubric سنجش درستی نسبت‌ها برای L4 را تعریف نکرده است.",
+      "findings": [{"id": "SAO-002", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "تعریف شاخص از محاسبه و عیب‌یابی شمارندهٔ واقعی جدا نشده و معیار تخصصی برای تکرار تلاش، دوباره‌شماری و مخرج صفر وجود ندارد.", "example": "taskSpec می‌گوید «صورت و مخرج success/retry ratio و boundary span را تعریف»؛ expectedArtifact فقط «کد/تحلیل مستقل، ورودی و خروجی، فرمان اجرا، نسخه، سناریوی شکست و دلیل انتخاب» است. planning-policy تعریف تفصیلی retry-ratio دارد، اما این تکلیف جمعیت رخداد و تطبیق شمارش با آن را الزام نمی‌کند.", "requiredChange": "قرارداد ورودی رخدادهای attempt/job و جمعیت شمارش و شاهد محاسبه را مشخص کند؛ rubric نسبت‌ها، مخرج صفر، duplicate و تفکیک موفقیت HTTP از استخراج را با policy متناظر بسنجد."}]
+    },
+    {
+      "conceptId": "C-ops-observe-722", "assessmentId": "A-ops-observe-722", "exerciseId": "E-ops-observe-722", "verdict": "defect",
+      "reason": "اشاره به boundary span مرتبط است، ولی تعریف مرز به‌تنهایی انتقال context، رابطهٔ والد/فرزند و ردیابی شکست میان مراحل را نمی‌سنجد. input تغییر نامعلوم Tracing و artifact عمومی است؛ rubric از تعریف اصطلاح تا تحلیل مستقل trace در L4 تمایزی ندارد.",
+      "findings": [{"id": "SAO-003", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "trace قابل بازبینی یا عیب‌یابی رابطهٔ spanها الزام نشده است.", "example": "در taskSpec فقط «boundary span را تعریف» خواسته شده و سپس «بخش مورد داوری: Tracing» آمده است؛ پاسخ بدون trace، trace ID و اتصال عملیات async هنوز می‌تواند ظاهر تکلیف را برآورده کند.", "requiredChange": "قراردادِ trace ورودی/خروجی و انتقال context و شکست را مشخص و rubric را به صحت رابطهٔ spanها، مرز زمانی و استنتاج علت شکست متصل کنید."}]
+    },
+    {
+      "conceptId": "C-ops-observe-723", "assessmentId": "A-ops-observe-723", "exerciseId": "E-ops-observe-723", "verdict": "defect",
+      "reason": "تفکیک HTTP موفق از دادهٔ ناقص برای مشاهده‌پذیری مناسب است؛ بااین‌حال تکلیف صرفاً تعریف چند شاخص است و تشخیص علت از ترکیب log/metric/trace را نمی‌خواهد. شاهد مورد انتظار و rubric، توانایی تشخیص مستقل در L4 را عملیاتی نکرده‌اند.",
+      "findings": [{"id": "SAO-004", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "از طراحی ابزار مشاهده تا استنتاج وضعیت داخلی سامانه و رفع ابهام شکست، قرارداد سنجش وجود ندارد.", "example": "taskSpec همان «صورت و مخرج success/retry ratio و boundary span را تعریف و هشدار دادهٔ ناقص را از HTTP موفق جدا کنید» است؛ فقط پسوند Observability عوض شده است. هیچ الزام به اتصال شواهد سه‌گانه یا فرضیهٔ قابل رد ندارد.", "requiredChange": "در طرح ورودی، شواهد مورد استفاده و پرسش تشخیصی و در artifact/rubric، زنجیرهٔ استدلال از telemetry تا علت، محدودیت مشاهده و تشخیص ناسازگاری مشخص شود."}]
+    },
+    {
+      "conceptId": "C-ops-observe-724", "assessmentId": "A-ops-observe-724", "exerciseId": "E-ops-observe-724", "verdict": "defect",
+      "reason": "تعریف نسبت‌ها جای پایش وضعیت در بازهٔ زمانی و تشخیص نبود داده را نمی‌گیرد. input هیچ قرارداد زمانی/سری داده ندارد و artifact و rubric عمومی اجازه نمی‌دهند L4 پایش از آشنایی با سنجه‌ها تفکیک شود.",
+      "findings": [{"id": "SAO-005", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "پایش تداوم‌دار، freshness و تفاوت نبود telemetry با سلامت سامانه در عملیات مورد مطالبه نیست.", "example": "taskSpec با «بخش مورد داوری: Monitoring» پایان می‌یابد ولی تنها نسبت success/retry و boundary span و تفکیک HTTP موفق را می‌خواهد؛ هیچ بازه، روند یا وضعیت stale در قرارداد نیست.", "requiredChange": "قرارداد سری زمانی/بازه و وضعیت پایش و شاهد تشخیص را تعیین کنید و rubric را به تمایز سلامت، افت کیفیت، توقف داده و محدودیت استنتاج متصل کنید."}]
+    },
+    {
+      "conceptId": "C-ops-observe-725", "assessmentId": "A-ops-observe-725", "exerciseId": "E-ops-observe-725", "verdict": "defect",
+      "reason": "تفکیک هشدار دادهٔ ناقص از HTTP موفق با موضوع مرتبط است، اما نوشتن قاعده، ارزیابی تحریک/رفع هشدار و پیام عملیاتی الزامی نیست. ورودی تغییر نامعلوم و rubric کلی برای داوری مستقل alerting در L4 کافی نیست.",
+      "findings": [{"id": "SAO-006", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "پاسخ توصیفی می‌تواند جای رفتار قابل سنجش هشدار را بگیرد؛ false positive/negative و رفع هشدار معیار ندارند.", "example": "عبارت دقیق مرتبط در تکلیف «هشدار دادهٔ ناقص را از HTTP موفق جدا کنید» است. expectedArtifact هیچ rule، رخداد firing/resolved یا اقدام پس از هشدار را الزام نمی‌کند.", "requiredChange": "در طرح، ورودی زمانی و قرارداد قاعده و شاهد firing/resolution و پیام اقدام مشخص شود؛ rubric توانایی انتخاب شرط و مهار هشدار کاذب و تشخیص فقدان داده را بسنجد."}]
+    },
+    {
+      "conceptId": "C-ops-deploy-726", "assessmentId": "A-ops-deploy-726", "exerciseId": "E-ops-deploy-726", "verdict": "defect",
+      "reason": "ساخت container و تفکیک readiness با استقرار مرتبط است، ولی راه‌اندازی نسخهٔ تازه، تأیید سلامت و بازگشت از نسخهٔ خراب الزام نشده است. input و artifact عمومی و rubric غیرتخصصی، سطح L4 استقرار را از ساخت image جدا نمی‌کنند.",
+      "findings": [{"id": "SAO-007", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "ساخت container به‌جای چرخهٔ عملی استقرار سنجیده می‌شود.", "example": "taskSpec: «container بدون secret در image با سقف منابع بسازید و readiness را از پایان crawl جدا کنید. بخش مورد داوری: Deployment. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» این متن تحویل یک image و توضیح readiness را بدون شاهد استقرار/بازگشت مجاز می‌گذارد.", "requiredChange": "قرارداد deployment باید نسخه/محیط مقصد و شاهد راه‌اندازی، سلامت و بازگشت از شکست را مشخص و rubric و mastery را به نتیجهٔ عملی استقرار متصل کند."}]
+    },
+    {
+      "conceptId": "C-ops-deploy-727", "assessmentId": "A-ops-deploy-727", "exerciseId": "E-ops-deploy-727", "verdict": "defect",
+      "reason": "تکلیف ساخت container بدون secret و با محدودیت منابع برای Docker مناسب است؛ نقص در شاهد و داوری است: expectedArtifact حتی کد و تحلیل را بدیل هم می‌گذارد و rubric ساخت image، اجرای container و باقی‌نماندن secret را قابل رسیدگی نکرده است. این قرارداد هنوز احراز L4 را پشتیبانی نمی‌کند.",
+      "findings": [{"id": "SAO-008", "field": "exercise.expectedArtifact/inputSpec; assessment.rubric; concept.masteryCriteria", "problem": "تکلیف مرتبط است اما خروجی ضروری Docker و کنترل صحت آن در rubric اختصاصی نشده است.", "example": "taskSpec می‌گوید «container بدون secret در image با سقف منابع بسازید»؛ expectedArtifact فقط «کد/تحلیل مستقل، ورودی و خروجی، فرمان اجرا، نسخه، سناریوی شکست و دلیل انتخاب» و معیار ۴۰امتیازی فقط «صحت مفهوم و نتیجه» است.", "requiredChange": "در قرارداد، دستور ساخت/اجرا، تعریف image، شواهد تنظیم منابع و بررسی نبود secret را الزامی و روش داوری هرکدام را به rubric و سطح هدف متصل کنید."}]
+    },
+    {
+      "conceptId": "C-ops-deploy-728", "assessmentId": "A-ops-deploy-728", "exerciseId": "E-ops-deploy-728", "verdict": "defect",
+      "reason": "نبود secret در image بخشی از مدیریت محیط است، ولی تفاوت محیط‌ها، انتقال config در runtime و بازتولید محیط اجرا را نمی‌سنجد. fixture با تغییر نامعلوم Environment Management و artifact/rubric عمومی، شواهد L4 این مفهوم را تضمین نمی‌کند.",
+      "findings": [{"id": "SAO-009", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "قرارداد Docker عیناً به مدیریت محیط نسبت داده شده و اختلاف محیط یا خطای محیطی الزام سنجش ندارد.", "example": "همان «container بدون secret در image با سقف منابع بسازید و readiness را از پایان crawl جدا کنید» با پسوند «Environment Management» آمده است؛ ورودی هیچ تفاوت dev/test/production یا پارامتر محیطی را تعریف نمی‌کند.", "requiredChange": "قرارداد تفاوت محیط، منبع تنظیمات runtime، نسخه‌های لازم و شاهد تشخیص mismatch محیطی را مشخص و در rubric بازتولیدپذیری و جداسازی secret/config را داوری کنید."}]
+    },
+    {
+      "conceptId": "C-ops-deploy-729", "assessmentId": "A-ops-deploy-729", "exerciseId": "E-ops-deploy-729", "verdict": "defect",
+      "reason": "ساخت container بدون secret، مدیریت پیکربندی را پوشش کامل نمی‌دهد: precedence، مقدار نامعتبر/مفقود و اعتبارسنجی پیش از اجرا خواسته نشده است. ورودی و artifact عمومی و معیارهای مشترک برای L4 پیکربندی شاهد تفکیک‌کننده ندارند.",
+      "findings": [{"id": "SAO-010", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "عمل اصلی configuration loading/validation از قرارداد سنجش حذف شده است.", "example": "taskSpec صرفاً تکلیف container را با «بخش مورد داوری: Configuration Management» تکرار می‌کند؛ پاسخ می‌تواند تنظیمات را hard-code کند و فقط secret را در image نگذارد.", "requiredChange": "نوع ورودی تنظیمات، تقدم منابع، خطای مقدار نامعتبر و خروجی امن config را در قرارداد روشن کنید و rubric صحت validation، رفتار fail-fast و عدم افشای secret را بسنجد."}]
+    },
+    {
+      "conceptId": "C-ops-deploy-730", "assessmentId": "A-ops-deploy-730", "exerciseId": "E-ops-deploy-730", "verdict": "defect",
+      "reason": "قرار دادن سقف منابع مرتبط است، ولی نوشتن limit با اثبات اجرای آن و تحلیل رفتار زیر فشار یکی نیست. input بار/تجاوز از حد را تعریف نکرده و artifact و rubric شاهد enforcement و تشخیص throttling/OOM برای L4 را الزام نمی‌کنند.",
+      "findings": [{"id": "SAO-011", "field": "exercise.inputSpec/expectedArtifact; assessment.taskSpec/rubric; concept.masteryCriteria", "problem": "فقط پیکربندی limit مطالبه شده و اعمال واقعی و پیامد آن موضوع داوری مشخص نیست.", "example": "عبارت تکلیف «با سقف منابع بسازید» است؛ هیچ الزام به شاهد مؤثر بودن محدودیت، تشخیص خاتمه ناشی از کمبود حافظه یا افت CPU وجود ندارد.", "requiredChange": "قرارداد بار کنترل‌شده و شاهد حد مؤثر و رفتار هنگام فشار را مشخص کند؛ rubric پیکربندی را از enforcement و تشخیص علت شکست و انتخاب limit جدا بسنجد."}]
+    },
+    {
+      "conceptId": "C-ops-performance-731", "assessmentId": "A-ops-performance-731", "exerciseId": "E-ops-performance-731", "verdict": "defect",
+      "reason": "baseline و percentiles شاهد آزمون کارایی‌اند، اما CPU profiling نیستند. input و task هیچ profile پردازنده، stack یا hotspot نمی‌خواهند و artifact/rubric عمومی اجازه می‌دهند بدون نسبت‌دادن هزینه به کد، L4 این مفهوم هدف‌گذاری شود.",
+      "findings": [{"id": "SAO-012", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "اندازه‌گیری خروجی سامانه به جای پروفایل و تحلیل علت مصرف CPU سنجیده می‌شود.", "example": "taskSpec: «baseline محلی ثبت کنید؛ p50/p95/p99، throughput و RSS را با warmup و تعداد تکرار گزارش و هدف را بعد از baseline تعیین کنید. بخش مورد داوری: CPU Profiling. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» هیچ CPU profile در خروجی لازم نیست.", "requiredChange": "قرارداد شاهد profile و تحلیل hotspot، تفکیک انتظار I/O از کار CPU و ارتباط تغییر با هزینه را الزام و در rubric داوری کنید؛ معیارهای baseline را شاهد مکمل نگه دارید."}]
+    },
+    {
+      "conceptId": "C-ops-performance-732", "assessmentId": "A-ops-performance-732", "exerciseId": "E-ops-performance-732", "verdict": "defect",
+      "reason": "RSS بخشی از اندازه‌گیری حافظه است، ولی به‌تنهایی heap profiling، retained reference یا تشخیص leak را نمی‌سنجد. ورودی فاقد قرارداد رشد/حفظ حافظه است و artifact و rubric رابطهٔ شواهد heap و علت را برای L4 لازم نمی‌دانند.",
+      "findings": [{"id": "SAO-013", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "مشاهدهٔ RSS به‌جای تحلیل پروفایل حافظه پذیرفتنی مانده است.", "example": "taskSpec همان «p50/p95/p99، throughput و RSS» را برای Memory Profiling می‌خواهد؛ هیچ heap snapshot، مسیر نگهداری reference یا جداسازی heap/external/RSS در قرارداد خروجی نیست.", "requiredChange": "قرارداد دادهٔ حافظه و شاهد مقایسهٔ تخصیص/نگهداری را مشخص و rubric را به استنتاج علت، محدودیت GC و تفکیک حافظهٔ Node از worker/browser متصل کنید."}]
+    },
+    {
+      "conceptId": "C-ops-performance-733", "assessmentId": "A-ops-performance-733", "exerciseId": "E-ops-performance-733", "verdict": "defect",
+      "reason": "این تکلیف از نظر معنایی با Performance Testing هم‌راستاست و baseline پیش از target و warmup/repetition را درست جدا می‌کند؛ نقص در عملیاتی‌نبودن rubric و شاهد است. input جمعیت/بار را نمی‌بندد و artifact دادهٔ خام و estimator و حدود تفسیر را الزام نمی‌کند؛ L4 با گزارش چند عدد احرازشدنی نیست.",
+      "findings": [{"id": "SAO-014", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "تعاریف تفصیلی metrics در planning-policy وجود دارد، ولی در این قرارداد مشخص نشده کدام شاهد و کنترل کیفیت اندازه‌گیری شرط قبولی است.", "example": "taskSpec می‌گوید «p50/p95/p99، throughput و RSS را با warmup و تعداد تکرار گزارش»؛ rubric فقط «صحت مفهوم و نتیجه» می‌گوید. حفظ samples، quantile estimator، اندازهٔ جمعیت، نویز و جداکردن correctness/performance معیار مخصوص ندارند.", "requiredChange": "به قرارداد metricهای مرتبط policy ارجاع قابل ردیابی بدهید و ورودی workload و artifact دادهٔ خام/محیط/تکرار و داوری اعتبار مقایسه، tails و شکست‌ها را مشخص کنید."}]
+    },
+    {
+      "conceptId": "C-ops-performance-734", "assessmentId": "A-ops-performance-734", "exerciseId": "E-ops-performance-734", "verdict": "defect",
+      "reason": "اندازه‌گیری baseline مقدمهٔ برنامه‌ریزی ظرفیت است؛ پیش‌بینی ظرفیت تحت بار هدف، بودجهٔ منابع، گلوگاه و حاشیهٔ اطمینان خواسته نشده است. input فاقد تقاضای هدف و artifact/rubric فاقد تصمیم ظرفیت است؛ تکلیف L4 را به benchmark تقلیل می‌دهد.",
+      "findings": [{"id": "SAO-015", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "تبدیل اندازه‌گیری به تصمیم و حدود اعتبار ظرفیت در قرارداد نیست.", "example": "taskSpec تا «هدف را بعد از baseline تعیین کنید» پیش می‌رود و سپس «Capacity Planning» را نام می‌برد؛ نیازی به برآورد بار قابل تحمل، backlog، headroom یا ظرفیت worker نیست.", "requiredChange": "در طرح، تقاضا و محدودیت منابع و artifact تصمیم ظرفیت و فرض‌ها مشخص شود؛ rubric استنتاج از baseline، گلوگاه، حاشیه و حدود extrapolation را بسنجد."}]
+    },
+    {
+      "conceptId": "C-ops-performance-735", "assessmentId": "A-ops-performance-735", "exerciseId": "E-ops-performance-735", "verdict": "defect",
+      "reason": "latency و throughput عمومی وضعیت صف را مشخص نمی‌کنند. ورودی و تکلیف backlog، سن قدیمی‌ترین کار، انتظار صف و وضعیت in-flight را الزام نمی‌کنند و artifact/rubric برای تشخیص مستقل انسداد صف در L4 شاهد ندارند.",
+      "findings": [{"id": "SAO-016", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "benchmark کلی جای پایش صف نشسته و مرز queue wait با زمان سرویس مشخص نشده است.", "example": "taskSpec برای Queue Monitoring فقط «p50/p95/p99، throughput و RSS» می‌خواهد. planning-policy شاخص queue-latency مستقل دارد، اما این ID الزام محاسبه یا داوری آن را ثبت نکرده است.", "requiredChange": "قرارداد وضعیت/رخداد صف و شاهد backlog و wait با مرز زمانی و تفکیک delivery/retry را تعیین کنید؛ rubric علت رشد صف و تفاوت نرخ ورود و خدمت را بسنجد."}]
+    },
+    {
+      "conceptId": "C-ops-performance-736", "assessmentId": "A-ops-performance-736", "exerciseId": "E-ops-performance-736", "verdict": "defect",
+      "reason": "گزارش کارایی، مدیریت چرخهٔ عمر worker را ثابت نمی‌کند. input هیچ تغییر در سلامت/توقف/راه‌اندازی کارگر را تعریف نکرده و task و artifact/rubric فاقد شاهد کنترل worker برای L4 هستند.",
+      "findings": [{"id": "SAO-017", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "عملیات start/stop/drain/restart و سقف هم‌زمانی worker سنجیده نمی‌شود.", "example": "همان تکلیف «baseline محلی ثبت کنید؛ p50/p95/p99، throughput و RSS ...» با پسوند Worker Management آمده است؛ پاسخ یک‌پردازه‌ای بدون مدیریت هیچ worker می‌تواند این اندازه‌گیری‌ها را ارائه کند.", "requiredChange": "در قرارداد، وضعیت‌های کارگر و مدیریت failure/drain و شاهد تعداد مؤثر و cleanup را مشخص و rubric صحت کنترل چرخهٔ عمر و انتخاب ظرفیت worker را داوری کند."}]
+    },
+    {
+      "conceptId": "C-ops-recovery-737", "assessmentId": "A-ops-recovery-737", "exerciseId": "E-ops-recovery-737", "verdict": "defect",
+      "reason": "عدم تطابق روشن است: task مربوط به restore پشتیبان و RTO است، نه خاموشی امن. همان restore در inputSpec و masteryCriteria تکرار شده، expectedArtifact عمومی است و rubric هیچ شرط signal/drain/cleanup ندارد؛ بنابراین L4 Graceful Shutdown با این قرارداد سنجیده نمی‌شود.",
+      "findings": [{"id": "SAO-018", "field": "assessment.taskSpec; exercise.inputSpec/expectedArtifact/acceptanceCriteria; assessment.rubric; concept.scope/masteryCriteria", "problem": "تکلیف restore به‌جای Graceful Shutdown قرار گرفته و هیچ رفتار الزامیِ خاموشی حین کار ندارد.", "example": "متن دقیق A-ops-recovery-737.taskSpec: «backup را restore کنید و RTO اندازه‌گیری‌شده و دستور خرابی/بازگشت را در runbook قابل اجرا ثبت کنید. بخش مورد داوری: Graceful Shutdown. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» متن دقیق E-ops-recovery-737.inputSpec: «fixture کنترل‌شدهٔ نسخهٔ درس L-ops-recovery با یک تغییر اعلام‌نشده در Graceful Shutdown؛ backup را restore کنید و RTO اندازه‌گیری‌شده و دستور خرابی/بازگشت را در runbook قابل اجرا ثبت کنید. فایل اجرایی در Gate تولید درس ساخته خواهد شد.» متن دقیق expectedArtifact: «کد/تحلیل مستقل، ورودی و خروجی، فرمان اجرا، نسخه، سناریوی شکست و دلیل انتخاب».", "requiredChange": "قرارداد همین سه ID باید دریافت signal حین کار، توقف پذیرش کار تازه، drain یا لغو محدود کار جاری، flush/checkpoint مناسب، بستن منابع و رفتار پایان مهلت را الزام کند؛ artifact و rubric باید ایمنی داده و پایان منابع را بسنجند. restore موضوع مستقل recovery/backup بماند؛ در این نوبت فقط نقص گزارش می‌شود."}]
+    },
+    {
+      "conceptId": "C-ops-recovery-738", "assessmentId": "A-ops-recovery-738", "exerciseId": "E-ops-recovery-738", "verdict": "defect",
+      "reason": "restore و RTO با Recovery مرتبط‌اند؛ اما دادهٔ مبدأ/پس از restore، معیار صحت بازیابی و دادهٔ ازدست‌رفته روشن نیست. artifact صرفاً عمومی و rubric فاقد آزمون اعتبار بازیابی است؛ اندازه‌گیری زمان به‌تنهایی L4 بازیابی را احراز نمی‌کند.",
+      "findings": [{"id": "SAO-019", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "بازگشت سرویس از درستی دادهٔ بازگردانی‌شده جدا و قابل داوری نشده است.", "example": "taskSpec: «backup را restore کنید و RTO اندازه‌گیری‌شده ... ثبت کنید»؛ بدون مرجع داده و integrity criterion، خروجی ناقص ولی سریع می‌تواند شاهد ظاهری recovery باشد.", "requiredChange": "در طرح، نقطهٔ خرابی و وضعیت مورد انتظار پس از بازیابی، مرجع تطبیق داده، مرز زمان بازیابی و حدود افت داده مشخص و rubric به صحت و کامل‌بودن recovery، نه صرفاً RTO، متصل شود."}]
+    },
+    {
+      "conceptId": "C-ops-recovery-739", "assessmentId": "A-ops-recovery-739", "exerciseId": "E-ops-recovery-739", "verdict": "defect",
+      "reason": "آزمون restore جزء ضروری پشتیبان‌گیری است و جهت طرح مناسب است؛ ولی ساخت نسخهٔ سازگار، زمان/دامنهٔ backup و راستی‌آزمایی آن الزام نشده است. input و artifact عمومی و rubric مشترک اجازه می‌دهند restore نسخهٔ آماده جای توانایی L4 Backup را بگیرد.",
+      "findings": [{"id": "SAO-020", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "تولید و اعتبارسنجی خودِ backup از فرایند سنجش حذف شده است.", "example": "تنها عمل صریح taskSpec «backup را restore کنید» است؛ نوع snapshot، سازگاری داده حین نوشتن، checksum و مرز دادهٔ قابل بازیابی به‌عنوان شاهد لازم تعریف نشده‌اند.", "requiredChange": "قرارداد انتخاب/ساخت backup سازگار، دامنه و نقطهٔ زمانی، صحت و حدود بازیابی را مشخص کند و rubric تفاوت وجود فایل backup با پشتیبان قابل بازیابی را بسنجد."}]
+    },
+    {
+      "conceptId": "C-ops-recovery-740", "assessmentId": "A-ops-recovery-740", "exerciseId": "E-ops-recovery-740", "verdict": "defect",
+      "reason": "درخواست runbook قابل اجرا با مستندات عملیات هم‌راستاست؛ نقص در نبود قرارداد محتوا و آزمون کاربردپذیری سند است. artifact عمومی حتی runbook را صریحاً نام نمی‌برد و rubric پیش‌شرط، reset، راستی‌آزمایی و بازگشت را برای L4 مستندسازی نمی‌سنجد.",
+      "findings": [{"id": "SAO-021", "field": "exercise.expectedArtifact/inputSpec; assessment.rubric; concept.masteryCriteria", "problem": "عبارت runbook قابل اجرا بدون معیار سنجش استقلال اپراتور و قابل بازتولید بودن دستورها آمده است.", "example": "taskSpec «دستور خرابی/بازگشت را در runbook قابل اجرا ثبت کنید» می‌خواهد؛ rubric هیچ criterion برای پیش‌شرط فرمان، نشانهٔ موفقیت، مسیر خطا و reset سند ندارد.", "requiredChange": "artifact runbook و اجزای عملیاتی آن را صریح الزام و rubric را به توان اجرای سند بدون دانش پنهان، تأیید نتیجه، rollback و reset متصل کنید."}]
+    },
+    {
+      "conceptId": "C-distributed-lease-746", "assessmentId": "A-distributed-lease-746", "exerciseId": "E-distributed-lease-746", "verdict": "defect",
+      "reason": "worker کند و fencing یک failure مهم معماری کارگر است، ولی تقسیم مسئولیت، جریان job/result، مالکیت state و انتخاب معماری را نمی‌سنجد. input و artifact عمومی و rubric غیرتخصصی پوشش مستقل L4 Worker Architecture را از توضیح lease جدا نمی‌کنند.",
+      "findings": [{"id": "SAO-022", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "یک جنبهٔ coordination جای قرارداد کامل‌تر تصمیم معماری کارگر را گرفته است.", "example": "taskSpec: «lease منقضی‌شده و worker کند را مدل کنید؛ fencing و lock را با مرز اثر توضیح دهید. بخش مورد داوری: Worker Architecture. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» طرح مسئولیت و lifecycle کارگر/صف/ذخیره الزام نشده است.", "requiredChange": "قرارداد معماری باید مسئولیت‌ها، جریان کار و state و گزینه‌های معماری با هزینه و failure boundary را مشخص و در artifact و rubric داوری کند؛ زیرساخت پیچیدهٔ واقعی شرط این Gate نشود."}]
+    },
+    {
+      "conceptId": "C-distributed-lease-747", "assessmentId": "A-distributed-lease-747", "exerciseId": "E-distributed-lease-747", "verdict": "defect",
+      "reason": "lease بخشی از صف کار است، ولی قرارداد enqueue/reserve/ack، persistence و redelivery در task/input تعریف نشده‌اند. artifact عمومی و rubric مشترک اجازه می‌دهند بدون مدل lifecycle صف، هدف L4 Job Queue دنبال شود.",
+      "findings": [{"id": "SAO-023", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "مدل صف و معنای تحویل/تأیید به توضیح lock و fencing تقلیل یافته است.", "example": "taskSpec همان «lease منقضی‌شده و worker کند را مدل کنید؛ fencing و lock را با مرز اثر توضیح دهید» با پسوند Job Queue است؛ هیچ معیار مشاهده‌پذیر برای ack پیش/پس از effect یا از دست‌نرفتن job ندارد.", "requiredChange": "قرارداد state و عملیات صف، مرز دوام و ack/redelivery و artifact گذارها را روشن و rubric عدم گم‌شدن کار و حدود تضمین تحویل را بسنجد."}]
+    },
+    {
+      "conceptId": "C-distributed-lease-748", "assessmentId": "A-distributed-lease-748", "exerciseId": "E-distributed-lease-748", "verdict": "defect",
+      "reason": "مدل worker کند و lease منقضی برای coordination مرتبط است؛ ولی invariants مالکیت، رقابت و شرط پیشرفت را مشخص نمی‌کند. برای L4 ورودی زمانی/رقابتی و artifact مدل یا trace و rubric ایمنی و پیشرفت لازم است، نه فقط توضیح عمومی fencing.",
+      "findings": [{"id": "SAO-024", "field": "exercise.inputSpec/expectedArtifact; assessment.taskSpec/rubric; concept.masteryCriteria", "problem": "قراردادِ قابل داوری برای رقابت دو مالک و تمایز safety/liveness ثبت نشده است.", "example": "«lease منقضی‌شده و worker کند را مدل کنید» می‌تواند با یک شرح بدون ترتیب رقابت پاسخ داده شود؛ معیارهای عمومی rubric نمی‌گویند کدام تاریخچه نقض هماهنگی است.", "requiredChange": "در طرح، invariant و فرض خرابی/زمان و artifact تاریخچهٔ رقابت مشخص شود؛ rubric ایمنی مالکیت، جلوگیری از stale effect و امکان ادامهٔ کار پس از شکست را مستقل بسنجد."}]
+    },
+    {
+      "conceptId": "C-distributed-lease-749", "assessmentId": "A-distributed-lease-749", "exerciseId": "E-distributed-lease-749", "verdict": "defect",
+      "reason": "تکلیف lock/fencing و worker کند برای Distributed Locking مناسب است و مرز effect را درست مطرح می‌کند؛ نقص در input و شاهد و rubric است. هیچ قرارداد رقابت مالک‌ها و الزام رد اثر stale در مقصد وجود ندارد تا L4 از بیان نام fencing تفکیک شود.",
+      "findings": [{"id": "SAO-025", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "توضیح fencing از اثبات محل enforcement و معنای lock جدا نشده است.", "example": "taskSpec می‌گوید «fencing و lock را با مرز اثر توضیح دهید»؛ artifact می‌تواند صرفاً تحلیل باشد و rubric برای مالکیت، آزادسازی توسط مالک و رد توکن کهنه criterion ندارد.", "requiredChange": "قرارداد ترتیب رقابت و محل کنترل مالکیت/توکن و شاهد پذیرش یا رد اثر را مشخص کنید؛ rubric حدود تضمین lock، stale owner و فرضیات مقصد را داوری کند."}]
+    },
+    {
+      "conceptId": "C-distributed-lease-750", "assessmentId": "A-distributed-lease-750", "exerciseId": "E-distributed-lease-750", "verdict": "defect",
+      "reason": "انقضای lease و worker کند مستقیماً با مفهوم هم‌راستاست؛ بااین‌حال تمدید، زمان معتبر، واگذاری مجدد و پایان مالکیت در input/mastery روشن نیست. artifact و rubric عمومی مدل L4 lease و محدودیت آن را قابل تفکیک نکرده‌اند.",
+      "findings": [{"id": "SAO-026", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "مدل زمانی و داوری رفتار پیش و پس از expiry/renewal مشخص نشده است.", "example": "taskSpec صرفاً «lease منقضی‌شده و worker کند را مدل کنید» می‌گوید؛ مشخص نیست پاسخ باید از ادامهٔ محاسبهٔ worker پس از expiry و ممنوعیت اثر آن چه شاهدی بدهد.", "requiredChange": "قرارداد اعتبار زمانی، تمدید و واگذاری مجدد و فرض clock را مشخص و rubric را به تشخیص مالک معتبر و محدودیت lease در متوقف‌کردن worker متصل کنید."}]
+    },
+    {
+      "conceptId": "C-distributed-effects-751", "assessmentId": "A-distributed-effects-751", "exerciseId": "E-distributed-effects-751", "verdict": "defect",
+      "reason": "تحویل تکراری و دفاع از اثر idempotent با موضوع هم‌راستاست؛ ولی تعداد و وضعیت اثر نهایی و کلید idempotency و مرز atomicity الزام شاهد ندارند. input و artifact/rubric عمومی، idempotent بودن واقعی effect را برای L4 از ادعای توصیفی جدا نمی‌کنند.",
+      "findings": [{"id": "SAO-027", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "ناوردای اثر نهایی و داوری duplicate هم‌زمان در قرارداد نیست.", "example": "taskSpec: «job تکراری را پس از قطع شبکه تحویل دهید؛ at-least-once را با اثر idempotent و checkpoint دفاع کنید.» هیچ criterion برای تعداد اثر نهایی، کلید پایدار یا فاصلهٔ effect/ثبت کلید مشخص نشده است.", "requiredChange": "قرارداد identity و effect و حالت پیش/پس از تکرار را تعیین کنید؛ artifact و rubric باید یکتایی اثر در مرز اعلام‌شده و حدود تضمین در crash و concurrency را بسنجند."}]
+    },
+    {
+      "conceptId": "C-distributed-effects-752", "assessmentId": "A-distributed-effects-752", "exerciseId": "E-distributed-effects-752", "verdict": "defect",
+      "reason": "تکرار تحویل پس از قطع شبکه به at-least-once مربوط است؛ ولی اثبات عدم گم‌شدن کار تا تکمیل و فرضیات ack/redelivery بیان نشده است. artifact و rubricِ عمومی می‌توانند صرفاً تحمل duplicate را به‌جای تضمین تحویل L4 بپذیرند.",
+      "findings": [{"id": "SAO-028", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "پذیرش duplicate از تضمین حداقل یک پردازش و شروط ادامهٔ تحویل تفکیک نشده است.", "example": "taskSpec می‌خواهد «job تکراری را پس از قطع شبکه تحویل دهید»؛ تولید دستی یک duplicate به‌تنهایی نشان نمی‌دهد job تأییدنشده پس از خرابی worker گم نمی‌شود.", "requiredChange": "قرارداد ack و دوام کار و redelivery و فرض ادامهٔ سرویس را مشخص کنید؛ rubric عدم افت job، امکان تکرار و تفاوت delivery با effect را جدا داوری کند."}]
+    },
+    {
+      "conceptId": "C-distributed-effects-753", "assessmentId": "A-distributed-effects-753", "exerciseId": "E-distributed-effects-753", "verdict": "defect",
+      "reason": "job تکراری موضوع مستقیم این مفهوم است؛ نقص آن است که هویت job/attempt، duplicate هم‌زمان و تعداد processing در برابر effect به معیار قابل مشاهده تبدیل نشده‌اند. input و artifact/rubric عمومی برای تحلیل و تشخیص مستقل L4 کفایت ندارند.",
+      "findings": [{"id": "SAO-029", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "تشخیص تکرار پردازش از تکرار اثر و retry معمولی، شاهد تخصصی و criterion ندارد.", "example": "taskSpec مشترک «at-least-once را با اثر idempotent و checkpoint دفاع کنید» دارد؛ expectedArtifact شمارش attemptهای پردازش و effects نهایی را الزام نمی‌کند.", "requiredChange": "قرارداد identity و رخدادهای duplicate و artifact شمارش پردازش/اثر را مشخص کنید؛ rubric تشخیص و توضیح duplicate متوالی/هم‌زمان و مرز dedup را بسنجد."}]
+    },
+    {
+      "conceptId": "C-distributed-effects-754", "assessmentId": "A-distributed-effects-754", "exerciseId": "E-distributed-effects-754", "verdict": "defect",
+      "reason": "checkpoint در تکلیف فقط نام برده شده و تعریف state پایدار، محل commit و resume الزام نشده است. تحویل job تکراری پس از قطع شبکه به‌تنهایی توان طراحی نقطهٔ ادامه در L4 را نمی‌سنجد؛ input و artifact/rubric آن را صریح نمی‌کنند.",
+      "findings": [{"id": "SAO-030", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "checkpoint به جزء توضیح دفاع بدل شده، نه عملیات ثبت و استفاده از وضعیت پیشرفت با مرز دوام.", "example": "تنها عبارت اختصاصی «با اثر idempotent و checkpoint دفاع کنید» است؛ هیچ crash پیش/پس از ثبت checkpoint یا شاهد ازسرگیری از state پایدار لازم نیست.", "requiredChange": "قرارداد دادهٔ checkpoint، ترتیب آن نسبت به effect و مرز resume را مشخص و artifact/rubric را به جلوگیری از افت یا پرش کار در crash متصل کنید."}]
+    },
+    {
+      "conceptId": "C-distributed-effects-755", "assessmentId": "A-distributed-effects-755", "exerciseId": "E-distributed-effects-755", "verdict": "defect",
+      "reason": "تکرار تحویل پس از قطع شبکه جنبه‌ای از بازیابی است، اما بازسازی وضعیت صف/کارهای جاری/پیشرفت از ذخیرهٔ پایدار را نمی‌خواهد. input و artifact و rubric مشترک، تحویل دوباره را از State Recovery مستقل L4 تفکیک نمی‌کنند.",
+      "findings": [{"id": "SAO-031", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "بازیابی state و تطبیق وضعیت قبل و بعد از restart به عملیات الزامی تبدیل نشده است.", "example": "taskSpec مشترک فقط «job تکراری را پس از قطع شبکه تحویل دهید» است؛ اجرای مجدد روی state خالی هم می‌تواند این جمله را برآورده کند، بدون اثبات بازسازی pending/in-flight/completed.", "requiredChange": "قرارداد state پایدار و نقطهٔ restart و وضعیت قابل انتظار بازیابی را مشخص کنید؛ rubric تطبیق پیشرفت، عدم افت job و حدود بازپردازش را بسنجد."}]
+    },
+    {
+      "conceptId": "C-distributed-failure-756", "assessmentId": "A-distributed-failure-756", "exerciseId": "E-distributed-failure-756", "verdict": "defect",
+      "reason": "replay محدود و منع storm مرتبط‌اند، ولی انتقال retry میان workerها و بودجهٔ مشترک attempt را الزام نمی‌کنند. ورودی می‌تواند یک worker داشته باشد و artifact/rubric عمومی شاهد حفظ attempt count و تأخیر در L4 Retry Across Workers را نمی‌خواهند.",
+      "findings": [{"id": "SAO-032", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "DLQ/replay جای سنجش retry واقعاً میان چند worker را گرفته است.", "example": "taskSpec: «poison job را به DLQ ببرید و replay محدود با نسخهٔ handler را بدون ایجاد retry storm آزمایش کنید. بخش مورد داوری: Retry Across Workers. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» بودجهٔ attempt در تحویل به worker جدید موضوع معیار نیست.", "requiredChange": "قرارداد جابه‌جایی مالک/worker، attempt پایدار و بودجه/تأخیر مشترک را تعیین و artifact/rubric را به منع reset بودجه و تکثیر retry متصل کنید."}]
+    },
+    {
+      "conceptId": "C-distributed-failure-757", "assessmentId": "A-distributed-failure-757", "exerciseId": "E-distributed-failure-757", "verdict": "defect",
+      "reason": "poison job، DLQ و replay با handler نسخه‌دار کاملاً با موضوع هم‌راستاست؛ نقص در معیار قبولی و شاهد است. input و artifact مشخص نمی‌کنند کدام metadata و شرط replay باید حفظ شود و rubric عمومی برای L4 DLQ کفایت ندارد.",
+      "findings": [{"id": "SAO-033", "field": "exercise.inputSpec/expectedArtifact; assessment.rubric; concept.masteryCriteria", "problem": "قرارداد خروجی DLQ و داوری replay امن و محدود روشن نیست.", "example": "taskSpec «poison job را به DLQ ببرید و replay محدود با نسخهٔ handler» می‌خواهد؛ rubric شرط حفظ علت شکست/attempt و نسخه، حد replay و قرنطینهٔ مجدد را مشخص نکرده است.", "requiredChange": "artifact رکورد DLQ و نتیجهٔ replay را صریح کنید؛ rubric حفظ هویت و علت، شرط قابلیت replay، بودجه و جلوگیری از چرخهٔ تکرار یا اثر اضافی را بسنجد."}]
+    },
+    {
+      "conceptId": "C-distributed-failure-758", "assessmentId": "A-distributed-failure-758", "exerciseId": "E-distributed-failure-758", "verdict": "defect",
+      "reason": "مهار poison job یک خرابی موضعی است و به‌تنهایی دامنه‌های خرابی را نمی‌سنجد. task/input خرابی مشترک میزبان/صف/ذخیره را تعریف نمی‌کنند و artifact/rubric فاقد مدل blast radius و تحلیل جداسازی L4 هستند.",
+      "findings": [{"id": "SAO-034", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "مرز خرابی و وابستگی مشترک با DLQ یک job جایگزین شده است.", "example": "همان «poison job را به DLQ ببرید ...» با پسوند Failure Domains آمده است؛ می‌توان DLQ را درست پیاده کرد ولی همهٔ workerها و ذخیره را در یک دامنهٔ شکست ناشناخته نگه داشت.", "requiredChange": "در قرارداد، دامنه‌ها و وابستگی مشترک و artifact تحلیل اثر شکست بر اجزا را تعیین کنید؛ rubric قابلیت ادامهٔ بخش سالم و حدود جداسازی را بسنجد."}]
+    },
+    {
+      "conceptId": "C-distributed-failure-759", "assessmentId": "A-distributed-failure-759", "exerciseId": "E-distributed-failure-759", "verdict": "defect",
+      "reason": "DLQ و replay محدود عملیات مقیاس‌پذیری افقی نیستند. task/input تغییر تعداد worker یا گلوگاه مشترک را الزام نمی‌کنند و artifact و rubric هیچ مقایسهٔ ظرفیت/هزینه و حفظ صحت در L4 Horizontal Scaling ندارند.",
+      "findings": [{"id": "SAO-035", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "تکلیف کنترل خطا به‌جای تحلیل افزایش تعداد worker و محدودیت scale قرار گرفته است.", "example": "taskSpec دقیقاً «poison job را به DLQ ببرید و replay محدود با نسخهٔ handler را بدون ایجاد retry storm آزمایش کنید. بخش مورد داوری: Horizontal Scaling. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» هیچ تغییری در تعداد worker یا توزیع کار لازم نیست.", "requiredChange": "قرارداد مقایسهٔ تعداد worker تحت بار و منابع کنترل‌شده و صحت توزیع کار را مشخص کنید؛ rubric گلوگاه، هزینهٔ coordination، سقف منبع و عدم تضمین افزایش خطی throughput را بسنجد."}]
+    },
+    {
+      "conceptId": "C-distributed-guarantees-760", "assessmentId": "A-distributed-guarantees-760", "exerciseId": "E-distributed-guarantees-760", "verdict": "defect",
+      "reason": "دو مرز DB و اثر خارجی به تضمین تراکنش/اثر مربوط‌اند، اما مدل سازگاری خواندن/نوشتن و تاریخچهٔ هم‌زمان را الزام نمی‌کنند. input و artifact/rubric عمومی علاوه بر این mismatch، طراحی مستقل متناسب با هدف L5 و اتصال صریح بازبینی را ندارند.",
+      "findings": [
+        {"id": "SAO-036", "field": "assessment.taskSpec/rubric; exercise.inputSpec/expectedArtifact; concept.masteryCriteria", "problem": "سنجش Consistency به توضیح مرز exactly-once تقلیل یافته و مدل مشاهده‌پذیر خواندن/نوشتن ندارد.", "example": "taskSpec: «برای DB داخلی و اثر خارجی دو مرز تضمین جدا بنویسید و counterexample ادعای exactly-once سراسری ارائه دهید. بخش مورد داوری: Consistency. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» هیچ تاریخچهٔ خواندن stale یا ترتیب دیدن تغییرات الزامی نیست.", "requiredChange": "قرارداد مدل سازگاری و تاریخچهٔ عملیات و فرضیات و artifact تصمیم/مقایسه را مشخص و rubric نقض یا حفظ مدل انتخابی و trade-off آن را داوری کند."},
+        {"id": "SAO-042", "field": "concept.masteryLevel/masteryCriteria; assessment.targetLevel/rubric/evidenceContract", "problem": "L5 سطح هدف است، اما قرارداد اتمیک نه طراحی و دفاع اختصاصی را صورت‌بندی کرده و نه review مستقل را شرط صریح احراز می‌کند؛ not-performed فقط وضعیت فعلی است.", "example": "targetLevel و masteryLevel برابر L5، rubric همان ۴۰/۳۰/۲۰/۱۰ عمومی و independentReview برابر not-performed است. منع خودکار و شرط independent review در mastery-rubric و policy نهایی وجود دارد؛ این داده شاهد اعطای خودکار نیست.", "requiredChange": "شرط سراسری منع اعطای خودکار و الزام مجموعهٔ شواهد و دفاع و review مستقل را صریحاً به همین ارزیابی وصل و معیار طراحی L5 را عملیاتی کنید؛ تا تحقق واقعی، سطح کسب‌شده اعلام نشود."}
+      ]
+    },
+    {
+      "conceptId": "C-distributed-guarantees-761", "assessmentId": "A-distributed-guarantees-761", "exerciseId": "E-distributed-guarantees-761", "verdict": "defect",
+      "reason": "تکلیف مرز DB/اثر خارجی اساساً فشار برگشتی را نمی‌سنجد؛ تولیدکنندهٔ سریع، مصرف‌کنندهٔ کند، صف محدود و انتشار فشار الزام نشده‌اند. input و artifact/rubric عمومی این نقص را جبران نمی‌کنند؛ هدف L5 نیز بدون طراحی و دفاع خاص backpressure تعیین شده است.",
+      "findings": [
+        {"id": "SAO-037", "field": "assessment.taskSpec; exercise.inputSpec/expectedArtifact/acceptanceCriteria; assessment.rubric; concept.masteryCriteria", "problem": "عدم تطابق مستقیم Backpressure با تکلیف exactly-once و مرز اثر وجود دارد.", "example": "taskSpec دقیقاً «برای DB داخلی و اثر خارجی دو مرز تضمین جدا بنویسید و counterexample ادعای exactly-once سراسری ارائه دهید. بخش مورد داوری: Backpressure. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» پاسخ می‌تواند بدون صف یا مصرف‌کنندهٔ کند نوشته شود.", "requiredChange": "قرارداد باید انتقال فشار از sink کند به ورودی، محدودیت buffer/in-flight، سیاست پذیرش/رد یا توقف و شاهد رفتار تحت بار را بسنجد؛ rubric و mastery به صحت boundedness و trade-off و مرز توزیع‌شده متصل شوند."},
+        {"id": "SAO-043", "field": "concept.masteryLevel/masteryCriteria; assessment.targetLevel/rubric/evidenceContract", "problem": "تکلیف ناسازگار و rubric عمومی شواهد طراحی حرفه‌ای L5 نمی‌سازند؛ اتصال review مستقل به تصمیم احراز این ID صریح نیست.", "example": "L5 در targetLevel ثبت شده، ولی independentReview=not-performed است و task هیچ طراحی جریان فشار نمی‌خواهد. وجود L5Requires در planning-policy.final فقط شرط سیاستی نهایی است، نه review انجام‌شده یا اعطای mastery.", "requiredChange": "پس از اصلاح هم‌راستایی موضوع، تناسب L4/L5 و در صورت حفظ L5، مجموعهٔ شواهد طراحی، دفاع و شرط review مستقل همین ID را مشخص کنید؛ امتیاز rubric به‌تنهایی سطح اعطا نکند."}
+      ]
+    },
+    {
+      "conceptId": "C-distributed-guarantees-762", "assessmentId": "A-distributed-guarantees-762", "exerciseId": "E-distributed-guarantees-762", "verdict": "defect",
+      "reason": "تفکیک DB داخلی از اثر خارجی و counterexample سراسری از نظر معنایی مناسب است؛ نقص در کفایت سطح و معیار است. input عملیاتی و artifact تخصصی تعریف نشده و rubric عمومی یک پاسخ تحلیلی را از طراحی، دفاع و مجموعهٔ شواهد لازم L5 جدا نمی‌کند.",
+      "findings": [
+        {"id": "SAO-038", "field": "exercise.inputSpec/expectedArtifact; assessment.taskSpec/rubric; concept.masteryCriteria", "problem": "مرز تضمین مطرح شده، ولی فرضیات، crash window و ناوردای هر مرز معیار داوری مشاهده‌پذیر ندارند.", "example": "taskSpec «دو مرز تضمین جدا بنویسید و counterexample ادعای exactly-once سراسری ارائه دهید» می‌خواهد؛ expectedArtifact عمومی است و rubric شرطی برای توضیح effect-before-checkpoint یا ack-after-effect و امکان کنترل اثر خارجی ندارد.", "requiredChange": "قرارداد تاریخچه و محل crash و فرضیات تراکنش/مقصد اثر و artifact استدلال مرزها را مشخص کنید؛ rubric درستی تضمین محدود و counterexample نقض تضمین سراسری را جدا بسنجد."},
+        {"id": "SAO-044", "field": "concept.masteryLevel/masteryCriteria; assessment.targetLevel/rubric/evidenceContract", "problem": "تکلیف توضیح مرزها به‌تنهایی مجموعهٔ شواهد طراحی حرفه‌ای L5 نیست؛ الزام بازبینی مستقل و دفاع برای احراز همین ID اتصال صریح ندارد.", "example": "targetLevel=L5 و independentReview=not-performed؛ تکلیف به «بنویسید» و «ارائه دهید» محدود است و rubric عمومی است. اسناد سراسری L5 خودکار را منع می‌کنند؛ هیچ اعطای واقعی از این هدف برنامه‌ریزی‌شده استنتاج نمی‌شود.", "requiredChange": "سطح هدف را با دامنهٔ واقعی سنجش منطبق کنید یا قرارداد طراحی و مقایسهٔ راهکار، دفاع و مجموعهٔ شواهد و تأیید مستقل مختص L5 را صریحاً اضافه و به سیاست منع اعطای خودکار متصل کنید."}
+      ]
+    },
+    {
+      "conceptId": "C-capstone-01", "assessmentId": "A-capstone-01", "exerciseId": "E-capstone-01", "verdict": "defect",
+      "reason": "صورت تکلیف منبع دیده‌نشده و اجرای مستقل از تحلیل تا deploy و دفاع را درست مطالبه می‌کند، و F-001 نیز طراحی و ADR و حوزه‌های مستقل را دارد؛ اما ورودی و artifact اتمیک عمومی و rubric چهارعنوانی، تصمیم‌های طراحی مستقل و مرز قبولی آن‌ها را مشخص نمی‌کنند. اتصال A-capstone به F-001 و شرط L5 هم صریح نیست؛ این نقص طرح است، نه ادعای غیبت کامل طراحی یا اجرای ناموفق.",
+      "findings": [
+        {"id": "SAO-039", "field": "assessment.taskSpec/rubric; concept.masteryCriteria; docs/curriculum/diagnostic-and-final-assessment.md#F-001", "problem": "در task طراحی/دفاع به‌صورت کلی وجود دارد، ولی rubric اتمیک معیار مشاهده‌پذیر برای انتخاب مستقل معماری، مقایسهٔ گزینه‌ها، مرز تضمین و دفاع در برابر تغییر نیاز ندارد.", "example": "متن دقیق A-capstone-01.taskSpec: «منبع محلی دیده‌نشده را بدون راهنمای گام‌به‌گام تحلیل، پیاده‌سازی، تست، deploy و در برابر خرابی دفاع کنید. بخش مورد داوری: پروژهٔ دیده‌نشده و دفاع معماری. fixture آزمون با نمونهٔ راهنما یکسان نخواهد بود.» rubric فقط «صحت مفهوم و نتیجه» ۴۰، «تشخیص شکست و حفظ مرز تضمین» ۳۰، «انتقال مستقل به ورودی جدید» ۲۰ و «استدلال و شواهد قابل بازبینی» ۱۰ است. F-001 معماری ۱۵ و دفاع/نگهداری ۵ و کف مستقل L4 دارد، ولی نگاشت صریح این ارزیابی به آن ثبت نشده است.", "requiredChange": "قرارداد اتمیک را صریحاً به نسخهٔ F-001 و ماتریس معیارهای آن متصل کنید و معیارهای طراحی مستقل، گزینه‌های ردشده، فرضیات و مرز تضمین و دفاع را قابل داوری کنید؛ کف حوزه‌ای و منع جبران شکست با مجموع امتیاز حفظ شود."},
+        {"id": "SAO-040", "field": "exercise.inputSpec/expectedArtifact/acceptanceCriteria; assessment.taskSpec", "problem": "قرارداد input اتمیک از یک تغییر در fixture درس می‌گوید و artifact بدیل «کد/تحلیل» است؛ الزام مسئلهٔ ناآشنا و طراحی از نیازمندی و تحویل کد واقعاً اجرایی به‌صورت قابل ردیابی بسته نشده است.", "example": "متن دقیق expectedArtifact: «کد/تحلیل مستقل، ورودی و خروجی، فرمان اجرا، نسخه، سناریوی شکست و دلیل انتخاب». inputSpec: «fixture کنترل‌شدهٔ نسخهٔ درس L-capstone با یک تغییر اعلام‌نشده در پروژهٔ دیده‌نشده و دفاع معماری؛ منبع محلی دیده‌نشده را بدون راهنمای گام‌به‌گام تحلیل، پیاده‌سازی، تست، deploy و در برابر خرابی دفاع کنید. فایل اجرایی در Gate تولید درس ساخته خواهد شد.» F-001 در مقابل، requirements، ADR، data flow، کد قابل اجرا و security/recovery/runbook را صریح می‌خواهد.", "requiredChange": "در سطح برنامه‌ریزی، قرارداد خانوادهٔ مسئلهٔ تازه و محدودیت‌ها و artifactهای اجباری طراحی و implementation را از طریق F-001 به این ID وصل کنید؛ تحلیل جایگزین کد قابل اجرا نشود و تازگی به صرف تغییر نامعلوم محدود نماند. ساخت harness به Gate مربوط موکول بماند."},
+        {"id": "SAO-041", "field": "assessment.rubric/criticalFailures; planning-policy.final; docs/curriculum/diagnostic-and-final-assessment.md#F-001", "problem": "دو قرارداد نهایی مستقل دیده می‌شوند: policy/F-001 کف‌ها و شکست‌های حوزه‌ای دارند، ولی A-capstone فقط سه شکست عمومی دارد و الزام تبعیت از کف‌ها/شکست‌های نهایی را تصریح نمی‌کند.", "example": "criticalFailures اتمیک فقط دسترسی بی‌مجوز، اعلام نتیجهٔ اجرا‌نشده و پنهان‌کردن شکست است. F-001 به‌علاوه secret، دادهٔ نامعتبر، افت silent داده و exactly-once بی‌مرز را شکست بحرانی می‌داند و شاهد conceptId/targetLevel/artifact/result/reviewStatus می‌خواهد. «پنهان‌کردن شکست» همهٔ این خطاهای فنیِ صادقانه ولی مردود را الزاماً پوشش نمی‌دهد.", "requiredChange": "مرجع حاکم پذیرش و شکست‌های بحرانی و ماتریس per-concept را میان A-capstone، F-001 و policy صریح یکسان‌سازی کنید تا هیچ مسیر قبولی صرفاً بر اساس rubric عمومی یا امتیاز کل باقی نماند."},
+        {"id": "SAO-045", "field": "concept.masteryLevel/masteryCriteria; assessment.targetLevel/rubric/evidenceContract; planning-policy.final.L5Requires", "problem": "ممنوعیت اعطای خودکار در اسناد وجود دارد، ولی قرارداد اتمیک L5 شرط صریح تأیید مستقل و مجموعهٔ شواهد طراحی/دفاع را به تصمیم احراز این ID متصل نکرده است.", "example": "A-capstone-01.targetLevel=L5، reviewStatus=planned و evidenceContract.independentReview=not-performed است. F-001 می‌گوید «L5 فقط پس از review مستقل و دفاع معماری ممکن است» و policy نیز همان دو شرط را دارد. این وضعیت نه اعطای L5 است و نه اثبات اجرای کنترل آن در runtime آینده.", "requiredChange": "در قرارداد همین ارزیابی، امتیاز/قبولی فنی و احراز L5 را جدا کنید و وابستگی احراز به مجموعهٔ شواهد، دفاع و review مستقل را به مرجع سراسری وصل کنید؛ بدون آن وضعیت احراز باز بماند."}
+      ]
+    }
+  ]
+}

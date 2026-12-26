@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-09T10:50:27.718Z",
+  "ok": true,
+  "issues": [],
+  "scope": "Report JSON and ID coverage, four generated contract repairs and four explicit intra-lesson dependency integrations; not complete semantic/scientific/mastery acceptance.",
+  "reports": [
+    {
+      "path": "reports/semantic-audit-foundations.json",
+      "sha256": "440f7955c46f0d7e3fd6c2a66c33295480baf00f04e1c9760ed5ce515f3fb180",
+      "records": 109,
+      "verdicts": {
+        "defect": 84,
+        "adequate-plan": 23,
+        "needs-review": 2
+      },
+      "findings": 337,
+      "reviewDepth": "bounded separate-agent review"
+    },
+    {
+      "path": "reports/semantic-audit-web.json",
+      "sha256": "3f809df2a54b8e9bb4f119cc62cc654b67ece7fbb765530ad7f4ce64b792d58d",
+      "records": 127,
+      "verdicts": {
+        "defect": 127
+      },
+      "findings": 381,
+      "reviewDepth": "per-ID shared-contract screening; full domain-specific adequacy not established"
+    },
+    {
+      "path": "reports/semantic-audit-engineering.json",
+      "sha256": "960557cfa28813e1230dfb52e7a1713478d2d2f4ebf98c4b88ecb5ffdb4771f1",
+      "records": 125,
+      "verdicts": {
+        "defect": 125
+      },
+      "findings": 500,
+      "reviewDepth": "shared-template-insufficiency-screening"
+    },
+    {
+      "path": "reports/semantic-audit-operations.json",
+      "sha256": "55b7622b679ffeb90bb16c60fc20cacc448f762bca1d09350bec02f70bc80c5f",
+      "records": 39,
+      "verdicts": {
+        "defect": 39
+      },
+      "findings": 45,
+      "reviewDepth": "bounded separate-agent review"
+    }
+  ],
+  "conceptCoverage": {
+    "expected": 400,
+    "unique": 400,
+    "findings": 1263
+  },
+  "prerequisites": {
+    "path": "reports/semantic-audit-prerequisites.json",
+    "sha256": "0237619282fba788b73017e82cee6573cdbcd7046e8d956dcafb8d57257fe98f",
+    "expected": 3632,
+    "unique": 3632,
+    "verdicts": {
+      "needs-review": 3632
+    },
+    "findings": 4,
+    "semanticReviewComplete": false,
+    "currentHardEdges": 3636,
+    "currentAllRelations": 4266,
+    "originalEdgesMissingFromCurrent": 0,
+    "addedExplicitEdges": [
+      {
+        "from": "C-ts-generics-392",
+        "to": "C-ts-generics-393",
+        "type": "hard-prerequisite",
+        "rationale": "بدون حفظ رابطهٔ نوع ورودی/خروجی با T در generic ساده، مقایسهٔ تابع constrained با پارامتر ثابت و حفظ property اضافهٔ T قابل انجام نیست.",
+        "status": "coordinator-reviewed planned capability dependency; broader graph and independent review pending"
+      },
+      {
+        "from": "C-ts-generics-393",
+        "to": "C-ts-generics-394",
+        "type": "hard-prerequisite",
+        "rationale": "تکلیف نوع شرطی قابلیت انتساب به قرارداد ساختاری id:string را می‌آزماید؛ معنای extends و محدودیت ساختاری باید پیش‌تر از constraint آموزش داده شود.",
+        "status": "coordinator-reviewed planned capability dependency; broader graph and independent review pending"
+      },
+      {
+        "from": "C-ts-boundary-398",
+        "to": "C-ts-boundary-402",
+        "type": "hard-prerequisite",
+        "rationale": "assertNever در default یک switch بر union برچسب‌دار قرار می‌گیرد؛ تشخیص variant و payload و افزودن case پیش‌نیاز تحلیل عدم پوشش است.",
+        "status": "coordinator-reviewed planned capability dependency; broader graph and independent review pending"
+      },
+      {
+        "from": "C-ts-toolchain-406",
+        "to": "C-ts-toolchain-407",
+        "type": "hard-prerequisite",
+        "rationale": "تکلیف Strict Mode تغییر گزینه‌های compiler در پروژهٔ پیکربندی‌شدهٔ 406 و تفکیک diagnostic از emit را می‌خواهد؛ بدون فهم محل/اثر تنظیم، مقایسهٔ گزینه‌ها قابل تفسیر نیست.",
+        "status": "coordinator-reviewed planned capability dependency; broader graph and independent review pending"
+      }
+    ]
+  },
+  "auditDataset": [
+    {
+      "path": "docs/curriculum/data/concepts.json",
+      "frozenSha256": "c14239eba3df6c7338f7e448e6f4cf109acbb187fd143e6dcca7dd7c0afb31d7",
+      "currentSha256": "29a92e611e3f5acb71f5753a1d1ffc9dbb3d04b5784b0b4fc473ee9bbb6a0c6b",
+      "changed": true
+    },
+    {
+      "path": "docs/curriculum/data/assessments.json",
+      "frozenSha256": "878037d82af5527f959ff62478f9cd164fc1d89b43a63d59d5a0b0ccebbe8dcd",
+      "currentSha256": "0b9269814850517e349943c74b82e779d23d3875d3a0ee63b227b9b726e6914c",
+      "changed": true
+    },
+    {
+      "path": "docs/curriculum/data/exercises.json",
+      "frozenSha256": "5b128f683355ef73cba6788e8b86dc9cfe942afa69123105b2e42772988456df",
+      "currentSha256": "c5d7b40211a959c007a5ed88ee5f07b5171a617be7be8a63ac36c2598988dfb9",
+      "changed": true
+    },
+    {
+      "path": "docs/curriculum/data/concept-relations.json",
+      "frozenSha256": "e7f1a469d6eb992324af87b7a7ed4afb5ed9497c57770c4e6c8222f81bdaad84",
+      "currentSha256": "953a4deb62bc2cd78698be61ba9c582e988245f9cb5ed1346f08cc130cc6d3c1",
+      "changed": true
+    },
+    {
+      "path": "docs/curriculum/data/lessons.json",
+      "frozenSha256": "2d6bb62cd24ce009b227a58a306d8b8674ac5e96c8325e3644b4be032e75711b",
+      "currentSha256": "2d6bb62cd24ce009b227a58a306d8b8674ac5e96c8325e3644b4be032e75711b",
+      "changed": false
+    }
+  ],
+  "corrections": [
+    {
+      "conceptId": "C-ts-generics-394",
+      "assessmentId": "A-ts-generics-394",
+      "exerciseId": "E-ts-generics-394",
+      "source": "scripts/curriculum-task-contracts.mjs",
+      "findings": [
+        "C-ts-generics-394-S1",
+        "C-ts-generics-394-S2"
+      ],
+      "status": "planned-contract-repaired-and-structurally-verified; scientific review and execution pending",
+      "originalAuditRemainsHistorical": true
+    },
+    {
+      "conceptId": "C-ts-generics-395",
+      "assessmentId": "A-ts-generics-395",
+      "exerciseId": "E-ts-generics-395",
+      "source": "scripts/curriculum-task-contracts.mjs",
+      "findings": [
+        "C-ts-generics-395-S1"
+      ],
+      "status": "planned-contract-repaired-and-structurally-verified; scientific review and execution pending",
+      "originalAuditRemainsHistorical": true
+    },
+    {
+      "conceptId": "C-ts-toolchain-408",
+      "assessmentId": "A-ts-toolchain-408",
+      "exerciseId": "E-ts-toolchain-408",
+      "source": "scripts/curriculum-task-contracts.mjs",
+      "findings": [
+        "C-ts-toolchain-408-S1",
+        "C-ts-toolchain-408-S2"
+      ],
+      "status": "planned-contract-repaired-and-structurally-verified; scientific review and execution pending",
+      "originalAuditRemainsHistorical": true
+    },
+    {
+      "conceptId": "C-ops-recovery-737",
+      "assessmentId": "A-ops-recovery-737",
+      "exerciseId": "E-ops-recovery-737",
+      "source": "scripts/curriculum-operational-contracts.mjs",
+      "findings": [
+        "SAO-018"
+      ],
+      "status": "planned-contract-repaired-and-structurally-verified; scientific review and execution pending",
+      "originalAuditRemainsHistorical": true
+    }
+  ],
+  "limitations": [
+    "Four reports cover all400 IDs but review depth varies; web and engineering shared-template screening is not a full concept-specific semantic audit.",
+    "Original findings/adequate-plan/needs-review verdicts describe frozen E-014 data and remain historical after four contract repairs.",
+    "All3632 old hard edges remain semantically needs-review; four new explicit relations have coordinator rationale review only.",
+    "No student fixture, signal adapter, official API/version validation, independent full audit, owner acceptance or Gate acceptance occurred.",
+    "Finding counts are raw screening observations with substantial shared-template overlap, not independent defect counts or a quality percentage."
+  ],
+  "verification": {
+    "path": "reports/verification-latest.json",
+    "sha256": "f8b3eb00838f4c28ffd55c6b131396732c95ce55328ad6c12115677737f2f531",
+    "ok": true,
+    "results": [
+      {
+        "label": "typecheck",
+        "exitCode": 0
+      },
+      {
+        "label": "tests",
+        "exitCode": 0
+      },
+      {
+        "label": "course-structure",
+        "exitCode": 0
+      },
+      {
+        "label": "document-links",
+        "exitCode": 0
+      },
+      {
+        "label": "planning-catalogs",
+        "exitCode": 0
+      }
+    ],
+    "tests": "193"
+  }
+}

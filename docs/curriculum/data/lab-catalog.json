@@ -1,0 +1,1781 @@
+{
+  "schemaVersion": 1,
+  "status": "planned",
+  "labs": [
+    {
+      "id": "HTML-001",
+      "title": "HTML ساده",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ HTML ساده برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "استخراج متن و attribute از سند ثابت",
+      "method": "fixture/index.html با عنوان، لینک و data-id؛ parser محلی را اجرا کنید",
+      "expectedOutput": "رکورد typed با id/title/url و source location",
+      "resetMethod": "بازگردانی فایل fixture و cursor به صفر",
+      "inputData": "fixtures/labs/html-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000000,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "رکورد typed با id/title/url و source location",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/HTML-001/run",
+      "plannedResetContract": "LAB/HTML-001/reset",
+      "artifacts": [
+        "artifacts/labs/HTML-001/result.json",
+        "artifacts/labs/HTML-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        834
+      ]
+    },
+    {
+      "id": "HTML-002",
+      "title": "HTML پیچیده",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ HTML پیچیده برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "انتخاب selector پایدار در nesting و table",
+      "method": "fixture/complex.html با جدول تو‌در‌تو، list و تکرار class؛ DOM را inspect کنید",
+      "expectedOutput": "جدول نرمال‌شده با header و row diagnostics",
+      "resetMethod": "بازنشانی fixture به نسخهٔ اولیه",
+      "inputData": "fixtures/labs/html-002/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000001,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "جدول نرمال‌شده با header و row diagnostics",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/HTML-002/run",
+      "plannedResetContract": "LAB/HTML-002/reset",
+      "artifacts": [
+        "artifacts/labs/HTML-002/result.json",
+        "artifacts/labs/HTML-002/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        835
+      ]
+    },
+    {
+      "id": "PAGE-001",
+      "title": "صفحات چندبخشی",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ صفحات چندبخشی برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "حفظ context بخش و ترتیب سند",
+      "method": "سه fragment محلی با section id و پیوند داخلی؛ به‌ترتیب merge کنید",
+      "expectedOutput": "خروجی مرتب با section provenance",
+      "resetMethod": "پاک‌کردن output و بازگردانی سه fragment",
+      "inputData": "fixtures/labs/page-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000002,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "خروجی مرتب با section provenance",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/PAGE-001/run",
+      "plannedResetContract": "LAB/PAGE-001/reset",
+      "artifacts": [
+        "artifacts/labs/PAGE-001/result.json",
+        "artifacts/labs/PAGE-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        836
+      ]
+    },
+    {
+      "id": "PAGE-002",
+      "title": "Pagination",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Pagination برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "توقف امن offset و cursor",
+      "method": "fixture/api-pages با next cursor، cursor تکراری و صفحهٔ خالی",
+      "expectedOutput": "رکوردهای یکتا و دلیل توقف",
+      "resetMethod": "reset cursor و حذف checkpoint",
+      "inputData": "fixtures/labs/page-002/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000003,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "رکوردهای یکتا و دلیل توقف",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/PAGE-002/run",
+      "plannedResetContract": "LAB/PAGE-002/reset",
+      "artifacts": [
+        "artifacts/labs/PAGE-002/result.json",
+        "artifacts/labs/PAGE-002/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        837
+      ]
+    },
+    {
+      "id": "BROWSER-001",
+      "title": "Dynamic Content",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Dynamic Content برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "تشخیص داده‌ای که بعد از render ساخته می‌شود",
+      "method": "صفحهٔ محلی با timer کنترل‌شده و API response؛ logical clock را جلو ببرید",
+      "expectedOutput": "رکورد پس از شرط آمادگی، بدون sleep ثابت",
+      "resetMethod": "بازنشانی clock و page state",
+      "inputData": "fixtures/labs/browser-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000004,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "رکورد پس از شرط آمادگی، بدون sleep ثابت",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/BROWSER-001/run",
+      "plannedResetContract": "LAB/BROWSER-001/reset",
+      "artifacts": [
+        "artifacts/labs/BROWSER-001/result.json",
+        "artifacts/labs/BROWSER-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        838
+      ]
+    },
+    {
+      "id": "BROWSER-002",
+      "title": "Infinite Scroll",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Infinite Scroll برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "محدودکردن پیمایش بی‌پایان",
+      "method": "صفحهٔ محلی batchهای قابل شمارش و sentinel؛ سقف batch تزریق کنید",
+      "expectedOutput": "تمام batchهای مجاز و دلیل توقف",
+      "resetMethod": "بازنشانی batch index و scroll state",
+      "inputData": "fixtures/labs/browser-002/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000005,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "تمام batchهای مجاز و دلیل توقف",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/BROWSER-002/run",
+      "plannedResetContract": "LAB/BROWSER-002/reset",
+      "artifacts": [
+        "artifacts/labs/BROWSER-002/result.json",
+        "artifacts/labs/BROWSER-002/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        839
+      ]
+    },
+    {
+      "id": "BROWSER-003",
+      "title": "Iframe",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Iframe برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "استخراج از frame با origin کنترل‌شده",
+      "method": "صفحهٔ host و frame محلی؛ frame مورد نظر را صریح انتخاب کنید",
+      "expectedOutput": "رکورد frame همراه origin/frame id",
+      "resetMethod": "پاک‌کردن context و بارگذاری host اولیه",
+      "inputData": "fixtures/labs/browser-003/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000006,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "رکورد frame همراه origin/frame id",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/BROWSER-003/run",
+      "plannedResetContract": "LAB/BROWSER-003/reset",
+      "artifacts": [
+        "artifacts/labs/BROWSER-003/result.json",
+        "artifacts/labs/BROWSER-003/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        840
+      ]
+    },
+    {
+      "id": "BROWSER-004",
+      "title": "Shadow DOM",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Shadow DOM برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "دسترسی به shadow root بدون selector شکننده",
+      "method": "custom element محلی با open shadow root و slot",
+      "expectedOutput": "رکورد component و shadow path",
+      "resetMethod": "تعریف دوبارهٔ custom element و پاک‌کردن DOM",
+      "inputData": "fixtures/labs/browser-004/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000007,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "رکورد component و shadow path",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/BROWSER-004/run",
+      "plannedResetContract": "LAB/BROWSER-004/reset",
+      "artifacts": [
+        "artifacts/labs/BROWSER-004/result.json",
+        "artifacts/labs/BROWSER-004/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        841
+      ]
+    },
+    {
+      "id": "BROWSER-005",
+      "title": "Browser Storage",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Browser Storage برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "جداسازی cookie و storage بین contextها",
+      "method": "دو context با مقدارهای متفاوت cookie/local/session/IndexedDB",
+      "expectedOutput": "عدم نشت key/value بین contextها",
+      "resetMethod": "بستن context و حذف profile موقت",
+      "inputData": "fixtures/labs/browser-005/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000008,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "عدم نشت key/value بین contextها",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/BROWSER-005/run",
+      "plannedResetContract": "LAB/BROWSER-005/reset",
+      "artifacts": [
+        "artifacts/labs/BROWSER-005/result.json",
+        "artifacts/labs/BROWSER-005/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        842
+      ]
+    },
+    {
+      "id": "API-001",
+      "title": "API Response",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ API Response برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "طبقه‌بندی response و body",
+      "method": "سرور آزمایشگاهی responseهای JSON، text و content-type متناقض بدهد",
+      "expectedOutput": "classification شامل status/content-type/body validity",
+      "resetMethod": "reset route sequence و server state",
+      "inputData": "fixtures/labs/api-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000009,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "classification شامل status/content-type/body validity",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/API-001/run",
+      "plannedResetContract": "LAB/API-001/reset",
+      "artifacts": [
+        "artifacts/labs/API-001/result.json",
+        "artifacts/labs/API-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        843
+      ]
+    },
+    {
+      "id": "API-002",
+      "title": "JSON",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ JSON برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "اعتبارسنجی JSON بیرونی",
+      "method": "payloadهای معتبر، null، فیلد مفقود و نوع اشتباه",
+      "expectedOutput": "رکورد معتبر یا خطای schema با path",
+      "resetMethod": "بازگردانی payload fixture و error queue",
+      "inputData": "fixtures/labs/api-002/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000010,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "رکورد معتبر یا خطای schema با path",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/API-002/run",
+      "plannedResetContract": "LAB/API-002/reset",
+      "artifacts": [
+        "artifacts/labs/API-002/result.json",
+        "artifacts/labs/API-002/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        844
+      ]
+    },
+    {
+      "id": "FILE-001",
+      "title": "فایل Download",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ فایل Download برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "دانلود امن و کامل",
+      "method": "endpoint محلی Content-Disposition و فایل ناقص کنترل‌شده",
+      "expectedOutput": "فایل با hash/size/type و artifact failure برای ناقص",
+      "resetMethod": "حذف artifact و reset download counter",
+      "inputData": "fixtures/labs/file-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000011,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "فایل با hash/size/type و artifact failure برای ناقص",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/FILE-001/run",
+      "plannedResetContract": "LAB/FILE-001/reset",
+      "artifacts": [
+        "artifacts/labs/FILE-001/result.json",
+        "artifacts/labs/FILE-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        845
+      ]
+    },
+    {
+      "id": "TEXT-001",
+      "title": "دادهٔ چندزبانه",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ دادهٔ چندزبانه برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "حفظ raw و نرمال‌سازی جست‌وجو",
+      "method": "fixture فارسی/انگلیسی/عربی با ی/ي، ک/ك، نیم‌فاصله و RTL",
+      "expectedOutput": "raw text + search key بدون تغییر id فنی",
+      "resetMethod": "بازنشانی فایل و normalization profile",
+      "inputData": "fixtures/labs/text-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000012,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "raw text + search key بدون تغییر id فنی",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/TEXT-001/run",
+      "plannedResetContract": "LAB/TEXT-001/reset",
+      "artifacts": [
+        "artifacts/labs/TEXT-001/result.json",
+        "artifacts/labs/TEXT-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        846
+      ]
+    },
+    {
+      "id": "HTML-003",
+      "title": "HTML ناقص",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ HTML ناقص برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "تشخیص parser recovery و فیلد نامطمئن",
+      "method": "tag بسته‌نشده، encoding ناقص و attribute بدون quote",
+      "expectedOutput": "رکورد با diagnostics و confidence، نه موفقیت خاموش",
+      "resetMethod": "بازگردانی fixture malformed",
+      "inputData": "fixtures/labs/html-003/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000013,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "رکورد با diagnostics و confidence، نه موفقیت خاموش",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/HTML-003/run",
+      "plannedResetContract": "LAB/HTML-003/reset",
+      "artifacts": [
+        "artifacts/labs/HTML-003/result.json",
+        "artifacts/labs/HTML-003/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        847
+      ]
+    },
+    {
+      "id": "DATA-001",
+      "title": "دادهٔ تکراری",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ دادهٔ تکراری برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "تشخیص duplicate رکورد و URL",
+      "method": "دو URL canonical یکسان و دو payload یکسان با timestamp متفاوت",
+      "expectedOutput": "یک رکورد canonical با provenance همهٔ ورودی‌ها",
+      "resetMethod": "پاک‌کردن dedup index و output",
+      "inputData": "fixtures/labs/data-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000014,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "یک رکورد canonical با provenance همهٔ ورودی‌ها",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/DATA-001/run",
+      "plannedResetContract": "LAB/DATA-001/reset",
+      "artifacts": [
+        "artifacts/labs/DATA-001/result.json",
+        "artifacts/labs/DATA-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        848
+      ]
+    },
+    {
+      "id": "DATA-002",
+      "title": "دادهٔ متناقض",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ دادهٔ متناقض برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "قرنطینهٔ conflict به‌جای overwrite",
+      "method": "دو مقدار قیمت/عنوان برای id یکسان در یک snapshot",
+      "expectedOutput": "conflict report و انتخاب policy قابل توضیح",
+      "resetMethod": "reset conflict store",
+      "inputData": "fixtures/labs/data-002/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000015,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "conflict report و انتخاب policy قابل توضیح",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/DATA-002/run",
+      "plannedResetContract": "LAB/DATA-002/reset",
+      "artifacts": [
+        "artifacts/labs/DATA-002/result.json",
+        "artifacts/labs/DATA-002/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        849
+      ]
+    },
+    {
+      "id": "DRIFT-001",
+      "title": "تغییر ساختار صفحه",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ تغییر ساختار صفحه برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "تشخیص drift با HTTP موفق",
+      "method": "نسخهٔ fixture v1/v2 با تغییر selector و نرخ فیلد مفقود",
+      "expectedOutput": "drift event با نمونهٔ diff و توقف/ادامهٔ policy",
+      "resetMethod": "انتخاب نسخهٔ baseline v1",
+      "inputData": "fixtures/labs/drift-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000016,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "drift event با نمونهٔ diff و توقف/ادامهٔ policy",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/DRIFT-001/run",
+      "plannedResetContract": "LAB/DRIFT-001/reset",
+      "artifacts": [
+        "artifacts/labs/DRIFT-001/result.json",
+        "artifacts/labs/DRIFT-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        850
+      ]
+    },
+    {
+      "id": "HTTP-001",
+      "title": "Status Codeهای مختلف",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Status Codeهای مختلف برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "تفکیک 2xx/3xx/4xx/5xx",
+      "method": "routeهای محلی 200، 204، 301، 304، 404، 429، 500",
+      "expectedOutput": "classification و policy بدون retry کور",
+      "resetMethod": "reset route counter",
+      "inputData": "fixtures/labs/http-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000017,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "classification و policy بدون retry کور",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/HTTP-001/run",
+      "plannedResetContract": "LAB/HTTP-001/reset",
+      "artifacts": [
+        "artifacts/labs/HTTP-001/result.json",
+        "artifacts/labs/HTTP-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        851
+      ]
+    },
+    {
+      "id": "HTTP-002",
+      "title": "Redirect",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Redirect برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "اعتبارسنجی هر hop redirect",
+      "method": "زنجیرهٔ redirect مجاز، خارج scope و loop محلی",
+      "expectedOutput": "final response فقط پس از بررسی هر hop",
+      "resetMethod": "reset redirect graph",
+      "inputData": "fixtures/labs/http-002/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000018,
+      "faultSequence": [],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "final response فقط پس از بررسی هر hop",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/HTTP-002/run",
+      "plannedResetContract": "LAB/HTTP-002/reset",
+      "artifacts": [
+        "artifacts/labs/HTTP-002/result.json",
+        "artifacts/labs/HTTP-002/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        852
+      ]
+    },
+    {
+      "id": "FAULT-001",
+      "title": "Timeout",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ Timeout برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "مهلت درخواست و cleanup",
+      "method": "route با delay بالاتر/پایین‌تر از deadline منطقی",
+      "expectedOutput": "timeout typed، cancel و نبود timer/resource باقی‌مانده",
+      "resetMethod": "clock و delay schedule به مقدار اولیه",
+      "inputData": "fixtures/labs/fault-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000019,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "action": "Timeout"
+        },
+        {
+          "atAttempt": 2,
+          "action": "policy decision or controlled recovery"
+        }
+      ],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "timeout typed، cancel و نبود timer/resource باقی‌مانده",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/FAULT-001/run",
+      "plannedResetContract": "LAB/FAULT-001/reset",
+      "artifacts": [
+        "artifacts/labs/FAULT-001/result.json",
+        "artifacts/labs/FAULT-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        853
+      ]
+    },
+    {
+      "id": "FAULT-002",
+      "title": "قطع اتصال",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ قطع اتصال برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "تشخیص network reset",
+      "method": "سرور اتصال را پیش از body و وسط stream ببندد",
+      "expectedOutput": "network error با stage و امکان recovery policy",
+      "resetMethod": "reset connection fault cursor",
+      "inputData": "fixtures/labs/fault-002/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000020,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "action": "قطع اتصال"
+        },
+        {
+          "atAttempt": 2,
+          "action": "policy decision or controlled recovery"
+        }
+      ],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "network error با stage و امکان recovery policy",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/FAULT-002/run",
+      "plannedResetContract": "LAB/FAULT-002/reset",
+      "artifacts": [
+        "artifacts/labs/FAULT-002/result.json",
+        "artifacts/labs/FAULT-002/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        854
+      ]
+    },
+    {
+      "id": "FAULT-003",
+      "title": "پاسخ کند",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ پاسخ کند برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "اندازه‌گیری latency بدون flaky sleep",
+      "method": "delayهای deterministic با logical clock و p50/p95 محلی",
+      "expectedOutput": "latency report جدا از correctness result",
+      "resetMethod": "reset clock samples",
+      "inputData": "fixtures/labs/fault-003/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000021,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "action": "پاسخ کند"
+        },
+        {
+          "atAttempt": 2,
+          "action": "policy decision or controlled recovery"
+        }
+      ],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "latency report جدا از correctness result",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/FAULT-003/run",
+      "plannedResetContract": "LAB/FAULT-003/reset",
+      "artifacts": [
+        "artifacts/labs/FAULT-003/result.json",
+        "artifacts/labs/FAULT-003/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        855
+      ]
+    },
+    {
+      "id": "FAULT-004",
+      "title": "پاسخ ناقص",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ پاسخ ناقص برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "تشخیص body truncated/content-length mismatch",
+      "method": "body کوتاه، NDJSON نیمه‌خط و download ناقص",
+      "expectedOutput": "partial response و عدم ذخیرهٔ رکورد نهایی",
+      "resetMethod": "حذف partial artifact و reset stream",
+      "inputData": "fixtures/labs/fault-004/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000022,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "action": "پاسخ ناقص"
+        },
+        {
+          "atAttempt": 2,
+          "action": "policy decision or controlled recovery"
+        }
+      ],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "partial response و عدم ذخیرهٔ رکورد نهایی",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/FAULT-004/run",
+      "plannedResetContract": "LAB/FAULT-004/reset",
+      "artifacts": [
+        "artifacts/labs/FAULT-004/result.json",
+        "artifacts/labs/FAULT-004/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        856
+      ]
+    },
+    {
+      "id": "FAULT-005",
+      "title": "خطای قابل Retry",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی برنامه‌ریزی‌شدهٔ retry: سه 503 با Retry-After برابر 1 ثانیه، سپس 200؛ سقف چهار attempt کل.",
+      "learningObjective": "retry با backoff، jitter و سقف",
+      "method": "سه پاسخ 503 سپس 200 با Retry-After کنترل‌شده",
+      "expectedOutput": "attempt log، delayها و موفقیت محدود",
+      "resetMethod": "fault cursor و retry budget صفر",
+      "inputData": "fixtures/labs/fault-005/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000023,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "status": 503,
+          "headers": {
+            "retry-after": "1"
+          }
+        },
+        {
+          "atAttempt": 2,
+          "status": 503,
+          "headers": {
+            "retry-after": "1"
+          }
+        },
+        {
+          "atAttempt": 3,
+          "status": 503,
+          "headers": {
+            "retry-after": "1"
+          }
+        },
+        {
+          "atAttempt": 4,
+          "status": 200,
+          "body": {
+            "id": "retry-fixture-1",
+            "value": "accepted"
+          }
+        }
+      ],
+      "delayScheduleMs": [
+        1000,
+        1000,
+        1000
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "از clock اولیه صفر، dispatch دقیقاً در 0، 1000، 2000 و 3000 میلی‌ثانیه انجام شود؛ تأخیر انتقال در این fixture صفر است.",
+        "سه پاسخ 503 retry شوند؛ پاسخ 200 فقط یک رکورد معتبر commit کند؛ مجموع attemptها چهار و retryها سه باشد.",
+        "پس از موفقیت هیچ attempt پنجم، timer یا درخواست معلق باقی نماند.",
+        "این oracle برنامه است؛ تا پیاده‌سازی harness و ثبت trace، موفقیت ادعا نمی‌شود."
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/FAULT-005/run",
+      "plannedResetContract": "LAB/FAULT-005/reset",
+      "artifacts": [
+        "artifacts/labs/FAULT-005/result.json",
+        "artifacts/labs/FAULT-005/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        857
+      ],
+      "retryPolicy": {
+        "maxAttempts": 4,
+        "retryableStatuses": [
+          503
+        ],
+        "retryAfterUnit": "seconds",
+        "retryAfterPolicy": "honor-server-delay",
+        "jitter": {
+          "mode": "disabled-for-this-oracle",
+          "reason": "Exact Retry-After delay; seeded jitter requires a separate backoff case."
+        }
+      },
+      "expectedTrace": {
+        "attempts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dispatchAtMs": [
+          0,
+          1000,
+          2000,
+          3000
+        ],
+        "statuses": [
+          503,
+          503,
+          503,
+          200
+        ],
+        "committedRecords": 1,
+        "extraAttempts": 0
+      }
+    },
+    {
+      "id": "FAULT-006",
+      "title": "خطای غیرقابل Retry",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ خطای غیرقابل Retry برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "جلوگیری از تکرار خطرناک",
+      "method": "403، schema error و URL disallowed",
+      "expectedOutput": "یک شکست نهایی با دلیل و بدون retry",
+      "resetMethod": "reset rejection queue",
+      "inputData": "fixtures/labs/fault-006/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000024,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "action": "خطای غیرقابل Retry"
+        },
+        {
+          "atAttempt": 2,
+          "action": "policy decision or controlled recovery"
+        }
+      ],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "یک شکست نهایی با دلیل و بدون retry",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/FAULT-006/run",
+      "plannedResetContract": "LAB/FAULT-006/reset",
+      "artifacts": [
+        "artifacts/labs/FAULT-006/result.json",
+        "artifacts/labs/FAULT-006/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        858
+      ]
+    },
+    {
+      "id": "SESSION-001",
+      "title": "نشست منقضی‌شده",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ نشست منقضی‌شده برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "re-auth مجاز در محیط ساختگی",
+      "method": "session token با expiry منطقی و endpoint refresh fixture",
+      "expectedOutput": "expired state جدا از credential invalid",
+      "resetMethod": "پاک‌کردن storage state و reset logical clock",
+      "inputData": "fixtures/labs/session-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000025,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "action": "نشست منقضی‌شده"
+        },
+        {
+          "atAttempt": 2,
+          "action": "policy decision or controlled recovery"
+        }
+      ],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "expired state جدا از credential invalid",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/SESSION-001/run",
+      "plannedResetContract": "LAB/SESSION-001/reset",
+      "artifacts": [
+        "artifacts/labs/SESSION-001/result.json",
+        "artifacts/labs/SESSION-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        859
+      ]
+    },
+    {
+      "id": "PROCESS-001",
+      "title": "توقف ناگهانی برنامه",
+      "status": "planned",
+      "offline": true,
+      "internetRequired": false,
+      "description": "سناریوی کنترل‌شدهٔ توقف ناگهانی برنامه برای اجرای محلی و تکرارپذیر.",
+      "learningObjective": "checkpoint و crash recovery",
+      "method": "terminate بعد از fetch یا قبل/بعد از commit با seed ثابت",
+      "expectedOutput": "recovery بدون دادهٔ ناقص و اثر تکراری",
+      "resetMethod": "restore initial DB/queue/checkpoint",
+      "inputData": "fixtures/labs/process-001/input",
+      "initialState": {
+        "fixtureVersion": "v1",
+        "queue": [],
+        "storedRecords": [],
+        "faultCursor": 0
+      },
+      "logicalClock": {
+        "mode": "manual",
+        "initialMs": 0,
+        "advanceBy": [
+          "declared response delay",
+          "declared navigation/data-ready event"
+        ]
+      },
+      "seed": 1700000026,
+      "faultSequence": [
+        {
+          "atAttempt": 1,
+          "action": "توقف ناگهانی برنامه"
+        },
+        {
+          "atAttempt": 2,
+          "action": "policy decision or controlled recovery"
+        }
+      ],
+      "delayScheduleMs": [
+        0,
+        25,
+        100,
+        500
+      ],
+      "controlledParameters": [
+        "input data",
+        "logical clock",
+        "seed",
+        "fault order",
+        "response delay",
+        "connection interruption",
+        "initial state",
+        "reset"
+      ],
+      "correctnessAssertions": [
+        "recovery بدون دادهٔ ناقص و اثر تکراری",
+        "نتیجهٔ correctness از سنجهٔ کارایی جدا گزارش شود"
+      ],
+      "performanceAssertions": [
+        "در صورت نیاز، throughput/latency/memory با محیط، حجم و تکرار ثبت شود؛ هیچ هدف عمومی بدون baseline اعلام نمی‌شود."
+      ],
+      "plannedContract": "LAB/PROCESS-001/run",
+      "plannedResetContract": "LAB/PROCESS-001/reset",
+      "artifacts": [
+        "artifacts/labs/PROCESS-001/result.json",
+        "artifacts/labs/PROCESS-001/events.ndjson"
+      ],
+      "sourceMissionLines": [
+        860
+      ]
+    }
+  ]
+}

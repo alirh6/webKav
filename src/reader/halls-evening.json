@@ -1,0 +1,17 @@
+{
+  "shift": "evening",
+  "rows": [
+    {
+      "id": "3",
+      "free": null
+    },
+    {
+      "id": "18",
+      "free": 4
+    },
+    {
+      "id": "03",
+      "free": 5
+    }
+  ]
+}

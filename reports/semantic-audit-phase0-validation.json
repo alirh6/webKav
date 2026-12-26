@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10",
+  "ok": true,
+  "scope": "Phase-0 contract batch validation only; verifies source-contract integration and generated planning shape, not scientific review, fixture execution, learner mastery, independent acceptance, or Gate 1.",
+  "sourceFindings": {
+    "report": "reports/semantic-audit-foundations.json",
+    "snapshot": "E-014",
+    "findingShape": ["TASK", "INPUT", "ARTIFACT", "RUBRIC-MASTERY"],
+    "conceptIds": [
+      "C-orientation-319", "C-orientation-320", "C-orientation-321", "C-orientation-322", "C-orientation-323",
+      "C-orientation-324", "C-orientation-325", "C-orientation-326", "C-orientation-327", "C-orientation-328",
+      "C-rights-807", "C-rights-808", "C-rights-809", "C-rights-810", "C-rights-811",
+      "C-rights-812", "C-rights-813", "C-rights-814", "C-rights-815", "C-rights-816"
+    ],
+    "originalVerdict": "defect",
+    "originalStatusPreserved": true,
+    "note": "Original verdicts remain historical; contract changes do not auto-resolve them."
+  },
+  "contractIntegration": {
+    "orientationContractModule": "scripts/curriculum-foundation-contracts.mjs",
+    "rightsContractModule": "scripts/curriculum-rights-contracts.mjs",
+    "generator": "scripts/build-curriculum.mjs",
+    "orientationKeys": [319, 320, 321, 322, 323, 324, 325, 326, 327, 328],
+    "rightsKeys": [807, 808, 809, 810, 811, 812, 813, 814, 815, 816],
+    "contractCount": 20,
+    "mapping": "sourceLine -> dedicated contract -> generated concept/exercise/assessment",
+    "perConceptChecks": [
+      "dedicated task text",
+      "fresh local input family and oracle",
+      "topic-specific expected artifact",
+      "at least three mastery criteria",
+      "rubric weights total 100",
+      "at least four critical failures including generic safety failures",
+      "planned concept/exercise/assessment status"
+    ],
+    "specialArtifactPropagation": "rights 813-816 provide concept.plannedArtifact and exercise.acceptanceCriteria through the generator; all other concepts retain generated artifact paths and generated acceptance criteria unless a dedicated contract supplies them."
+  },
+  "commands": [
+    {"command": "node --check scripts/curriculum-foundation-contracts.mjs", "exitCode": 0},
+    {"command": "node --check scripts/curriculum-rights-contracts.mjs", "exitCode": 0},
+    {"command": "node --check scripts/build-curriculum.mjs", "exitCode": 0},
+    {"command": "npm run generate:curriculum", "exitCode": 0, "counts": {"concepts": 400, "lessons": 89, "exercises": 400, "assessments": 400, "projects": 30, "relations": 4266, "sourceTopics": 395, "unmapped": 0}},
+    {"command": "npm test", "exitCode": 0, "tests": 193, "testFiles": 3},
+    {"command": "npm run verify", "exitCode": 0, "stages": 5, "courseErrors": 0, "courseWarnings": 34, "markdownFiles": 28, "checkedLinks": 4436, "planningIssues": 0, "labs": 27}
+  ],
+  "generatedStatus": "all 20 target concepts, exercises and assessments remain planned",
+  "generatedHashes": {
+    "docs/curriculum/data/concepts.json": "8c22b0c7d7ab8d30fa064b07c2ba952a95f78b4cbbd7e34499cf5c9dd6f356e3",
+    "docs/curriculum/data/exercises.json": "25ee4403c95feb310c948f90783aafc82da360397ab466f5795029d77962edfc",
+    "docs/curriculum/data/assessments.json": "ff8aad19931d072ff5e7d0053c6c16d0f6c39e82d4d93099b448d0f704e96a73",
+    "docs/curriculum/data/requirement-teaching-bindings.json": "3f7430f155f7f4556057b8604e4c92528040559dea0eda0e42725872125e1bad"
+  },
+  "sourceHashes": {
+    "scripts/curriculum-foundation-contracts.mjs": "1a088ef83eb4fddd68b60981dfbd1bc50fd2bbb88b98cd3a4aa8a3e5c247acd6",
+    "scripts/curriculum-rights-contracts.mjs": "7efba7b78b17d6ebba0334770c9f16532e2fbd82d83b1d8fe4349a14d67cc681",
+    "scripts/build-curriculum.mjs": "05cab675df1caba471364366a48662cc38ca4d598427c7dfb20a618c6aecd046",
+    "tests/planning.test.mjs": "b1c2012544983a268cdefe7da57800aacd0927099db21293afda38075ab44438"
+  },
+  "limitations": [
+    "The foundations report is a bounded review and its verdicts remain historical.",
+    "No fixture, lab, student assessment, official API/version review, legal review, or independent reviewer was executed.",
+    "The 100 orientation-to-rights Cartesian hard edges were not changed or semantically accepted; pairwise audit remains needs-review.",
+    "The 34 source warnings remain open; accessibility is not scientific validation.",
+    "Gate 1 remains NOT ACCEPTED."
+  ]
+}

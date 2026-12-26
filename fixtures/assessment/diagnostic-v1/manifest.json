@@ -1,0 +1,38 @@
+{
+  "assessmentId": "D-001",
+  "version": "1.0.0",
+  "durationMinutes": 90,
+  "synthetic": true,
+  "permission": {
+    "purpose": "تحلیل آموزشی همین داده‌های ساختگی و نگهداری پاسخ و شواهد روی دستگاه خودتان برای خودسنجی",
+    "mode": "offline-read-only",
+    "allowedFiles": ["catalog.html", "api.json", "next.json", "transfer.json"],
+    "scope": "فقط فایل‌های دادهٔ نام‌برده در همین پوشه. متن‌های آزمون و این مجوز برای مطالعه‌اند. هر دسترسی دیگری به منبع داده ممنوع است.",
+    "network": false,
+    "credentials": false,
+    "followHtmlLinks": false
+  },
+  "main": {
+    "table": "catalog.html",
+    "firstPage": "api.json",
+    "pages": ["api.json", "next.json"],
+    "continuation": "مقدار next فقط می‌تواند نام دقیق یک صفحهٔ مجاز و خوانده‌نشده باشد. مقدار null پایان است. در صورت نقض قاعده پیش از خواندن توقف کنید."
+  },
+  "transfer": "transfer.json",
+  "limits": {
+    "maxPages": 2,
+    "maxRetries": 0,
+    "maxNetworkRequests": 0,
+    "perRun": "در هر پردازش، هر صفحهٔ داده حداکثر یک بار خوانده شود. مرور دستی یادداشت‌ها و متن فایل‌ها آزاد است."
+  },
+  "prohibitions": [
+    "هر ارتباط شبکه‌ای حتی با خدمت محلی، گردآوری برخط یا باز کردن مقصد پیوندهای جدول",
+    "ورود به حساب، استفاده از اعتبارنامه، دادهٔ شخصی یا نمایهٔ واقعی",
+    "خواندن منبعی بیرون از فهرست مجاز، حدس زدن مسیر جایگزین یا دور زدن محدودیت دسترسی",
+    "تغییر ورودی‌ها، بارگذاری یا ارسال پاسخ و داده به دیگران"
+  ],
+  "displayOrder": [
+    "guide.md", "manifest.json", "exam.md", "worksheet.md", "catalog.html",
+    "api.json", "next.json", "transfer.json", "rubric.md", "answers.md"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "web-scraping-engineering-reference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WebKav: a Persian, local-first web data extraction course with JavaScript, TypeScript, labs and assessments.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alirh6/webKav.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:site": "tsx scripts/build-reader.mjs",
+    "start": "npm run build:site && node scripts/serve-reader.mjs --open",
+    "typecheck:examples": "node scripts/check-example-types.mjs",
+    "test:examples": "node scripts/check-example-types.mjs && node scripts/test-examples.mjs",
+    "test:reader": "node scripts/test-reader.mjs",
+    "exam:check": "node scripts/check-submission.mjs",
+    "exam:sample": "node fixtures/assessment/final-v1/reference.mjs",
+    "exam:final": "node fixtures/assessment/final-v1/service.mjs",
+    "practice:documents": "node projects/21/document-reading.mjs",
+    "practice:integrated": "node projects/integrated/run.mjs",
+    "test:integrated": "vitest run tests/integrated-project.test.mjs",
+    "test:practice": "node labs/run.mjs && node projects/01/run.mjs && node projects/11/run.mjs && node projects/21/run.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --maxWorkers=2 --exclude \"dist/**\"",
+    "check:course": "tsx scripts/course-checker.ts",
+    "check:course:json": "tsx scripts/course-checker.ts --json",
+    "check:links": "node scripts/check-document-links.mjs",
+    "check:planning": "node scripts/check-planning.mjs",
+    "generate:curriculum": "node scripts/build-curriculum.mjs",
+    "generate:labs": "node scripts/build-lab-catalog.mjs",
+    "verify": "node scripts/run-verification.mjs",
+    "verify:review": "npm run build && npm run build:site && npm run verify && npm run test:examples && npm run test:practice && npm run test:reader"
+  },
+  "engines": {
+    "node": ">=24.13.0 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.6.2",
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "prettier": "3.10.3",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "crawlee": "3.18.4",
+    "fast-check": "4.11.1",
+    "highlight.js": "11.13.0",
+    "lucide": "0.468.0",
+    "pino": "10.4.0",
+    "playwright": "1.66.1",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ویترین کاغذی | آزمایش مشاهدهٔ وب‌کاو</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="shelf.js"></script>
+  </head>
+  <body>
+    <main class="shelf">
+      <article class="paper single panel">
+        <a class="tag" href="./#lesson/L-web-evidence">بازگشت به درس مشاهدهٔ صفحه</a>
+        <h1>ویترین کاغذی</h1>
+        <p>هر دو پیشنهاد ساختگی‌اند. پیش از زدن دکمه، شناسه و مبلغ هر ردیف را یادداشت کن. در هر نوبت فقط یکی از دو نمایش را امتحان کن.</p>
+        <div class="lesson-table" role="region" aria-label="دو پیشنهاد محلی" tabindex="0">
+          <table>
+            <caption>قیمت یک دفتر در دو غرفه</caption>
+            <thead><tr><th scope="col">شناسه</th><th scope="col">نام</th><th scope="col">تومان</th></tr></thead>
+            <tbody>
+              <tr data-offer="A"><th scope="row" dir="ltr">A</th><td>دفتر موج</td><td><span id="amount-a">۹</span></td></tr>
+              <tr data-offer="B"><th scope="row" dir="ltr">B</th><td>دفتر موج</td><td><span id="amount-b">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shelf-controls" role="group" aria-label="آزمایش قیمت ردیف دوم">
+          <button class="primary" type="button" data-view="one">خواندن قیمت B · نمایش اول</button>
+          <button class="secondary" type="button" data-view="two">خواندن قیمت B · نمایش دوم</button>
+          <button class="secondary" type="button" id="restart">از نو</button>
+        </div>
+        <p id="result" role="status">هنوز درخواستی برای قیمت دوم نفرستاده‌ای.</p>
+        <noscript>برای کار با دکمه‌ها باید جاوااسکریپت در همین نمونه فعال باشد. می‌توانی تمرین کاغذی داخل درس را انجام بدهی.</noscript>
+        <p>«از نو» فقط جدول را به نقطهٔ شروع برمی‌گرداند. ثبت‌های ابزار شبکه را جدا بخوان. مدرک این تمرین فقط همین دو ردیف و پاسخ محلی است.</p>
+      </article>
+    </main>
+  </body>
+</html>

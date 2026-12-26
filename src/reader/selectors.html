@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>آزمایش انتخابگرها | وب‌کاو</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="selectors.js"></script>
+  </head>
+  <body>
+    <main class="shelf selector-lab">
+      <article class="paper single panel">
+        <a class="tag" href="./#lesson/L-html-basics">بازگشت به درس زبان صفحه</a>
+        <h1>یک انتخابگر، سه کارت</h1>
+        <p>اول تعداد و شناسهٔ کارت‌های مورد انتظار را روی کاغذ بنویس. انتخابگر فقط روی متن نمونهٔ زیر آزمایش می‌شود، نه روی این راهنما.</p>
+        <div class="shelf-controls">
+          <button class="secondary" type="button" data-example="article > .price">فرزند مستقیم</button>
+          <button class="secondary" type="button" data-example="article .price">همهٔ نواده‌ها</button>
+          <button class="secondary" type="button" data-example=".price">بدون مرز کارت</button>
+          <button class="secondary" type="button" data-example="article + article">همسایهٔ بعدی</button>
+        </div>
+        <label class="selector-field" for="query">انتخابگر CSS</label>
+        <input dir="ltr" id="query" maxlength="120" autocomplete="off" spellcheck="false" value="article > .price" />
+        <label class="selector-field"><input id="wrapper" type="checkbox" /> قیمت کارت اول هم در یک پوشش قرار بگیرد</label>
+        <button class="primary" type="button" id="check">آزمایش انتخابگر</button>
+        <p id="result" role="status">هنوز آزمایش نکرده‌ای.</p>
+        <ol id="matches"></ol>
+        <h2>متن نمونهٔ فعلی</h2>
+        <pre tabindex="0" dir="ltr" id="markup"></pre>
+        <p>این آزمایش با موتور انتخابگر مرورگر اجرا می‌شود. امکانات افزودهٔ کتابخانه‌های دیگر جزو این آزمایش نیستند. نتیجهٔ خالی را با خطای دستور یکی نگیر.</p>
+      </article>
+      <template id="catalog"><main id="shelf">
+  <article class="card" data-sku="001">
+    <h2>دریا</h2>
+    <data class="price" value="90">۹۰ تومان</data>
+  </article>
+  <article class="card new" data-sku="002">
+    <h2>باران</h2>
+    <div><data class="price" value="0">رایگان</data></div>
+  </article>
+  <article class="card" data-sku="003">
+    <h2>دشت</h2>
+    <data class="discount" value="10">۱۰ درصد</data>
+  </article>
+  <data class="price" value="25">۲۵ تومان ارسال</data>
+</main></template>
+    </main>
+  </body>
+</html>

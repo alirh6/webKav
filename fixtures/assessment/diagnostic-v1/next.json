@@ -1,0 +1,10 @@
+{
+  "snapshot": "s-14",
+  "page": 2,
+  "items": [
+    { "code": "P-42", "packs": 9 },
+    { "code": "P-58", "packs": 0 },
+    { "code": "P-17", "packs": 12 }
+  ],
+  "next": null
+}

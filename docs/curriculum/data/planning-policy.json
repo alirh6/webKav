@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "status": "planned",
+  "metrics": {
+    "baselineBeforeTarget": true,
+    "baselineStatus": "not-measured",
+    "targetStatus": "not-set",
+    "baselinePolicy": "Measure a real local baseline before choosing a target in the same environment and workload; no universal target or measured result is established by this plan. Correctness and performance remain separate; load only controlled local resources.",
+    "required": [
+      {
+        "id": "throughput",
+        "formula": "accepted and committed records / elapsed measurement seconds",
+        "numeratorDenominator": {"applicable":true,"numerator":"accepted and committed records; count duplicate effects and retry attempts separately","denominator":"elapsed wall-clock seconds in the named measurement interval"},
+        "boundary": "First accepted input to last committed output; identify record units and included stages.",
+        "tool": "Plan performance.now and record counters; record chosen tool version and clock resolution at execution.",
+        "environment": "Record OS, Node/browser/DB versions, CPU cores, RAM, container limits and concurrency for the run.",
+        "dataVolume": "Record page and record counts, body sizes, failure mix and fixture seed.",
+        "repetitions": "Declare warmup and repeat count before execution; retain each run and reasons for exclusions.",
+        "variability": "Retain raw per-run rates, mean/median and range; report cache, jitter and competing processes.",
+        "interpretationLimit": "HTTP success is not a valid record; fixture volume, concurrency and origin budget limit comparison."
+      },
+      {
+        "id": "latency",
+        "formula": "operation end timestamp - operation start timestamp, in milliseconds",
+        "numeratorDenominator": {"applicable":false,"reason":"Timestamp duration is a difference, not a ratio; numerator and denominator are not applicable."},
+        "boundary": "Dispatch to validation and commit or classified terminal failure; state whether queue time is included and name the sample population.",
+        "tool": "Plan performance.now and operation spans; record tool version and monotonic clock resolution.",
+        "environment": "Record OS, runtime/browser/DB versions, CPU, RAM, container limits and concurrency.",
+        "dataVolume": "Record operation/page/record counts, body sizes, failure mix and seed.",
+        "repetitions": "Declare warmup, repeat count and sample exclusions with reasons; preserve successes and classified failures.",
+        "variability": "Retain raw durations per operation and run, median and range; document jitter and cache state.",
+        "interpretationLimit": "Different queue or stage boundaries cannot be compared as the same latency; clock skew and excluded failures can bias results."
+      },
+      {
+        "id": "latency-percentiles",
+        "formula": "sort the declared latency population and compute p50, p95 and p99 with a recorded quantile estimator",
+        "numeratorDenominator": {"applicable":false,"reason":"Quantiles are order statistics, not ratios; numerator and denominator are not applicable."},
+        "boundary": "Use the same dispatch-to-commit or classified-failure population as latency; declare included failures and excluded samples.",
+        "tool": "Plan raw latency export and histogram/quantile tooling; record estimator, tool version and clock resolution.",
+        "environment": "Record OS, Node/browser/DB versions, CPU, RAM, container limits, concurrency and cache state.",
+        "dataVolume": "Record latency sample count, pages/records, body sizes, failure mix and seed.",
+        "repetitions": "Declare warmup, repeated runs and excluded samples with reasons; retain each run's p50/p95/p99.",
+        "variability": "Preserve raw samples and per-run quantiles, median and range across runs; disclose small-sample uncertainty.",
+        "interpretationLimit": "Insufficient samples or unsuitable warmup invalidate tail interpretation; p99 is not a universal guarantee."
+      },
+      {
+        "id": "memory-usage",
+        "formula": "sample RSS, heapUsed and external memory in bytes and report named-process peaks separately",
+        "numeratorDenominator": {"applicable":false,"reason":"Memory byte gauges and peaks are not ratios; numerator and denominator are not applicable."},
+        "boundary": "Name the main process and all browser/worker processes, sampling interval and included/excluded processes.",
+        "tool": "Plan process.memoryUsage, profiler and OS process counters; record tool versions and sampling resolution.",
+        "environment": "Record OS, runtime/browser/DB versions, CPU, RAM, container memory limits and concurrency.",
+        "dataVolume": "Record page/record counts, body sizes, failure mix, seed and cache/retained-object workload.",
+        "repetitions": "Declare warmup, repeat count, startup inclusion and exclusions with reasons.",
+        "variability": "Keep per-process samples and per-run peaks, mean/median and range; document GC and host noise.",
+        "interpretationLimit": "heapUsed is not RSS; Node counters alone do not measure all browser/worker memory."
+      },
+      {
+        "id": "cpu-usage",
+        "formula": "delta user plus system CPU seconds / elapsed wall-clock seconds, with stated core-capacity normalization",
+        "numeratorDenominator": {"applicable":true,"numerator":"delta user plus system CPU seconds of the named processes","denominator":"elapsed wall-clock seconds; state CPU core count and any capacity normalization"},
+        "boundary": "Name process/worker inclusion, sample start/end and aggregation across processes.",
+        "tool": "Plan process.cpuUsage, profiler and OS counters for child processes; record versions and sample clock resolution.",
+        "environment": "Record OS, runtime/browser/DB versions, CPU model/core capacity, RAM, container CPU limits and concurrency.",
+        "dataVolume": "Record operation/page/record counts, body sizes, failure mix and fixture seed.",
+        "repetitions": "Declare warmup, repeat count and excluded intervals with reasons.",
+        "variability": "Retain CPU deltas and wall times per run, mean/median and range; document host contention and idle baseline.",
+        "interpretationLimit": "A multiprocess total cannot be compared directly with a single-process value or a different core-capacity denominator."
+      },
+      {
+        "id": "retry-ratio",
+        "formula": "additional retry attempts / initial attempts",
+        "numeratorDenominator": {"applicable":true,"numerator":"additional attempts beyond the initial attempt, grouped by error class","denominator":"initial attempts in the named run and job population; report undefined if zero"},
+        "boundary": "One run and each job's retry descendants; distinguish file/stage retries and redelivery.",
+        "tool": "Plan event counters with job/attempt IDs; record instrumentation version and event clock resolution.",
+        "environment": "Record OS, Node/browser/DB versions, CPU, RAM, container limits, retry configuration and concurrency.",
+        "dataVolume": "Record job/page/record counts, body sizes, injected failure mix and seed.",
+        "repetitions": "Declare warmup and repeat count using the same failure schedule; justify exclusions.",
+        "variability": "Retain numerator/denominator and ratios per run and error class, mean/median and range.",
+        "interpretationLimit": "A high ratio may reflect retry policy or source instability; it is not the final error rate."
+      },
+      {
+        "id": "extraction-success",
+        "formula": "valid records meeting schema / expected records in the attempted population",
+        "numeratorDenominator": {"applicable":true,"numerator":"schema-valid extracted records, with duplicate policy declared","denominator":"fixture-expected records for attempted work, explicitly accounting for missing, rejected, duplicate and quarantined records"},
+        "boundary": "After validation and before export; name attempted records and inclusion/exclusion policy.",
+        "tool": "Plan fixture oracle and validation counters; record schema/instrumentation versions and event clock resolution.",
+        "environment": "Record OS, Node/browser/DB versions, CPU, RAM, container limits and concurrency.",
+        "dataVolume": "Record expected/attempted record and page counts, body sizes, failure mix and seed.",
+        "repetitions": "Declare warmup, repeated runs and any exclusions with reasons against the same oracle.",
+        "variability": "Keep counts and success rates per run, mean/median and range with failure classes.",
+        "interpretationLimit": "HTTP 200 is not extraction success; schema validity alone does not establish semantic correctness."
+      },
+      {
+        "id": "data-completeness",
+        "formula": "present and valid required fields / expected required fields",
+        "numeratorDenominator": {"applicable":true,"numerator":"present and valid required fields under the declared null/raw policy","denominator":"fixture-expected required fields per record, source and batch; report undefined if zero"},
+        "boundary": "Evaluate each record/source and the batch; declare raw representation, missing and null policies.",
+        "tool": "Plan schema and fixture-oracle counters; record schema/tool versions and event clock resolution.",
+        "environment": "Record OS, Node/browser/DB versions, CPU, RAM, container limits and concurrency.",
+        "dataVolume": "Record record/page counts, required field counts, body sizes, failure mix and seed.",
+        "repetitions": "Declare warmup, repeat count and excluded records with reasons.",
+        "variability": "Retain field counts and completeness per record/source/run, aggregate median and range.",
+        "interpretationLimit": "Filled fields can still contain incorrect content; completeness is separate from correctness."
+      },
+      {
+        "id": "queue-latency",
+        "formula": "processing start timestamp - enqueue timestamp, in milliseconds",
+        "numeratorDenominator": {"applicable":false,"reason":"Queue waiting time is a timestamp difference, not a ratio; numerator and denominator are not applicable."},
+        "boundary": "Name the queue and clock; separate original delivery, redelivery and renewed lease events.",
+        "tool": "Plan logical timestamps and queue events; record instrumentation version and clock resolution/skew handling.",
+        "environment": "Record OS, Node/browser/DB/queue versions, CPU, RAM, container limits and worker concurrency.",
+        "dataVolume": "Record queued job/page/record counts, backlog, body sizes, failure mix and seed.",
+        "repetitions": "Declare warmup, repeated backlog/fault schedules and exclusions with reasons.",
+        "variability": "Preserve raw waits, per-run p50/p95, backlog and range across repeated runs.",
+        "interpretationLimit": "Clock skew must be removed or measured; queue waiting time is distinct from service time."
+      },
+      {
+        "id": "recovery-time",
+        "formula": "first accepted resumed-output timestamp - injected-failure timestamp",
+        "numeratorDenominator": {"applicable":false,"reason":"Recovery elapsed time is a timestamp difference, not a ratio; numerator and denominator are not applicable."},
+        "boundary": "Named crash/fault point through checkpoint/replay validation to first accepted resumed output; report unrecovered runs separately.",
+        "tool": "Plan failure harness and logical clock; record harness version and clock resolution.",
+        "environment": "Record OS, Node/browser/DB/queue versions, CPU, RAM, container limits and concurrency.",
+        "dataVolume": "Record jobs/pages/records, body sizes, checkpoint state, fault schedule and seed.",
+        "repetitions": "Declare warmup and repeated fixed-seed fault injections; keep failed recoveries and justify exclusions.",
+        "variability": "Retain raw fault/resumption times and recovery outcome per run, median and range.",
+        "interpretationLimit": "The controlled recovery duration is not an availability SLA; unrecovered runs cannot silently disappear."
+      },
+      {
+        "id": "error-rate",
+        "formula": "terminally failed operations / all finalized operations",
+        "numeratorDenominator": {"applicable":true,"numerator":"terminally failed operations classified by parse, network, authorization and other error classes","denominator":"all finalized operations in the named population; transient retry failures counted separately; report undefined if zero"},
+        "boundary": "Name stage, job or run and terminal-state rules; separate transient errors and cancellations explicitly.",
+        "tool": "Plan classified terminal-state counters; record instrumentation version and event clock resolution.",
+        "environment": "Record OS, Node/browser/DB versions, CPU, RAM, container limits, retry policy and concurrency.",
+        "dataVolume": "Record operation/page/record counts, body sizes, failure mix and seed.",
+        "repetitions": "Declare warmup, repeat count and excluded operations with reasons using a stable failure schedule.",
+        "variability": "Retain terminal counts and error rates per run and error class, mean/median and range.",
+        "interpretationLimit": "Retry failures are not terminal operation failures; changing operation populations invalidates comparison."
+      },
+      {
+        "id": "resource-consumption",
+        "formula": "report CPU seconds, network/disk bytes and peak memory bytes per accepted record as separate ratios with named units",
+        "numeratorDenominator": {"applicable":true,"numerator":"CPU seconds, network bytes, disk bytes and peak memory bytes, each reported separately","denominator":"accepted and committed records in the same boundary; report undefined if zero"},
+        "boundary": "Declare included/excluded process, browser, DB and storage resources, startup, cache and idle baseline.",
+        "tool": "Plan process, OS and DB counters; record tool versions, sampling interval and clock resolution.",
+        "environment": "Record OS, Node/browser/DB versions, CPU, RAM, container limits and concurrency.",
+        "dataVolume": "Record accepted/attempted records, page counts, body sizes, failure mix and seed.",
+        "repetitions": "Declare warmup, repeat count and exclusions with reasons, including startup and idle sampling policy.",
+        "variability": "Retain each raw resource total, accepted-record count and derived ratio per run, mean/median and range.",
+        "interpretationLimit": "Keep resource units separate; startup, cache and host noise affect per-record cost and must not imply universal capacity."
+      }
+    ]
+  },
+  "comparisons": [
+    {"id":"playwright-vs-puppeteer","criteria":["browser/context API","auto-wait and diagnostics","version compatibility","memory","maintenance","teaching value"],"evidence":"same local browser fixture and documented trade-off"},
+    {"id":"cheerio-vs-jsdom-parse5","criteria":["HTML recovery","DOM fidelity","selector API","cost","server-side execution","maintenance"],"evidence":"same malformed and nested HTML fixtures"},
+    {"id":"crawlee-vs-independent","criteria":["queue persistence","retry/session","observability","complexity","escape hatch","failure semantics"],"evidence":"same multipage fixture and failure schedule"},
+    {"id":"http-vs-browser","criteria":["data source","JavaScript need","cost","stability","session/storage","debuggability"],"evidence":"source-analysis decision record"},
+    {"id":"fetch-vs-http-client","criteria":["pooling","cookie/session policy","streaming","timeout/cancellation","dependencies"],"evidence":"local API and disconnect fixtures"},
+    {"id":"file-sqlite-postgresql","criteria":["concurrency","transaction","queryability","recovery","operations","scale"],"evidence":"same data pipeline and crash point"},
+    {"id":"single-worker-distributed","criteria":["failure domain","coordination","throughput","duplicate effects","operational cost"],"evidence":"duplicate delivery and worker crash fixture"}
+  ],
+  "reader": {
+    "contentTypes":["persian-text","english-term","inline-code","code-block","url","file-path","command","math","quotation","table-cell"],
+    "bidiRules":["Persian container dir=rtl","English term isolated dir=ltr","unicode-bidi isolate or standards-equivalent display isolation","technical term component","code/variable/url/path/command separated and isolated","code blocks ltr","Persian code comments use suitable direction when needed","test punctuation, parentheses, brackets and numbering in mixed text","avoid unnecessary bidi overrides and fragile direction hacks","never infer direction from first character"],
+    "security":["sanitize Markdown/HTML","no untrusted script execution","versioned progress import","preserve technical IDs while normalizing Persian search"],
+    "acceptance":"real mixed Persian/English sentences, long code, tables, URLs, parentheses, keyboard navigation and responsive sizes must be visually and interactively reviewed"
+  },
+  "evidencePolicy": {
+    "statuses":["planned","in-progress","implemented-unreviewed","reviewed-accepted","deficient","out-of-scope"],
+    "claimRule":"planned or unrun is never success; self-review is not independent audit",
+    "assessmentRecord":["conceptId","assessmentId","problemVersion","type","output","rubric","result","time","reviewStatus"],
+    "sourceRecord":["title","url","section","versionOrDate","checkedAt","status","notes"]
+  },
+  "diagnostic": {"id":"D-001","document":"docs/curriculum/diagnostic-and-final-assessment.md","status":"planned"},
+  "final": {"id":"F-001","document":"docs/curriculum/diagnostic-and-final-assessment.md","status":"planned","minimumAggregateScore":70,"criticalFailuresAllowed":0,"masteryFloors":{"core":"L3","architecture":"L4","security":"L4","reliability":"L4","systemDesign":"L4"},"requiredPerConceptEvidence":["conceptId","targetLevel","artifact","result","reviewStatus"],"missingEvidenceResult":"needs-review","aggregateCannotCompensateForFailedCriterion":true,"L5Requires":["independent review","architecture defense"]}
+}

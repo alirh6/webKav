@@ -1,0 +1,295 @@
+{
+  "checkedAt": "2026-12-08T02:51:45.730Z",
+  "node": "v24.13.0",
+  "scope": "Exact-URL GET availability only, 10s timeout, max 3 concurrent. Does not verify scientific claims, API compatibility, versions or page contents. Registry statuses are not automatically changed.",
+  "results": [
+    {
+      "id": "SRC-CHEERIO",
+      "requestedUrl": "https://cheerio.js.org/",
+      "finalUrl": "https://cheerio.js.org/",
+      "startedAt": "2026-12-08T02:51:23.562Z",
+      "httpStatus": 200,
+      "durationMs": 507,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-CRAWLEE",
+      "requestedUrl": "https://crawlee.dev/js/docs/quick-start",
+      "finalUrl": "https://crawlee.dev/js/docs/quick-start",
+      "startedAt": "2026-12-08T02:51:24.069Z",
+      "httpStatus": 200,
+      "durationMs": 769,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-DOCKER",
+      "requestedUrl": "https://docs.docker.com/",
+      "finalUrl": "https://docs.docker.com/",
+      "startedAt": "2026-12-08T02:51:34.338Z",
+      "httpStatus": 404,
+      "durationMs": 356,
+      "result": "http-error"
+    },
+    {
+      "id": "SRC-ECMA",
+      "requestedUrl": "https://tc39.es/ecma262/",
+      "startedAt": "2026-12-08T02:51:03.538Z",
+      "durationMs": 10016,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-FASTCHECK",
+      "requestedUrl": "https://fast-check.dev/",
+      "startedAt": "2026-12-08T02:51:27.979Z",
+      "durationMs": 5343,
+      "result": "unverified",
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "id": "SRC-MDN-JS",
+      "requestedUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "startedAt": "2026-12-08T02:51:03.460Z",
+      "httpStatus": 200,
+      "durationMs": 487,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-NODE-DOCS",
+      "requestedUrl": "https://nodejs.org/api/",
+      "finalUrl": "https://nodejs.org/api/",
+      "startedAt": "2026-12-08T02:51:03.949Z",
+      "httpStatus": 200,
+      "durationMs": 401,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-NODE-FETCH",
+      "requestedUrl": "https://nodejs.org/api/globals.html#fetch",
+      "finalUrl": "https://nodejs.org/api/globals.html",
+      "startedAt": "2026-12-08T02:51:04.350Z",
+      "httpStatus": 200,
+      "durationMs": 386,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-OTEL",
+      "requestedUrl": "https://opentelemetry.io/docs/languages/js/",
+      "finalUrl": "https://opentelemetry.io/docs/languages/js/",
+      "startedAt": "2026-12-08T02:51:42.408Z",
+      "httpStatus": 200,
+      "durationMs": 434,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-OWASP-SSRF",
+      "requestedUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "finalUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "startedAt": "2026-12-08T02:51:34.694Z",
+      "httpStatus": 200,
+      "durationMs": 376,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-PDFJS",
+      "requestedUrl": "https://mozilla.github.io/pdf.js/",
+      "finalUrl": "https://mozilla.github.io/pdf.js/",
+      "startedAt": "2026-12-08T02:51:41.035Z",
+      "httpStatus": 200,
+      "durationMs": 475,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-PINO",
+      "requestedUrl": "https://getpino.io/",
+      "startedAt": "2026-12-08T02:51:31.034Z",
+      "durationMs": 10001,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-PLAYWRIGHT",
+      "requestedUrl": "https://playwright.dev/docs/intro",
+      "startedAt": "2026-12-08T02:51:23.564Z",
+      "durationMs": 10010,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-POSTGRES",
+      "requestedUrl": "https://www.postgresql.org/docs/",
+      "finalUrl": "https://www.postgresql.org/docs/",
+      "startedAt": "2026-12-08T02:51:33.574Z",
+      "httpStatus": 200,
+      "durationMs": 764,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-RFC-4287",
+      "requestedUrl": "https://www.rfc-editor.org/rfc/rfc4287.html",
+      "finalUrl": "https://www.rfc-editor.org/rfc/rfc4287.html",
+      "startedAt": "2026-12-08T02:51:41.510Z",
+      "httpStatus": 200,
+      "durationMs": 524,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-RFC-9110",
+      "requestedUrl": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "finalUrl": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "startedAt": "2026-12-08T02:51:04.736Z",
+      "httpStatus": 200,
+      "durationMs": 544,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-RFC-9111",
+      "requestedUrl": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "finalUrl": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "startedAt": "2026-12-08T02:51:05.280Z",
+      "httpStatus": 200,
+      "durationMs": 497,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-RFC-9112",
+      "requestedUrl": "https://www.rfc-editor.org/rfc/rfc9112.html",
+      "finalUrl": "https://www.rfc-editor.org/rfc/rfc9112.html",
+      "startedAt": "2026-12-08T02:51:05.777Z",
+      "httpStatus": 200,
+      "durationMs": 565,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-RFC-9113",
+      "requestedUrl": "https://www.rfc-editor.org/rfc/rfc9113.html",
+      "finalUrl": "https://www.rfc-editor.org/rfc/rfc9113.html",
+      "startedAt": "2026-12-08T02:51:06.342Z",
+      "httpStatus": 200,
+      "durationMs": 544,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-RFC-9114",
+      "requestedUrl": "https://www.rfc-editor.org/rfc/rfc9114.html",
+      "finalUrl": "https://www.rfc-editor.org/rfc/rfc9114.html",
+      "startedAt": "2026-12-08T02:51:06.886Z",
+      "httpStatus": 200,
+      "durationMs": 520,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-RFC-9309",
+      "requestedUrl": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "finalUrl": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "startedAt": "2026-12-08T02:51:07.406Z",
+      "httpStatus": 200,
+      "durationMs": 569,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-SQLITE",
+      "requestedUrl": "https://www.sqlite.org/docs.html",
+      "startedAt": "2026-12-08T02:51:33.322Z",
+      "durationMs": 10008,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-TEMPORAL",
+      "requestedUrl": "https://tc39.es/proposal-temporal/docs/",
+      "startedAt": "2026-12-08T02:51:35.695Z",
+      "durationMs": 10015,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-TS-HANDBOOK",
+      "requestedUrl": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "startedAt": "2026-12-08T02:51:03.540Z",
+      "durationMs": 10017,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-UNICODE",
+      "requestedUrl": "https://www.unicode.org/reports/tr9/",
+      "finalUrl": "https://www.unicode.org/reports/tr9/",
+      "startedAt": "2026-12-08T02:51:35.070Z",
+      "httpStatus": 200,
+      "durationMs": 625,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-VITEST",
+      "requestedUrl": "https://vitest.dev/guide/",
+      "startedAt": "2026-12-08T02:51:25.264Z",
+      "durationMs": 5770,
+      "result": "unverified",
+      "error": "fetch failed",
+      "cause": "ECONNRESET"
+    },
+    {
+      "id": "SRC-W3C-XML",
+      "requestedUrl": "https://www.w3.org/TR/xml/",
+      "finalUrl": "https://www.w3.org/TR/xml/",
+      "startedAt": "2026-12-08T02:51:42.035Z",
+      "httpStatus": 200,
+      "durationMs": 373,
+      "result": "observed-accessible"
+    },
+    {
+      "id": "SRC-WHATWG-DOM",
+      "requestedUrl": "https://dom.spec.whatwg.org/",
+      "startedAt": "2026-12-08T02:51:07.975Z",
+      "durationMs": 10004,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-WHATWG-FETCH",
+      "requestedUrl": "https://fetch.spec.whatwg.org/",
+      "startedAt": "2026-12-08T02:51:17.979Z",
+      "durationMs": 10001,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-WHATWG-HTML",
+      "requestedUrl": "https://html.spec.whatwg.org/",
+      "startedAt": "2026-12-08T02:51:13.554Z",
+      "durationMs": 10008,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-WHATWG-URL",
+      "requestedUrl": "https://url.spec.whatwg.org/",
+      "startedAt": "2026-12-08T02:51:13.557Z",
+      "durationMs": 10007,
+      "result": "unverified",
+      "error": "The operation was aborted due to timeout",
+      "cause": null
+    },
+    {
+      "id": "SRC-ZOD",
+      "requestedUrl": "https://zod.dev/",
+      "finalUrl": "https://zod.dev/",
+      "startedAt": "2026-12-08T02:51:24.838Z",
+      "httpStatus": 200,
+      "durationMs": 425,
+      "result": "observed-accessible"
+    }
+  ]
+}

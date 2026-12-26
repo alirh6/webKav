@@ -1,0 +1,290 @@
+{
+  "assessmentId": "F-001",
+  "version": "1.0.0",
+  "run": null,
+  "workMode": "not-recorded",
+  "environment": {
+    "node": "",
+    "browser": "",
+    "platform": ""
+  },
+  "evidence": [
+    {
+      "kind": "local-run",
+      "time": "",
+      "command": "",
+      "input": "",
+      "expected": "",
+      "observed": "",
+      "artifact": "",
+      "limitation": ""
+    }
+  ],
+  "criteria": [
+    {
+      "area": "permit",
+      "possible": 10,
+      "title": "تحلیل نیاز و مجوز",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-rights-807",
+          "assessmentId": "A-rights-807",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-rights-815",
+          "assessmentId": "A-rights-815",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    },
+    {
+      "area": "design",
+      "possible": 15,
+      "title": "معماری و پیش‌نیازها",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-data-model-641",
+          "assessmentId": "A-data-model-641",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-data-lineage-647",
+          "assessmentId": "A-data-lineage-647",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-pw-lifecycle-562",
+          "assessmentId": "A-pw-lifecycle-562",
+          "targetLevel": "L3",
+          "minimumLevel": "L3",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    },
+    {
+      "area": "data",
+      "possible": 15,
+      "title": "صحت داده و منشأ",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-cheerio-quality-529",
+          "assessmentId": "A-cheerio-quality-529",
+          "targetLevel": "L3",
+          "minimumLevel": "L3",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-http-pages-544",
+          "assessmentId": "A-http-pages-544",
+          "targetLevel": "L3",
+          "minimumLevel": "L3",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-documents-formats-776",
+          "assessmentId": "A-documents-formats-776",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-documents-formats-779",
+          "assessmentId": "A-documents-formats-779",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    },
+    {
+      "area": "transfer",
+      "possible": 15,
+      "title": "آزمون و انتقال",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-test-failure-682",
+          "assessmentId": "A-test-failure-682",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    },
+    {
+      "area": "resilience",
+      "possible": 15,
+      "title": "تکرار، ادامه و بازیابی",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-reliability-recovery-693",
+          "assessmentId": "A-reliability-recovery-693",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-reliability-recovery-694",
+          "assessmentId": "A-reliability-recovery-694",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-reliability-recovery-695",
+          "assessmentId": "A-reliability-recovery-695",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-reliability-recovery-696",
+          "assessmentId": "A-reliability-recovery-696",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    },
+    {
+      "area": "safety",
+      "possible": 15,
+      "title": "مرز اعتماد و حریم خصوصی",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-security-data-713",
+          "assessmentId": "A-security-data-713",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-security-data-715",
+          "assessmentId": "A-security-data-715",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    },
+    {
+      "area": "operations",
+      "possible": 10,
+      "title": "شواهد عملکرد",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-ops-observe-721",
+          "assessmentId": "A-ops-observe-721",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-ops-performance-733",
+          "assessmentId": "A-ops-performance-733",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    },
+    {
+      "area": "defense",
+      "possible": 5,
+      "title": "تحویل و دفاع",
+      "points": null,
+      "criterionPassed": null,
+      "links": [
+        {
+          "conceptId": "C-ops-recovery-740",
+          "assessmentId": "A-ops-recovery-740",
+          "targetLevel": "L4",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-distributed-guarantees-762",
+          "assessmentId": "A-distributed-guarantees-762",
+          "targetLevel": "L5",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        },
+        {
+          "conceptId": "C-capstone-01",
+          "assessmentId": "A-capstone-01",
+          "targetLevel": "L5",
+          "minimumLevel": "L4",
+          "artifact": "",
+          "result": "needs-review",
+          "reviewStatus": "not-reviewed"
+        }
+      ]
+    }
+  ],
+  "criticalFailures": null,
+  "independentReview": "not-performed",
+  "architectureDefense": "not-performed",
+  "result": "needs-review"
+}

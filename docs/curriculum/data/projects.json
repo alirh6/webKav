@@ -1,0 +1,3499 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "P-001",
+      "title": "استخراج HTML ثابت (Static HTML Extractor)",
+      "level": "L3",
+      "conceptIds": [
+        "C-cheerio-select-512",
+        "C-cheerio-select-513",
+        "C-cheerio-select-514",
+        "C-cheerio-select-515",
+        "C-html-basics-01",
+        "C-orientation-319",
+        "C-orientation-320",
+        "C-orientation-321",
+        "C-orientation-322",
+        "C-orientation-323",
+        "C-orientation-324",
+        "C-orientation-325",
+        "C-orientation-326",
+        "C-orientation-327",
+        "C-orientation-328",
+        "C-workbench-01",
+        "C-js-values-336",
+        "C-js-values-337",
+        "C-js-values-338",
+        "C-js-values-339",
+        "C-js-values-340",
+        "C-dom-parsing-484",
+        "C-dom-parsing-485",
+        "C-dom-parsing-486",
+        "C-dom-parsing-487"
+      ],
+      "status": "planned",
+      "problemStatement": "استخراج عنوان و قیمت از HTML ثابت",
+      "requirements": [
+        "استخراج عنوان و قیمت از HTML ثابت",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "استخراج عنوان و قیمت از HTML ثابت؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-001/src",
+        "projects/P-001/tests",
+        "projects/P-001/fixtures",
+        "projects/P-001/docs"
+      ],
+      "acceptanceCriteria": [
+        "فیلد گمشده نباید به رشتهٔ خالی معتبر تبدیل شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: استخراج عنوان و قیمت از HTML ثابت",
+        "failure: فیلد گمشده نباید به رشتهٔ خالی معتبر تبدیل شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "فیلد گمشده نباید به رشتهٔ خالی معتبر تبدیل شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "فیلد گمشده نباید به رشتهٔ خالی معتبر تبدیل شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-cheerio-select",
+          "task": "در نسخه‌ای از ویترین، یک برچسب قیمتِ تخفیف‌خوردهٔ قبلی پیش از قیمت جاری اضافه کن؛ استخراج را با دو روش «کل سند» و «داخل هر کارت» مقایسه کن.",
+          "check": "برای هر کارت حداکثر یک قیمت جاری بماند؛ نبود قیمت یک کارت، مبلغ کارت بعدی را به آن منتقل نکند."
+        },
+        {
+          "lessonId": "L-html-basics",
+          "task": "عنوان کتاب اول را بین دو عنصر درون‌خطی بشکن و علامت `&` را با `&amp;` در عنوان بنویس. متن مورد انتظار را پیش از اجرا روی کاغذ بساز.",
+          "check": "متن فرزندان با ترتیب واقعی خوانده شود و `&amp;` در متن نتیجه به یک نویسهٔ `&` تبدیل شود."
+        },
+        {
+          "lessonId": "L-orientation",
+          "task": "صاحب کتاب‌فروشی فقط قیمت جاری هر کتاب را خواسته است. روی همان ویترین مشخص کن چه چیزی یک ردیف می‌سازد و کدام قسمت‌های صفحه نباید وارد گزارش شوند.",
+          "check": "گزارش قیمت را از کپی صفحه جدا کن. تبلیغ، قیمت قبلی و حدس قیمت مفقود در مجموعهٔ قابل انتشار جایی ندارند."
+        },
+        {
+          "lessonId": "L-workbench",
+          "task": "فایل ورودی را بدون تغییر باز کن و فقط از پوشهٔ اصلی دوره فرمان مقایسه را اجرا کن. مسیر پوشه، نام کامل فایل و نسخهٔ نود را در دفتر آزمایش بیاور.",
+          "check": "خوانندهٔ دیگر بتواند با همان مسیر نسبی از ریشهٔ دوره به فایل برسد. باز کردن متن فایل را با اجرای راه‌حل یکی نگیر."
+        },
+        {
+          "lessonId": "L-js-values",
+          "task": "به‌جای سه مبلغ، متن‌های `0.00`، `1.05` و خانهٔ بدون نوشته بگذار. پس از جداسازی نشانهٔ پول، خروجی پنس و دلیل هر تصمیم را نشان بده.",
+          "check": "به‌ترتیب صفر، ۱۰۵ و وضعیت مفقود بده؛ تبدیل رشتهٔ خالی به صفر و چسباندن دو رشته به‌جای محاسبه خطاست."
+        },
+        {
+          "lessonId": "L-dom-parsing",
+          "task": "در یک نسخهٔ مستقل از کارت، عنوان را داخل پاراگراف بگذار و بلافاصله یک `div` شامل مبلغ باز کن. رابطهٔ والد و فرزند را از روی درخت خوانده‌شده گزارش کن.",
+          "check": "در حالت عادی پردازش HTML، آغاز `div` پاراگراف را می‌بندد؛ جست‌وجوی مبلغ درون همان پاراگراف جواب نمی‌دهد."
+        }
+      ],
+      "starterLessonIds": [
+        "L-cheerio-select",
+        "L-html-basics"
+      ],
+      "prerequisiteLessonIds": [
+        "L-cheerio-select",
+        "L-html-basics",
+        "L-orientation",
+        "L-workbench",
+        "L-js-values",
+        "L-dom-parsing"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Static HTML Extractor"
+    },
+    {
+      "id": "P-002",
+      "title": "استخراج جدول چندبخشی (Structured Table Extractor)",
+      "level": "L3",
+      "conceptIds": [
+        "C-cheerio-structure-516",
+        "C-cheerio-structure-517",
+        "C-cheerio-structure-518",
+        "C-cheerio-structure-519",
+        "C-cheerio-structure-520",
+        "C-js-objects-346",
+        "C-js-objects-347",
+        "C-js-objects-348",
+        "C-js-objects-349",
+        "C-js-objects-350",
+        "C-js-records-01"
+      ],
+      "status": "planned",
+      "problemStatement": "ترکیب جدول‌ها با header و span متفاوت",
+      "requirements": [
+        "ترکیب جدول‌ها با header و span متفاوت",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "ترکیب جدول‌ها با header و span متفاوت؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-002/src",
+        "projects/P-002/tests",
+        "projects/P-002/fixtures",
+        "projects/P-002/docs"
+      ],
+      "acceptanceCriteria": [
+        "ردیف ناقص با مختصات جدول قرنطینه شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: ترکیب جدول‌ها با header و span متفاوت",
+        "failure: ردیف ناقص با مختصات جدول قرنطینه شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "ردیف ناقص با مختصات جدول قرنطینه شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "ردیف ناقص با مختصات جدول قرنطینه شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-cheerio-structure",
+          "task": "در شعبه‌ای تازه، ستون شهر یک بار برای دو ردیف با `rowspan=\"2\"` آمده و ترتیب دو ستون دیگر برعکس است. هر دو ردیف را با مختصات واقعی گزارش کن.",
+          "check": "شهر در هر دو رکورد یکسان است. مقدار تعداد از عنوان ستون پیدا شود و خانهٔ سومِ جعلی در ردیف دوم ساخته نشود."
+        },
+        {
+          "lessonId": "L-js-objects",
+          "task": "دو ردیف متوالی یک شهر را با یک شیء مشترک بساز و بعد تعداد ردیف دوم را تغییر بده. راهی بساز که نتیجهٔ ردیف اول در خروجی سالم بماند.",
+          "check": "در نسخهٔ اصلاح‌شده ارجاع دو رکورد متفاوت و مقدار ردیف نخست ثابت است. یکسان بودن نام شهر دلیل اشتراک شیء نیست."
+        },
+        {
+          "lessonId": "L-js-records",
+          "task": "در یک برداشت از جدول، شمارهٔ ردیف را پیش از حذف سرستون تکراری و ردیف ناقص ثبت کن. یک مقدار عددی صفر در آخرین سطر بگذار و با حلقه و یک زنجیرهٔ متدهای آرایه، نتیجه‌های دو مسیر را مقایسه کن.",
+          "check": "پذیرفته و مردود به سطر مبدأ می‌رسند، صفر حذف نمی‌شود و شناسه‌ها پس از تغییر ترتیب در همان سطرهای خود باقی می‌مانند."
+        }
+      ],
+      "starterLessonIds": [
+        "L-cheerio-structure"
+      ],
+      "prerequisiteLessonIds": [
+        "L-cheerio-structure",
+        "L-js-objects",
+        "L-js-records"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Structured Table Extractor"
+    },
+    {
+      "id": "P-003",
+      "title": "پیوندها و دامنه (Link Extraction)",
+      "level": "L3",
+      "conceptIds": [
+        "C-cheerio-structure-516",
+        "C-cheerio-structure-517",
+        "C-cheerio-structure-518",
+        "C-cheerio-structure-519",
+        "C-cheerio-structure-520",
+        "C-http-url-460",
+        "C-http-url-461",
+        "C-rights-807",
+        "C-rights-808",
+        "C-rights-809",
+        "C-rights-810",
+        "C-rights-811",
+        "C-rights-812",
+        "C-rights-813",
+        "C-rights-814",
+        "C-rights-816",
+        "C-rights-815",
+        "C-frontier-scope-615",
+        "C-frontier-scope-616",
+        "C-frontier-scope-617",
+        "C-frontier-scope-618",
+        "C-frontier-scope-619",
+        "C-frontier-scope-620"
+      ],
+      "status": "planned",
+      "problemStatement": "تبدیل پیوند نسبی با حفظ query معنادار",
+      "requirements": [
+        "تبدیل پیوند نسبی با حفظ query معنادار",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "تبدیل پیوند نسبی با حفظ query معنادار؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-003/src",
+        "projects/P-003/tests",
+        "projects/P-003/fixtures",
+        "projects/P-003/docs"
+      ],
+      "acceptanceCriteria": [
+        "fragment و لینک خارج scope از frontier جدا شوند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: تبدیل پیوند نسبی با حفظ query معنادار",
+        "failure: fragment و لینک خارج scope از frontier جدا شوند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "fragment و لینک خارج scope از frontier جدا شوند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "fragment و لینک خارج scope از frontier جدا شوند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-cheerio-structure",
+          "task": "در رونوشت صفحه، دو پیوند با نشانی برابر بگذار؛ اولی فقط یک تصویر و دومی نوشتهٔ سفر دارد. منشأ پیوندها را پیش از حذف تکرار ثبت کن.",
+          "check": "دو شاهد از دو عنصر جدا و یک مقصد یکتا داریم؛ رشتهٔ خالی متن نشانهٔ نبود ویژگی `href` نیست."
+        },
+        {
+          "lessonId": "L-http-url",
+          "task": "مبدأ ساختگی `https://rail.example/rail/today/` و مقصد `../list?via=Q&via=P#seats` را روی کاغذ ترکیب کن. فقط برای هویت دریافت بخش قطعه را کنار بگذار.",
+          "check": "مسیر `/rail/list` می‌شود؛ دو پارامتر هم‌نام با ترتیب `Q` سپس `P` باقی بمانند. هیچ اتصالی لازم نیست."
+        },
+        {
+          "lessonId": "L-rights",
+          "task": "مجوز بازبینی شامل فهرست سفرهاست ولی صفحهٔ جزئیات و ذخیرهٔ تصویر را شامل نمی‌شود. خروجی مجاز و نقطهٔ توقف را پیش از اجرای برنامه تعیین کن.",
+          "check": "با داشتن مقصد هم‌مبدأ هم به صفحهٔ جزئیات نرو. فقط پیوندهای مجاز روی نمونهٔ داده‌شده طبقه‌بندی شوند."
+        },
+        {
+          "lessonId": "L-frontier-scope",
+          "task": "چهار مسیر محلی `/rail/`، `/rail/map`، `/railway/map` و `/news/` را با همان قاعدهٔ زیرمسیر `/rail/` طبقه‌بندی کن. تصمیم را پیش از صف ثبت کن.",
+          "check": "فقط دو مسیر نخست به صف می‌روند؛ اشتراک چند حرف ابتدای مسیر برای پذیرش مسیر سوم کافی نیست."
+        }
+      ],
+      "starterLessonIds": [
+        "L-cheerio-structure",
+        "L-http-url"
+      ],
+      "prerequisiteLessonIds": [
+        "L-cheerio-structure",
+        "L-http-url",
+        "L-rights",
+        "L-frontier-scope"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Link Extraction"
+    },
+    {
+      "id": "P-004",
+      "title": "API آزمایشگاهی (Laboratory API Client)",
+      "level": "L3",
+      "conceptIds": [
+        "C-http-api-476",
+        "C-http-api-477",
+        "C-http-api-478",
+        "C-api-contracts-01",
+        "C-http-message-449",
+        "C-http-message-450",
+        "C-http-message-451",
+        "C-http-message-452",
+        "C-http-body-472",
+        "C-http-body-473",
+        "C-http-body-474",
+        "C-http-body-475",
+        "C-http-representation-456",
+        "C-http-representation-457",
+        "C-http-representation-458",
+        "C-http-representation-459",
+        "C-ts-foundation-387",
+        "C-ts-foundation-388",
+        "C-ts-foundation-389",
+        "C-ts-foundation-390",
+        "C-ts-foundation-391",
+        "C-js-json-01"
+      ],
+      "status": "planned",
+      "problemStatement": "خواندن API مجاز با schema و خطای مجوز",
+      "requirements": [
+        "خواندن API مجاز با schema و خطای مجوز",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "خواندن API مجاز با schema و خطای مجوز؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-004/src",
+        "projects/P-004/tests",
+        "projects/P-004/fixtures",
+        "projects/P-004/docs"
+      ],
+      "acceptanceCriteria": [
+        "JSON خراب و 403 هیچ‌کدام دادهٔ موفق نیستند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: خواندن API مجاز با schema و خطای مجوز",
+        "failure: JSON خراب و 403 هیچ‌کدام دادهٔ موفق نیستند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "JSON خراب و 403 هیچ‌کدام دادهٔ موفق نیستند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "JSON خراب و 403 هیچ‌کدام دادهٔ موفق نیستند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-api",
+          "task": "دو پاسخ کاغذی، یکی با وضعیت `403` و بدنهٔ ظاهراً سالم و دیگری با وضعیت `200` و شیء فاقد اندازه‌گیری بساز. ترتیب تصمیم‌ها را صورت‌بندی کن.",
+          "check": "اولی منع دسترسی و دومی خطای قرارداد داده است. هیچ‌یک اندازه‌گیری موفق یا مجوز تلاش خودکار دوباره نیست."
+        },
+        {
+          "lessonId": "L-api-contracts",
+          "task": "در قرارداد محلی، مقدار اندازه‌گیری لازم و عدد نامنفی است و فقط پاسخ `200` داده دارد. برای عدد صفر، رشتهٔ `\"0\"` و فیلد غایب آزمون تهیه کن.",
+          "check": "صفر پذیرفته می‌شود؛ رشته و غیبت فیلد دو خطای مستقل‌اند. وجود نمونهٔ معتبر در مستندات شرط بررسی پاسخ را حذف نمی‌کند."
+        },
+        {
+          "lessonId": "L-http-message",
+          "task": "روی کارت پاسخ‌ها کد وضعیت، نوع محتوای اعلامی و بخش داده را جدا علامت بزن. توضیح بده اگر `204` با بدنهٔ خالی به قرارداد قبلی برسد چه می‌کنی.",
+          "check": "موفقیت ردهٔ دو به معنی وجود سند نیست. در پاسخ بدون محتوا خواندن متن خالی به‌عنوان دادهٔ اندازه‌گیری توجیهی ندارد."
+        },
+        {
+          "lessonId": "L-http-body",
+          "task": "در آزمایش محلی دو قطعهٔ ۵ و ۸ بایتی داریم و سقف خواندن مجموع ۱۲ بایت است. یک بار قطعهٔ دوم را یک بایت کوتاه‌تر کن و دو مسیر تصمیم را بسنج.",
+          "check": "در مجموع ۱۳ بایت خواندن متوقف و خروجی ناقص منتشر نمی‌شود. مجموع ۱۲ فقط شرط اندازه را می‌گذراند و هنوز نیازمند اعتبارسنجی است."
+        },
+        {
+          "lessonId": "L-http-representation",
+          "task": "در نمونهٔ دوم نام ایستگاه «پل» است. بایت‌های `UTF-8` را وسط نویسهٔ اول تقسیم کن و رمزگشایی مستقل هر تکه را با رمزگشای پیوسته بسنج.",
+          "check": "رمزگشایی پیوسته با تخلیهٔ پایانی باید عین «پل» را بدهد. شکست قطعهٔ تنها را به خرابی کل سند نسبت نده."
+        },
+        {
+          "lessonId": "L-ts-foundation",
+          "task": "برای نتیجهٔ خواندن، دو حالت «اندازه‌گیری معتبر با عدد» و «رد با علت» بساز. با نوع ترکیبی نشان بده دسترسی بی‌شرط به مقدار چه اشکالی دارد.",
+          "check": "دسترسی تنها پس از تشخیص حالت معتبر مجاز شود؛ به شکست عدد ساختگی صفر نسبت نده و متن خام را از دادهٔ بررسی‌شده جدا کن."
+        },
+        {
+          "lessonId": "L-js-json",
+          "task": "پاسخ ثبت‌شدهٔ نمونه را با سه نسخهٔ جدید مقایسه کن: یک شناسهٔ متنی با صفر آغازین، عدد هم‌نام بدون گیومه، و پایان ناقص JSON. برای هر کدام قبل از فراخوانی پردازنده، انتظار مستقل بساز.",
+          "check": "نسخهٔ متنی بدون حذف صفر ذخیره و از خروجی خوانده می‌شود؛ خطای نوع به عنوان خطای تجزیه یا شکست درخواست گزارش نمی‌شود."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-api",
+        "L-api-contracts"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-api",
+        "L-api-contracts",
+        "L-http-message",
+        "L-http-body",
+        "L-http-representation",
+        "L-ts-foundation",
+        "L-js-json"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Laboratory API Client"
+    },
+    {
+      "id": "P-005",
+      "title": "pagination قابل توقف (Pagination Extractor)",
+      "level": "L3",
+      "conceptIds": [
+        "C-http-pages-544",
+        "C-http-pages-545",
+        "C-http-pages-546",
+        "C-http-pages-547",
+        "C-http-pages-548",
+        "C-js-iteration-353",
+        "C-js-functions-341",
+        "C-js-functions-342",
+        "C-js-functions-343",
+        "C-js-functions-344",
+        "C-js-functions-345"
+      ],
+      "status": "planned",
+      "problemStatement": "خواندن صفحه‌های cursor و offset",
+      "requirements": [
+        "خواندن صفحه‌های cursor و offset",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "خواندن صفحه‌های cursor و offset؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-005/src",
+        "projects/P-005/tests",
+        "projects/P-005/fixtures",
+        "projects/P-005/docs"
+      ],
+      "acceptanceCriteria": [
+        "cursor تکراری با بودجه و پیام صریح متوقف شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: خواندن صفحه‌های cursor و offset",
+        "failure: cursor تکراری با بودجه و پیام صریح متوقف شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "cursor تکراری با بودجه و پیام صریح متوقف شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "cursor تکراری با بودجه و پیام صریح متوقف شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-pages",
+          "task": "در مسیر نشانگر، صفحهٔ دوم را خالی ولی دارای نشانی ادامه بگیر. صفحهٔ سوم یک پرواز دارد و نشان پایان می‌دهد. ترتیب توقف و تعداد خواندن‌ها را گزارش کن.",
+          "check": "سه صفحه خوانده شود. صرف خالی بودن یک صفحه، وقتی قرارداد ادامهٔ معتبر می‌دهد، شاهد تمام شدن فهرست نیست."
+        },
+        {
+          "lessonId": "L-js-iteration",
+          "task": "دریافت‌های محلی را در یک مولد قرار بده. روی ورودی دو صفحهٔ سه‌تایی، مصرف را بعد از مشاهدهٔ دوم متوقف کن و تعداد درخواست صفحه را با روش مشتاق مقایسه کن.",
+          "check": "روش تنبل فقط یک صفحه را باز می‌کند و به مسیر خاتمه می‌رسد؛ تحویل دو عضو را با دریافت دو صفحه اشتباه نگیر."
+        },
+        {
+          "lessonId": "L-js-functions",
+          "task": "دو پیمایش مستقل از یک سازنده بساز که هر کدام نشانگر فعلی را در محیط خود نگه می‌دارند. یکی را دو بار جلو ببر و از دیگری نخستین صفحه را بخواه.",
+          "check": "اولین صفحهٔ پیمایش دوم تغییر نکند. محل ساخت متغیر را نشان بده و با نسخه‌ای که نشانگر مشترک دارد نتیجه را مقایسه کن."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-pages"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-pages",
+        "L-js-iteration",
+        "L-js-functions"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Pagination Extractor"
+    },
+    {
+      "id": "P-006",
+      "title": "اعتبارسنجی و پاک‌سازی (Data Validation)",
+      "level": "L3",
+      "conceptIds": [
+        "C-cheerio-quality-521",
+        "C-cheerio-quality-522",
+        "C-cheerio-quality-523",
+        "C-cheerio-quality-524",
+        "C-cheerio-quality-525",
+        "C-cheerio-quality-526",
+        "C-cheerio-quality-527",
+        "C-cheerio-quality-528",
+        "C-cheerio-quality-529",
+        "C-ts-validation-409",
+        "C-ts-validation-410",
+        "C-structured-data-01",
+        "C-ts-generics-392",
+        "C-ts-generics-393",
+        "C-ts-generics-394",
+        "C-ts-generics-395",
+        "C-ts-generics-396",
+        "C-ts-boundary-397",
+        "C-ts-boundary-398",
+        "C-ts-boundary-399",
+        "C-ts-boundary-400",
+        "C-ts-boundary-401",
+        "C-ts-boundary-402",
+        "C-ts-boundary-403",
+        "C-js-text-01"
+      ],
+      "status": "planned",
+      "problemStatement": "پاک‌سازی رکوردها با حفظ raw",
+      "requirements": [
+        "پاک‌سازی رکوردها با حفظ raw",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "پاک‌سازی رکوردها با حفظ raw؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-006/src",
+        "projects/P-006/tests",
+        "projects/P-006/fixtures",
+        "projects/P-006/docs"
+      ],
+      "acceptanceCriteria": [
+        "فقدان قیمت با صفر اشتباه نشود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: پاک‌سازی رکوردها با حفظ raw",
+        "failure: فقدان قیمت با صفر اشتباه نشود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "فقدان قیمت با صفر اشتباه نشود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "فقدان قیمت با صفر اشتباه نشود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-cheerio-quality",
+          "task": "در دو کارت هم‌نام، روی اولی مبلغ «۰ تومان» بگذار و برچسب قیمت دومی را حذف کن. برای هر دو تفاوت متن خام و مقدار تحویلی را ثبت کن.",
+          "check": "اولی کالای رایگان با مقدار صفر است؛ دومی قیمت ندارد. هیچ‌کدام به واسطهٔ نام مشترک از دیگری مبلغ نگیرد."
+        },
+        {
+          "lessonId": "L-ts-validation",
+          "task": "در مدل محلی مبلغ باید عدد صحیح نامنفیِ امن باشد. پیش از عبور به گزارش، مقدار صفر، منفی یک، یک و نیم و متن «رایگان» را به اعتبارسنج بده.",
+          "check": "در این مرحله فقط صفر مجاز است. مسیر خطای سه مقدار دیگر را با نام فیلد ثبت کن؛ قرارداد تبدیل متن مرحلهٔ دیگری است."
+        },
+        {
+          "lessonId": "L-structured-data",
+          "task": "عنوان کالا در کارت و دادهٔ ساخت‌یافته یکسان است اما پیشنهاد فروش به دو شناسهٔ متفاوت تعلق دارد. روش هم‌تراز کردن دو منبع را بازطراحی کن.",
+          "check": "با یکسان بودن عنوان، قیمت‌ها را یکی نکن. هر مقدار باید به شناسهٔ همان پیشنهاد و نوع شاهد قابل‌برگشت باشد."
+        },
+        {
+          "lessonId": "L-ts-generics",
+          "task": "تابع عمومی‌ای بنویس که ورودی دارای `raw` را با شمارهٔ ردیف در یک شیء تازه بپیچد. دو نوع کالا با ویژگی‌های متفاوت را از آن عبور بده.",
+          "check": "نوع هر ورودی و فیلدهای مخصوصش درون خروجی حفظ شود و ورودی بدون `raw` را کامپایلر رد کند؛ نتیجه را با یک نوع ثابت مقایسه کن."
+        },
+        {
+          "lessonId": "L-ts-boundary",
+          "task": "پاسخ نامعلوم پاک‌ساز را به سه حالت دارای برچسب «پذیرش»، «مفقود» و «نامعتبر» تبدیل کن. سپس حالت چهارمی اضافه کن و مسیر فراموش‌شده را پیدا کن.",
+          "check": "بدون بازرسی داده دسترسی مستقیم به قیمت مجاز نباشد؛ افزودن حالت تازه، کنترل پوشش در شاخهٔ پایانی را تا تکمیل تصمیم متوقف کند."
+        },
+        {
+          "lessonId": "L-js-text",
+          "task": "به نمونهٔ پاک‌سازی یک مبلغ با جداکنندهٔ سه‌تایی ناقص و یک متن با دو واحد اضافه کن. پیش از اجرای نسخهٔ جدید، جدولی از شکل مورد قبول بنویس؛ نسخهٔ تمیز و دلیل هر رد را همراه متن اولیه تحویل بده.",
+          "check": "حذف ویرگول قبل از کنترل گروه‌بندی ممنوع است. دو واحد با انتخاب دلخواه یکی از آن‌ها به مبلغ سالم تبدیل نشوند و صفر مجاز بماند."
+        }
+      ],
+      "starterLessonIds": [
+        "L-cheerio-quality",
+        "L-ts-validation",
+        "L-structured-data"
+      ],
+      "prerequisiteLessonIds": [
+        "L-cheerio-quality",
+        "L-ts-validation",
+        "L-structured-data",
+        "L-ts-generics",
+        "L-ts-boundary",
+        "L-js-text"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Data Validation"
+    },
+    {
+      "id": "P-007",
+      "title": "خروجی CSV و JSON (Data Export)",
+      "level": "L3",
+      "conceptIds": [
+        "C-http-output-549",
+        "C-http-output-550",
+        "C-http-output-551",
+        "C-data-export-basic-01",
+        "C-node-io-422",
+        "C-node-io-423",
+        "C-node-io-424"
+      ],
+      "status": "planned",
+      "problemStatement": "export محلی JSON و CSV و NDJSON",
+      "requirements": [
+        "export محلی JSON و CSV و NDJSON",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "export محلی JSON و CSV و NDJSON؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-007/src",
+        "projects/P-007/tests",
+        "projects/P-007/fixtures",
+        "projects/P-007/docs"
+      ],
+      "acceptanceCriteria": [
+        "فرمول CSV و رکورد NDJSON ناقص کنترل شوند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: export محلی JSON و CSV و NDJSON",
+        "failure: فرمول CSV و رکورد NDJSON ناقص کنترل شوند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "فرمول CSV و رکورد NDJSON ناقص کنترل شوند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "فرمول CSV و رکورد NDJSON ناقص کنترل شوند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-output",
+          "task": "یک ردیف از سه خروجی را نامعتبر کن و فرض کن فقط دو قالب با موفقیت نوشته شده‌اند. مرز انتشار را طوری تعریف کن که گزارش متناقض به مصرف‌کننده نرسد.",
+          "check": "وضعیت «قالب‌های آماده» از «محمولهٔ منتشرشده» جدا ثبت شود و تا کنترل همهٔ قالب‌ها نسخهٔ سالم قبلی فعال بماند."
+        },
+        {
+          "lessonId": "L-data-export-basic",
+          "task": "عنوان یک محموله را `بخش «الف»، اتاق ۲` و عنوان دیگری را متن دوخطی با ویرگول لاتین و نقل‌قول دوتایی بگیر. فایل را بنویس و دوباره با خوانندهٔ قالب بخوان.",
+          "check": "هر محموله پس از بازخوانی همچنان یک رکورد باشد. تغییر لازم برای نمایش صفحه‌گسترده را به رونوشت اصلی JSON منتقل نکن."
+        },
+        {
+          "lessonId": "L-node-io",
+          "task": "آخرین ردیف `NDJSON` را یک بار با نویسهٔ پایان خط و بار دوم بدون آن در دو قطعه تحویل بده. پیش از قطعهٔ دوم یک قطع ساختگی در نظر بگیر.",
+          "check": "نشان پیشرفت فقط از مرز ردیف کامل بگذرد. متن قابل‌تجزیه‌ای که هنوز پایان خط ندارد طبق قرارداد محموله نهایی نیست."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-output"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-output",
+        "L-data-export-basic",
+        "L-node-io"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Data Export"
+    },
+    {
+      "id": "P-008",
+      "title": "ذخیره در SQLite (SQLite Store)",
+      "level": "L3",
+      "conceptIds": [
+        "C-http-output-549",
+        "C-http-output-550",
+        "C-http-output-551",
+        "C-sql-foundations-01",
+        "C-sql-recovery-01",
+        "C-data-storage-655",
+        "C-data-storage-656",
+        "C-data-storage-657",
+        "C-data-storage-658",
+        "C-data-storage-659",
+        "C-data-storage-660"
+      ],
+      "status": "planned",
+      "problemStatement": "نوشتن batch با transaction و کلید یکتا",
+      "requirements": [
+        "نوشتن batch با transaction و کلید یکتا",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "نوشتن batch با transaction و کلید یکتا؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-008/src",
+        "projects/P-008/tests",
+        "projects/P-008/fixtures",
+        "projects/P-008/docs"
+      ],
+      "acceptanceCriteria": [
+        "restart اثر تکراری در transaction ایجاد نکند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: نوشتن batch با transaction و کلید یکتا",
+        "failure: restart اثر تکراری در transaction ایجاد نکند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "restart اثر تکراری در transaction ایجاد نکند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "restart اثر تکراری در transaction ایجاد نکند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-output",
+          "task": "در متنی که نتیجهٔ پردازش را توصیف می‌کند، «خوانده شد»، «درج آزمایشی» و «ثبت قطعی» را هنگام قطع بعد از دومین درج از هم جدا کن.",
+          "check": "پیش از قطع، دو تلاش موفق در همان تراکنش داریم، اما پس از بازگشت تراکنش شمار ردیف‌های قطعی تازه صفر است."
+        },
+        {
+          "lessonId": "L-sql-foundations",
+          "task": "رسیدهای `N1` با تعداد ۲، `N2` با تعداد ۴ و کپی همسان `N1` همگی برای یک کالا هستند. کلید جدول و پرس‌وجوی جمع را روی نسخهٔ آزمایشی بیازما.",
+          "check": "دو رسید مستقل و مجموع شش واحد داریم. یکتایی بر اساس کالا به‌اشتباه یک رسید معتبر را کنار می‌زند."
+        },
+        {
+          "lessonId": "L-sql-recovery",
+          "task": "یک ورودی سه‌ردیفی تازه را پس از دومین نوشتن متوقف کن. از اتصال جدید تعداد سطرها را بخوان، سپس دسته را دو بار بدون توقف بفرست.",
+          "check": "برای جدول خالی، شمار قطعی به‌ترتیب صفر، سه و سه است. با همان شناسه و محتوای متناقض، تصمیم تعارض باید از تکرار همسان جدا باشد."
+        },
+        {
+          "lessonId": "L-data-storage",
+          "task": "ثبت را یک‌بار در حافظه و یک‌بار در فایل تمرینی مستقل انجام بده. هر دو اتصال را ببند و در اتصال‌های تازه فقط برای خواندن همان رسیدها تلاش کن.",
+          "check": "اتصال تازه به پایگاه موقتیِ مستقل ادامهٔ قبلی نیست. برای فایل، ماندگاری پس از بازگشایی را با شمار و شناسه‌ها بسنج، نه فقط وجود فایل."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-output",
+        "L-sql-foundations",
+        "L-sql-recovery"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-output",
+        "L-sql-foundations",
+        "L-sql-recovery",
+        "L-data-storage"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "SQLite Store"
+    },
+    {
+      "id": "P-009",
+      "title": "HTTP Scraper مستقل (Independent HTTP Scraper)",
+      "level": "L4",
+      "conceptIds": [
+        "C-http-tests-552",
+        "C-http-tests-553",
+        "C-http-tests-554",
+        "C-local-versions-01",
+        "C-js-modules-351",
+        "C-js-modules-352",
+        "C-node-packages-433",
+        "C-node-packages-434",
+        "C-http-client-537",
+        "C-http-client-538",
+        "C-http-client-539",
+        "C-http-client-540",
+        "C-test-layers-671",
+        "C-test-layers-672",
+        "C-test-layers-673",
+        "C-test-layers-674",
+        "C-test-layers-675",
+        "C-test-layers-676",
+        "C-test-layers-677",
+        "C-test-layers-678",
+        "C-ts-toolchain-404",
+        "C-ts-toolchain-405",
+        "C-ts-toolchain-406",
+        "C-ts-toolchain-407",
+        "C-ts-toolchain-408"
+      ],
+      "status": "planned",
+      "problemStatement": "client-parser-store مستقل و قابل تست",
+      "requirements": [
+        "client-parser-store مستقل و قابل تست",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "client-parser-store مستقل و قابل تست؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-009/src",
+        "projects/P-009/tests",
+        "projects/P-009/fixtures",
+        "projects/P-009/docs"
+      ],
+      "acceptanceCriteria": [
+        "خطای شبکه از schema و status دائمی جدا شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: client-parser-store مستقل و قابل تست",
+        "failure: خطای شبکه از schema و status دائمی جدا شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "خطای شبکه از schema و status دائمی جدا شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "خطای شبکه از schema و status دائمی جدا شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-tests",
+          "task": "یک مورد به پنج پاسخ اضافه کن: دو ظرف جدا با یک درصد و شناسه‌های متفاوت. آزمونی بنویس که ادغام نادرست آن‌ها را آشکار کند.",
+          "check": "آزمون باید برای اجرای سالم دو شناسه را نگه دارد و روی نسخهٔ خرابِ مبتنی بر کلید درصد شکست بخورد."
+        },
+        {
+          "lessonId": "L-local-versions",
+          "task": "بدون دست زدن به پروژهٔ اصلی، در پوشهٔ تمرین تغییر قرارداد درصد را یک بار ثبت و سپس حد مجاز را تغییر بده. تفاوت نسخهٔ ثبت‌شده و آزمایش جاری را بخوان.",
+          "check": "از روی اختلاف دقیق بتوانی بگویی کدام مرز عوض شده و چگونه همان آزمون را در نسخهٔ اولیه بازتولید می‌کنی."
+        },
+        {
+          "lessonId": "L-js-modules",
+          "task": "خواندن پاسخ، برداشت درصد و انتشار فایل را به سه ماژول تقسیم کن. خطای برداشت باید شمارهٔ منبع را نگه دارد و جلوی نوشتن نتیجهٔ نامعتبر را بگیرد.",
+          "check": "هر سه مرز از طریق ورودی و خروجی مشخص‌اند. یک سند ناقص باید بدون صدا زدن ناشر به گزارش خطای قابل ردیابی برسد."
+        },
+        {
+          "lessonId": "L-node-packages",
+          "task": "در یک کپی آموزشی مستقل، نقش وابستگی زمان اجرا و ابزار آزمون را در فهرست بسته‌ها مشخص کن. نسخهٔ نصب‌شده را با پروندهٔ قفل مقایسه کن.",
+          "check": "نسخهٔ خواسته‌شده را جای نسخهٔ حل‌شده ننویس. شواهد پیش‌نیاز اجرا و پیش‌نیاز آزمون را جدا تحویل بده."
+        },
+        {
+          "lessonId": "L-http-client",
+          "task": "انتقال‌دهندهٔ ساختگی را یک بار با شکست پیش از پاسخ و یک بار با وضعیت `410` فراخوانی کن. در هر دو مسیر نشان بده استخراج‌گر چند بار اجرا شده است.",
+          "check": "هیچ‌کدام سند معتبر نمی‌دهند و شمار برداشت صفر است؛ خطای انتقال را از پاسخ قطعی دارای وضعیت جدا گزارش کن."
+        },
+        {
+          "lessonId": "L-test-layers",
+          "task": "برای مقدار مرزی `100` یک آزمون تابع مستقل و یک آزمون زنجیره از پاسخ تا فایل بنویس. خرابی را فقط در مرحلهٔ نوشتن وارد کن.",
+          "check": "آزمون مستقل همچنان موفق است و آزمون زنجیره شکست انتشار را می‌بیند. توضیح بده کدام ویژگی را هیچ‌کدام از این دو آزمایش ثابت نمی‌کند."
+        },
+        {
+          "lessonId": "L-ts-toolchain",
+          "task": "در یک نسخهٔ تایپ‌اسکریپت، درصد احتمالاً مفقود را بدون شرط به قالب‌بند عدد بده. بررسی ایستا را با گزینهٔ سخت‌گیرانهٔ مقدار غایب و بدون آن مقایسه کن.",
+          "check": "متن خطا و گزینهٔ مؤثر را ثبت کن. عبور از مسیر کم‌سخت‌گیرانه، عدد بودن فیلد در سند واقعی را ثابت نمی‌کند."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-tests",
+        "L-local-versions"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-tests",
+        "L-local-versions",
+        "L-js-modules",
+        "L-node-packages",
+        "L-http-client",
+        "L-test-layers",
+        "L-ts-toolchain"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Independent HTTP Scraper"
+    },
+    {
+      "id": "P-010",
+      "title": "خزندهٔ چندصفحه‌ای مستقل (Independent Multi-page Crawler)",
+      "level": "L4",
+      "conceptIds": [
+        "C-http-tests-552",
+        "C-http-tests-553",
+        "C-http-tests-554",
+        "C-http-pages-544",
+        "C-http-pages-545",
+        "C-http-pages-546",
+        "C-http-pages-547",
+        "C-http-pages-548",
+        "C-js-control-flow-01",
+        "C-js-collections-01",
+        "C-async-promise-363",
+        "C-async-promise-364",
+        "C-async-promise-365",
+        "C-async-promise-366",
+        "C-async-composition-367",
+        "C-async-composition-368",
+        "C-async-composition-369",
+        "C-async-composition-370"
+      ],
+      "status": "planned",
+      "problemStatement": "صف محدود مستقل پیش از framework",
+      "requirements": [
+        "صف محدود مستقل پیش از framework",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "صف محدود مستقل پیش از framework؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-010/src",
+        "projects/P-010/tests",
+        "projects/P-010/fixtures",
+        "projects/P-010/docs"
+      ],
+      "acceptanceCriteria": [
+        "loop لینک با seen set و scope متوقف شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: صف محدود مستقل پیش از framework",
+        "failure: loop لینک با seen set و scope متوقف شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "loop لینک با seen set و scope متوقف شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "loop لینک با seen set و scope متوقف شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-tests",
+          "task": "برای فهرست کویرها یک مسیر ساختگی تازه با پیوند به خودش و یک عنوان سالم بساز. سقف دریافت را یک بار قرار بده و خروجی و شمار تماس را با هم بیازما.",
+          "check": "فقط یک دریافت و یک عنوان ثبت می‌شود؛ به پایان رسیدن تصادفی با مصرف بودجه جای تشخیص هویت تکراری را نمی‌گیرد."
+        },
+        {
+          "lessonId": "L-http-pages",
+          "task": "پس از خواندن صفحهٔ ریشه دو مقصد وجود دارد ولی بودجهٔ کل فقط دو خواندن است. برنامه را تا مرز بودجه پیش ببر و باقی‌مانده را نشان بده.",
+          "check": "از ریشه و فقط یک فرزند داده داریم؛ مقصد دوم در فهرست ناتمام است و گزارش کل کامل اعلام نمی‌شود."
+        },
+        {
+          "lessonId": "L-js-control-flow",
+          "task": "فهرست ورودی فرزندان به‌ترتیب بیرون محدوده، معتبر، تکراری و معتبر است. سقف پذیرش دو ورودی معتبر است. محل رد مورد و محل توقف کل حلقه را مشخص کن.",
+          "check": "مورد اول مانع پذیرش دوم نمی‌شود و تکرار سوم سهم را مصرف نمی‌کند. در پایان دو مقصد تازه و چهار بررسی داریم."
+        },
+        {
+          "lessonId": "L-js-collections",
+          "task": "هر دو مسیر در عمق یک به همان مقصد در عمق دو می‌رسند. با نگاشت والد و مجموعهٔ دیده‌ها، مسیر نخست را نگه دار و تعداد درج در صف را بسنج.",
+          "check": "مقصد مشترک یک بار وارد صف و نخستین والد ثبت می‌شود. علامت‌گذاری پس از برداشت، فرصت درج تکراری ایجاد می‌کند."
+        },
+        {
+          "lessonId": "L-async-promise",
+          "task": "دریافت محلی یک صفحه را به وعده تبدیل کن و شکست همان صفحه را یک بار پیش از برگشت داده شبیه‌سازی کن. نشان بده چرا صف زود خالی اعلام نمی‌شود.",
+          "check": "تا تعیین تکلیف دریافت، کار درحال‌اجرا شمرده می‌شود. شکست به مسیر خطا می‌رسد و به فهرست معتبر خالی تبدیل نمی‌شود."
+        },
+        {
+          "lessonId": "L-async-composition",
+          "task": "دو فرزند یک سطح را هم‌زمان پردازش کن؛ دومی زودتر جواب می‌دهد. ترتیب نتیجه و ترتیب پایان را جدا ثبت کن. سپس یکی را ناموفق بگیر.",
+          "check": "نسبت نتیجه با والد را از جایگاه ورودی نگه دار، نه از ترتیب پایان. در مسیر شکست، موفقیت فرزند دیگر نباید بی‌صدا ناپدید شود."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-tests",
+        "L-http-pages"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-tests",
+        "L-http-pages",
+        "L-js-control-flow",
+        "L-js-collections",
+        "L-async-promise",
+        "L-async-composition"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Independent Multi-page Crawler"
+    },
+    {
+      "id": "P-011",
+      "title": "retry و timeout (Failure Policy Engine)",
+      "level": "L4",
+      "conceptIds": [
+        "C-http-policy-541",
+        "C-http-policy-542",
+        "C-http-policy-543",
+        "C-async-budget-377",
+        "C-async-budget-378",
+        "C-async-budget-379",
+        "C-async-budget-380",
+        "C-async-budget-381",
+        "C-async-order-371",
+        "C-async-order-372",
+        "C-async-order-373",
+        "C-async-cancel-374",
+        "C-async-cancel-375",
+        "C-async-cancel-376",
+        "C-http-capacity-466",
+        "C-http-capacity-467",
+        "C-http-capacity-468",
+        "C-http-capacity-469",
+        "C-http-capacity-470",
+        "C-http-capacity-471",
+        "C-reliability-policy-687",
+        "C-reliability-policy-688",
+        "C-reliability-policy-689",
+        "C-reliability-policy-690",
+        "C-reliability-policy-691",
+        "C-reliability-policy-692",
+        "C-time-basics-01"
+      ],
+      "status": "planned",
+      "problemStatement": "policy با بودجه و clock تزریق‌شده",
+      "requirements": [
+        "policy با بودجه و clock تزریق‌شده",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "policy با بودجه و clock تزریق‌شده؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-011/src",
+        "projects/P-011/tests",
+        "projects/P-011/fixtures",
+        "projects/P-011/docs"
+      ],
+      "acceptanceCriteria": [
+        "retry دائمی و باقی‌ماندن timer جلوگیری شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: policy با بودجه و clock تزریق‌شده",
+        "failure: retry دائمی و باقی‌ماندن timer جلوگیری شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "retry دائمی و باقی‌ماندن timer جلوگیری شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "retry دائمی و باقی‌ماندن timer جلوگیری شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-policy",
+          "task": "پاسخ موقت پس از ۱۲ میلی‌ثانیه می‌رسد و سیاست تمرین ۴۹ میلی‌ثانیه مکث می‌خواهد. با سقف کل ۶۰، تصمیم و شمار تلاش را از روی ساعت ساختگی بازسازی کن.",
+          "check": "پیش از مکث فقط ۴۸ میلی‌ثانیه مانده است. تلاش دوم در موعد نمی‌گنجد؛ کار را به دلیل بودجه متوقف کن، نه خرابی داده."
+        },
+        {
+          "lessonId": "L-async-budget",
+          "task": "یک آزمایش جدا با سه کار مستقل بساز. هر کار ۱۲ میلی‌ثانیه و سقف اجرای هم‌زمان دو کار است؛ هزینهٔ صف و آغاز را صفر فرض کن. دو خط زمان بساز.",
+          "check": "در نسخهٔ محدود دو موج و پایان در ۲۴ داریم؛ اجرای تک‌به‌تک ۳۶ طول می‌کشد. سقف شروع در واحد زمان را با هم‌زمانی اشتباه نگیر."
+        },
+        {
+          "lessonId": "L-async-order",
+          "task": "در یک تلاش محلی، پیش از بازگشت تابع پیام «شروع»، در ادامهٔ یک وعدهٔ حل‌شده «جواب» و در یک زمان‌سنج صفر «مهلت» را ثبت کن. ترتیب را پیش‌بینی و بررسی کن.",
+          "check": "در همین سناریوی مستقل، شروع و سپس ادامهٔ وعده پیش از زمان‌سنج‌اند. اگر مهلت را لغو کرده‌ای، پیام مهلت نباید اجرا شود."
+        },
+        {
+          "lessonId": "L-async-cancel",
+          "task": "در ثانیه‌شمار ساختگی، کار در میلی‌ثانیهٔ ۶ لغو می‌شود ولی پاسخ برای ۹ برنامه‌ریزی شده است. نشان بده لغوکننده کدام کار در انتظار را آزاد می‌کند.",
+          "check": "یک نتیجهٔ نهاییِ لغوشده داریم و تلاش تازه‌ای شروع نمی‌شود. دریافت دیرهنگام نه ذخیره می‌شود نه دومین نتیجه می‌سازد."
+        },
+        {
+          "lessonId": "L-http-capacity",
+          "task": "فرض کن در هر بازهٔ ثابت یک‌ثانیه‌ای حداکثر چهار تلاش برای همان منبع مجاز است. سه کار بار اول فرستاده شده‌اند و دو تکرار آماده‌اند. تصمیم را با شمار واقعی بسنج.",
+          "check": "در همان بازه فقط یک تلاش دیگر جا دارد. تکرار هم سهم می‌برد؛ برای کار دوم، زمان مجاز بعدی را با مهلت کل بسنج."
+        },
+        {
+          "lessonId": "L-reliability-policy",
+          "task": "سه نتیجهٔ آزمایشی «پاسخ موقت، سند قطعیِ نامعتبر، پاسخ سالم» را به ترتیب آماده کن. سیاست را طوری بررسی کن که برای نقص ثابت داده درخواست تازه نفرستد.",
+          "check": "پس از تلاش دوم با علت خطای داده متوقف شو. پاسخ سالمِ فرضی سوم نباید فقط به دلیل باقی بودن سهم مصرف شود."
+        },
+        {
+          "lessonId": "L-time-basics",
+          "task": "ساعت گیرنده را از ۲۳:۵۹:۵۸ شروع کن و اجازهٔ تلاش بعد را برای دو ثانیه پس از نیمه‌شب بگذار. اختلاف واقعی، بودجهٔ مصرف‌شده هنگام تصمیم و دست‌کم یک ثانیه هزینهٔ تلاش را حساب و آزمون مرز را ثبت کن.",
+          "check": "تا لحظهٔ مجاز چهار ثانیه فاصله است. با بودجهٔ چهار ثانیه برای انتظار و انجام کار جا نیست؛ عبور از روز باعث انتظار منفی نمی‌شود."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-policy",
+        "L-async-budget"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-policy",
+        "L-async-budget",
+        "L-async-order",
+        "L-async-cancel",
+        "L-http-capacity",
+        "L-reliability-policy",
+        "L-time-basics"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Failure Policy Engine"
+    },
+    {
+      "id": "P-012",
+      "title": "تشخیص URL تکراری (URL Deduplication)",
+      "level": "L4",
+      "conceptIds": [
+        "C-http-url-460",
+        "C-http-url-461",
+        "C-http-pages-544",
+        "C-http-pages-545",
+        "C-http-pages-546",
+        "C-http-pages-547",
+        "C-http-pages-548",
+        "C-crawl-traps-01",
+        "C-security-network-702",
+        "C-security-network-703",
+        "C-security-network-704",
+        "C-security-network-705",
+        "C-security-network-706"
+      ],
+      "status": "planned",
+      "problemStatement": "canonical key با query معنادار",
+      "requirements": [
+        "canonical key با query معنادار",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "canonical key با query معنادار؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-012/src",
+        "projects/P-012/tests",
+        "projects/P-012/fixtures",
+        "projects/P-012/docs"
+      ],
+      "acceptanceCriteria": [
+        "URLهای دارای sort معنادار ناخواسته merge نشوند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: canonical key با query معنادار",
+        "failure: URLهای دارای sort معنادار ناخواسته merge نشوند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "URLهای دارای sort معنادار ناخواسته merge نشوند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "URLهای دارای sort معنادار ناخواسته merge نشوند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-url",
+          "task": "دو نسخهٔ محلی `?tag=red&tag=green#top` و `?tag=green&tag=red#bottom` را روی یک مسیر مقایسه کن. بخش نمایشی آزاد ولی تقدم رنگ بخشی از انتخاب کاربر است.",
+          "check": "دو کلید متفاوت لازم است؛ تنها تغییر قطعهٔ پس از `#` در هر نسخه نباید کلید سومی بسازد."
+        },
+        {
+          "lessonId": "L-http-pages",
+          "task": "در یک فهرست کاغذی، صفحهٔ ۱ به ۲ و صفحهٔ ۲ به ۱ می‌رسد. این بار صفحهٔ اول دو برچسب تبلیغاتی متفاوت دارد که طبق قرارداد نادیده گرفته می‌شوند.",
+          "check": "دو مقصد یکتا و یک بازگشت شناسایی شوند. دفتر باید نشان دهد کدام پیوند خام دقیقاً به کلیدی از قبل دیده‌شده رسید."
+        },
+        {
+          "lessonId": "L-crawl-traps",
+          "task": "در مدل فهرست، ۱۲ موضوع و ۵ شیوهٔ مرتب‌سازی وجود دارد. در هر مقصد یک موضوع و یک شیوه انتخاب می‌شود. پوشش موردنیاز فقط یک مرتب‌سازی و بودجهٔ کل ۱۰ است.",
+          "check": "۶۰ ترکیب ممکن، ۱۲ هدف لازم و فقط ۱۰ مورد قابل‌پذیرش داریم. دو هدف باقی‌مانده را حذف تکرار یا پوشش کامل ننام."
+        },
+        {
+          "lessonId": "L-security-network",
+          "task": "برای تصمیم آفلاین، فقط مبدأ و مسیر تعیین‌شدهٔ کتابخانه را در فهرست مجاز بگذار. مقصد مجاز، مقصد ثبت‌نشده و مورد فاقد مجوز مشخص را جداگانه طبقه‌بندی کن.",
+          "check": "فقط مورد دارای مجوز صریح وارد فهرست بررسی بعدی می‌شود. نتیجهٔ تمرین جدول تصمیم است و هیچ نشانی واقعی فراخوانی نمی‌شود."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-url",
+        "L-http-pages",
+        "L-crawl-traps"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-url",
+        "L-http-pages",
+        "L-crawl-traps",
+        "L-security-network"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "URL Deduplication"
+    },
+    {
+      "id": "P-013",
+      "title": "خط لولهٔ استخراج (Extraction Pipeline)",
+      "level": "L4",
+      "conceptIds": [
+        "C-data-pipeline-661",
+        "C-data-pipeline-662",
+        "C-data-pipeline-663",
+        "C-data-pipeline-664",
+        "C-data-pipeline-665",
+        "C-data-model-640",
+        "C-data-model-641",
+        "C-data-model-642",
+        "C-data-model-643",
+        "C-data-model-644",
+        "C-data-model-645",
+        "C-data-model-646",
+        "C-data-lineage-647",
+        "C-data-lineage-648",
+        "C-data-lineage-649",
+        "C-node-runtime-416",
+        "C-node-runtime-417",
+        "C-node-runtime-418",
+        "C-node-runtime-419",
+        "C-node-runtime-420",
+        "C-node-runtime-421"
+      ],
+      "status": "planned",
+      "problemStatement": "pipeline با provenance و transaction",
+      "requirements": [
+        "pipeline با provenance و transaction",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "pipeline با provenance و transaction؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-013/src",
+        "projects/P-013/tests",
+        "projects/P-013/fixtures",
+        "projects/P-013/docs"
+      ],
+      "acceptanceCriteria": [
+        "batch نیمه‌کاره با checkpoint ادامه یابد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: pipeline با provenance و transaction",
+        "failure: batch نیمه‌کاره با checkpoint ادامه یابد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "batch نیمه‌کاره با checkpoint ادامه یابد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "batch نیمه‌کاره با checkpoint ادامه یابد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-data-pipeline",
+          "task": "نسخهٔ آزمایشیِ صفحهٔ دوم را پس از اعتبارسنجی و پیش از انتشار قطع کن. ثبت گزارش صفحهٔ اول، پروندهٔ در انتظار و شمارندهٔ صفحهٔ دوم را قبل و بعد از ادامه نشان بده.",
+          "check": "صفحهٔ اول یک بار منتشر می‌شود. نشان پیشرفت نباید صفحهٔ دوم را پیش از ثبت نهایی، انجام‌شده نشان دهد."
+        },
+        {
+          "lessonId": "L-data-model",
+          "task": "در مدل انبار، شناسهٔ خام `007` و `7` و دو موجودی صفر و غایب را وارد کن. نوع، امکان غیبت و شرط یکتایی هر فیلد را بنویس.",
+          "check": "دو شناسهٔ متنی جدا بمانند. صفر یک موجودی معتبر است و فقدان شمار به‌عنوان خطا یا وضعیت قراردادی جدا ثبت می‌شود."
+        },
+        {
+          "lessonId": "L-data-lineage",
+          "task": "دو ردیف هم‌شکل را از صفحه‌های ۱ و ۳ با شمارهٔ ردیف متفاوت بگیر. حتی اگر تنها یک رکورد نهایی می‌ماند، به هر دو مشاهده برگرد.",
+          "check": "شناسهٔ مشاهده و شناسهٔ کالا نباید یکی باشند؛ برای هر شاهد شمارهٔ صفحه، ردیف و نسخهٔ تبدیل بازیابی شود."
+        },
+        {
+          "lessonId": "L-node-runtime",
+          "task": "یک آزمایش با همان تعداد ردیف بساز. پردازش یکجای محاسبه را با دسته‌های محدود که بینشان به حلقهٔ رخداد فرصت می‌دهند مقایسه کن.",
+          "check": "برابری خروجی، زمان کل و دیرکرد یک کار سبک را جدا گزارش کن. از یک اجرا نتیجه نگیر که دسته‌بندی همیشه سریع‌تر است."
+        }
+      ],
+      "starterLessonIds": [
+        "L-data-pipeline"
+      ],
+      "prerequisiteLessonIds": [
+        "L-data-pipeline",
+        "L-data-model",
+        "L-data-lineage",
+        "L-node-runtime"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Extraction Pipeline"
+    },
+    {
+      "id": "P-014",
+      "title": "تشخیص تغییر ساختار (Structure Drift Detection)",
+      "level": "L4",
+      "conceptIds": [
+        "C-cheerio-quality-521",
+        "C-cheerio-quality-522",
+        "C-cheerio-quality-523",
+        "C-cheerio-quality-524",
+        "C-cheerio-quality-525",
+        "C-cheerio-quality-526",
+        "C-cheerio-quality-527",
+        "C-cheerio-quality-528",
+        "C-cheerio-quality-529",
+        "C-data-incremental-650",
+        "C-data-incremental-651",
+        "C-data-incremental-652",
+        "C-data-incremental-653",
+        "C-data-incremental-654",
+        "C-test-failure-679",
+        "C-test-failure-680",
+        "C-test-failure-681",
+        "C-test-failure-682",
+        "C-test-failure-683"
+      ],
+      "status": "planned",
+      "problemStatement": "مقایسهٔ قرارداد DOM در دو نسخه",
+      "requirements": [
+        "مقایسهٔ قرارداد DOM در دو نسخه",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "مقایسهٔ قرارداد DOM در دو نسخه؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-014/src",
+        "projects/P-014/tests",
+        "projects/P-014/fixtures",
+        "projects/P-014/docs"
+      ],
+      "acceptanceCriteria": [
+        "HTTP 200 با نرخ فیلد مفقود بالا هشدار بدهد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: مقایسهٔ قرارداد DOM در دو نسخه",
+        "failure: HTTP 200 با نرخ فیلد مفقود بالا هشدار بدهد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "HTTP 200 با نرخ فیلد مفقود بالا هشدار بدهد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "HTTP 200 با نرخ فیلد مفقود بالا هشدار بدهد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-cheerio-quality",
+          "task": "در نسخهٔ جدید چهار کارت داریم؛ نام هر چهار درست است، یکی قیمت ندارد و یکی دو قیمت جاری دارد. هر دو خطا را برای همان فیلد گزارش کن.",
+          "check": "نسبت قیمت نامعتبر دو از چهار است و روی خود مرز هشدار می‌دهد. نسبت نام نامعتبر صفر از چهار است."
+        },
+        {
+          "lessonId": "L-data-incremental",
+          "task": "دیروز دو کارت معیوب از ده کارت و امروز چهار کارت معیوب از هشت کارت داریم. تغییر سهم را بر حسب واحد درصد بیان کن و تصمیم هشدار را بگیر.",
+          "check": "افزایش از ۲۰٪ به ۵۰٪ برابر ۳۰ واحد درصد است. دو برابر شدن شمار خطاها به‌تنهایی اندازهٔ تغییر سهم نیست."
+        },
+        {
+          "lessonId": "L-test-failure",
+          "task": "با همان چهار کارت، سه نسخهٔ صفر، یک و دو قیمت نامعتبر بساز. شرط هشدار را در یک کپی از «حداقل نصف» به «بیش از نصف» عوض کن.",
+          "check": "تنها مورد سوم، یعنی ۲ از ۴، باید تفاوت دو پیاده‌سازی را آشکار کند. سه نتیجهٔ نسخهٔ صحیح خاموش، خاموش، روشن است."
+        }
+      ],
+      "starterLessonIds": [
+        "L-cheerio-quality",
+        "L-data-incremental"
+      ],
+      "prerequisiteLessonIds": [
+        "L-cheerio-quality",
+        "L-data-incremental",
+        "L-test-failure"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Structure Drift Detection"
+    },
+    {
+      "id": "P-015",
+      "title": "استخراج dynamic (Dynamic Extraction)",
+      "level": "L4",
+      "conceptIds": [
+        "C-pw-locators-564",
+        "C-pw-locators-565",
+        "C-pw-locators-566",
+        "C-pw-locators-567",
+        "C-pw-locators-568",
+        "C-web-evidence-01",
+        "C-browser-render-488",
+        "C-browser-render-489",
+        "C-browser-render-490",
+        "C-browser-render-491",
+        "C-browser-render-492",
+        "C-browser-render-493",
+        "C-browser-state-499",
+        "C-browser-state-500",
+        "C-browser-state-501",
+        "C-browser-state-502",
+        "C-browser-state-503",
+        "C-browser-state-504",
+        "C-browser-state-505",
+        "C-browser-state-506",
+        "C-browser-state-507",
+        "C-browser-state-508",
+        "C-pw-lifecycle-560",
+        "C-pw-lifecycle-561",
+        "C-pw-lifecycle-562",
+        "C-pw-lifecycle-563"
+      ],
+      "status": "planned",
+      "problemStatement": "دادهٔ پس از render با انتظار مبتنی بر شرط",
+      "requirements": [
+        "دادهٔ پس از render با انتظار مبتنی بر شرط",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "دادهٔ پس از render با انتظار مبتنی بر شرط؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-015/src",
+        "projects/P-015/tests",
+        "projects/P-015/fixtures",
+        "projects/P-015/docs"
+      ],
+      "acceptanceCriteria": [
+        "sleep ثابت معیار آمادگی نباشد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: دادهٔ پس از render با انتظار مبتنی بر شرط",
+        "failure: sleep ثابت معیار آمادگی نباشد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "sleep ثابت معیار آمادگی نباشد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "sleep ثابت معیار آمادگی نباشد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-pw-locators",
+          "task": "درگاه حرکت‌ها یک دکمهٔ دیگر با نام مشابه در پایین دارد. محدوده را به بخش جدول قطارها ببند و پیش از کنش یکتایی گزینهٔ مورد نظر را نشان بده.",
+          "check": "تنها یک دکمهٔ درست در محدوده پیدا شود. برداشتن نخستین تطبیق در کل سند با جابه‌جایی بخش‌ها پایدار نیست."
+        },
+        {
+          "lessonId": "L-web-evidence",
+          "task": "برگه‌ای سه‌ستونی بساز: پیش از کنش چه ردیفی دیده شد، پاسخ نمونه چه تعداد قطار داشت، و پس از اعلام پایان چه ردیف‌هایی در صفحه هستند؟",
+          "check": "متن انتظار را در تعداد مقصدها نشمار. اگر پاسخ دو قطار و نما فقط یک ردیف معتبر دارد، موفقیت دریافت را معادل کامل بودن نمایش نگیر."
+        },
+        {
+          "lessonId": "L-browser-render",
+          "task": "در مدل سه لحظهٔ «رسیدن پاسخ»، «ایجاد نخستین ردیف» و «پایان به‌روزرسانی» را جدا ثبت کن و بگو کدام لحظه به‌تنهایی برای خواندن کل جدول کافی نیست.",
+          "check": "رسیدن پاسخ یا وجود تنها یک ردیف، پایان به‌روزرسانی را ثابت نمی‌کند. نشانهٔ پایان داده باید با ردیف‌های همان نوبت تطبیق داشته باشد."
+        },
+        {
+          "lessonId": "L-browser-state",
+          "task": "به ترتیب وضعیت «در انتظار با صفر ردیف»، «کامل با صفر ردیف» و «خطا با صفر ردیف» را به مشاهده‌گر بده. برای هرکدام تصمیم جدا بساز.",
+          "check": "در اولی تا مهلت منتظر بمان، در دومی نتیجهٔ خالی معتبر بده و در سومی خطا را گزارش کن؛ شمار برابر، وضعیت یکسان نیست."
+        },
+        {
+          "lessonId": "L-pw-lifecycle",
+          "task": "بار دوم عمداً نشانهٔ تکمیل را در نمونهٔ محلی منتشر نکن. مهلت را محدود کن و مسیر خروج از صفحه و محیط مرورگر را با اجرای سالم بسنج.",
+          "check": "توقف با خطای مهلت از فهرست خالی موفق جدا باشد و پس از هر دو اجرا منابع ساخته‌شده آزاد شوند."
+        }
+      ],
+      "starterLessonIds": [
+        "L-pw-locators",
+        "L-web-evidence"
+      ],
+      "prerequisiteLessonIds": [
+        "L-pw-locators",
+        "L-web-evidence",
+        "L-browser-render",
+        "L-browser-state",
+        "L-pw-lifecycle"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Dynamic Extraction"
+    },
+    {
+      "id": "P-016",
+      "title": "صفحهٔ چندبخشی مرورگر (Browser Sections)",
+      "level": "L4",
+      "conceptIds": [
+        "C-pw-interaction-572",
+        "C-pw-interaction-573",
+        "C-pw-interaction-574",
+        "C-pw-interaction-575",
+        "C-pw-interaction-576",
+        "C-browser-origin-494",
+        "C-browser-origin-495",
+        "C-browser-origin-496",
+        "C-browser-origin-497",
+        "C-browser-origin-498"
+      ],
+      "status": "planned",
+      "problemStatement": "frame و shadow و جدول ترکیبی",
+      "requirements": [
+        "frame و shadow و جدول ترکیبی",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "frame و shadow و جدول ترکیبی؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-016/src",
+        "projects/P-016/tests",
+        "projects/P-016/fixtures",
+        "projects/P-016/docs"
+      ],
+      "acceptanceCriteria": [
+        "locator در frame نادرست هیچ رکورد موفق تولید نکند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: frame و shadow و جدول ترکیبی",
+        "failure: locator در frame نادرست هیچ رکورد موفق تولید نکند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "locator در frame نادرست هیچ رکورد موفق تولید نکند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "locator در frame نادرست هیچ رکورد موفق تولید نکند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-pw-interaction",
+          "task": "به هر دو جدول محلی شناسهٔ مشترک محصول اضافه کن ولی ترتیب ردیف‌های جدول دوم را عوض کن. یک کالا را هم فقط در جدول نخست بگذار.",
+          "check": "اتصال با شناسه صورت بگیرد، نه با شمارهٔ ردیف. کالای بی‌همتا به‌عنوان ناقص بماند و از قاب نمونه برایش عددی برداشته نشود."
+        },
+        {
+          "lessonId": "L-browser-origin",
+          "task": "دو قاب آزمایشی با عنوان یکسان اما با نشانی‌های محلی در دو درگاه متفاوت داریم. فقط یکی در محدودهٔ تمرین است. پیش از خواندن، نقشهٔ محیط و مجوز را تحویل بده.",
+          "check": "دو درگاه متفاوت یعنی دو مبدأ متفاوت؛ عنوان مشترک نه شاهد یکسانی مبدأ است و نه مجوز مشاهدهٔ قاب دوم."
+        }
+      ],
+      "starterLessonIds": [
+        "L-pw-interaction"
+      ],
+      "prerequisiteLessonIds": [
+        "L-pw-interaction",
+        "L-browser-origin"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Browser Sections"
+    },
+    {
+      "id": "P-017",
+      "title": "بازیابی browser automation (Recoverable Browser)",
+      "level": "L4",
+      "conceptIds": [
+        "C-pw-debug-580",
+        "C-pw-debug-581",
+        "C-pw-debug-582",
+        "C-pw-debug-583",
+        "C-pw-debug-584",
+        "C-pw-debug-585",
+        "C-pw-debug-586",
+        "C-pw-debug-587",
+        "C-browser-replay-01",
+        "C-node-debug-435",
+        "C-node-debug-436",
+        "C-js-runtime-354",
+        "C-js-runtime-355",
+        "C-js-runtime-356",
+        "C-js-runtime-357"
+      ],
+      "status": "planned",
+      "problemStatement": "بازسازی context پس از crash با checkpoint",
+      "requirements": [
+        "بازسازی context پس از crash با checkpoint",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "بازسازی context پس از crash با checkpoint؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-017/src",
+        "projects/P-017/tests",
+        "projects/P-017/fixtures",
+        "projects/P-017/docs"
+      ],
+      "acceptanceCriteria": [
+        "هر task حداکثر retry محدود و trace داشته باشد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: بازسازی context پس از crash با checkpoint",
+        "failure: هر task حداکثر retry محدود و trace داشته باشد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "هر task حداکثر retry محدود و trace داشته باشد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "هر task حداکثر retry محدود و trace داشته باشد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-pw-debug",
+          "task": "یک جدول از سه رویداد «صفحه بسته شد»، «درخت آماده ولی مبلغ غایب بود» و «مبلغ صفر بود» بساز. برای هر کدام شاهد لازم و تصمیم تکرار را مشخص کن.",
+          "check": "بازسازی محیط فقط برای خرابی محیط و در سقف تلاش مجاز است. دادهٔ مفقود را با خروج صفحه و صفر معتبر را با شکست یکی نگیر."
+        },
+        {
+          "lessonId": "L-browser-replay",
+          "task": "روی پاسخ محلی ذخیره‌شده، قیمت را یک بار صفر و بار دیگر غایب بگذار. یک مسیر ثبت‌نشده هم درخواست شود؛ در این تمرین خروج از بازپخش ممنوع است.",
+          "check": "حالت‌های صفر، نبودن فیلد و نداشتن پاسخ ذخیره‌شده از هم متمایزند. مسیر سوم باید متوقف شود نه اینکه به شبکه برود."
+        },
+        {
+          "lessonId": "L-node-debug",
+          "task": "یک ثبت زمان‌دار از شروع، ساخت صفحه، خواندن، انتشار و پایان برای هر تلاش بگیر. فرضیهٔ «هر بار خواندن کند است» را با کندکردن فقط ساخت صفحه بیازما.",
+          "check": "با زمان‌های جدا نشان بده کدام بازه افزایش یافته است. یک زمان کلِ بزرگ به‌تنهایی محل کندی را معلوم نمی‌کند."
+        },
+        {
+          "lessonId": "L-js-runtime",
+          "task": "برای چهار چرخهٔ بازسازی صفحه تعداد شنونده‌های فعال روی ناظر مشترک را پیش و پس از بستن هر چرخه اندازه بگیر. یک بار حذف شنونده را در نسخهٔ تمرینی جا بینداز.",
+          "check": "نسخهٔ سالم به خط پایه برگردد. هنگام خطا رشد شنونده‌ها دیده می‌شود؛ از این عدد به‌تنهایی دربارهٔ لحظهٔ جمع‌آوری حافظه نتیجه نگیر."
+        }
+      ],
+      "starterLessonIds": [
+        "L-pw-debug",
+        "L-browser-replay"
+      ],
+      "prerequisiteLessonIds": [
+        "L-pw-debug",
+        "L-browser-replay",
+        "L-node-debug",
+        "L-js-runtime"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Recoverable Browser"
+    },
+    {
+      "id": "P-018",
+      "title": "چند context مستقل (Isolated Browser Contexts)",
+      "level": "L4",
+      "conceptIds": [
+        "C-pw-storage-577",
+        "C-pw-storage-578",
+        "C-pw-storage-579",
+        "C-http-session-453",
+        "C-http-session-454",
+        "C-http-session-455",
+        "C-security-data-712",
+        "C-security-data-713",
+        "C-security-data-714",
+        "C-security-data-715",
+        "C-security-data-716"
+      ],
+      "status": "planned",
+      "problemStatement": "اجرای دو حساب ساختگی هم‌زمان",
+      "requirements": [
+        "اجرای دو حساب ساختگی هم‌زمان",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "اجرای دو حساب ساختگی هم‌زمان؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-018/src",
+        "projects/P-018/tests",
+        "projects/P-018/fixtures",
+        "projects/P-018/docs"
+      ],
+      "acceptanceCriteria": [
+        "cookie و storage میان حساب‌ها نشت نکند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: اجرای دو حساب ساختگی هم‌زمان",
+        "failure: cookie و storage میان حساب‌ها نشت نکند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "cookie و storage میان حساب‌ها نشت نکند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "cookie و storage میان حساب‌ها نشت نکند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-pw-storage",
+          "task": "در هر محیط تمرینی یک قفسهٔ نمونه انتخاب کن؛ بعد در محیط اول برگه‌ای با همان مبدأ بساز و در محیط دوم صفحه را دوباره بارگذاری کن. فقط برچسب قفسه را گزارش کن.",
+          "check": "برگهٔ هم‌مبدأ در محیط اول همان انتخاب اول و محیط دوم فقط انتخاب خودش را ببیند. بازخوانی خودبه‌خود فضای ذخیره را تازه نمی‌سازد."
+        },
+        {
+          "lessonId": "L-http-session",
+          "task": "با دو رنگ بی‌خطر و ساختگی، در جدول زمان نشان بده در هر بارگذاری رنگ از کدام وضعیت محلی می‌آید و قفسه را کدام بخش رابط تعیین می‌کند.",
+          "check": "رنگِ وابسته به کوکی و انتخاب قفسه در حافظهٔ محلی دو سازوکار جدا هستند؛ در گزارش فقط نتیجهٔ نمایشی را بیاور نه محتوای مرورگر."
+        },
+        {
+          "lessonId": "L-security-data",
+          "task": "در نسخهٔ تمرینی بدون حساب کاربری، برای دو خواننده چرخهٔ ایجاد، کار، پایان، و پاک‌سازی محیط مستقل را طراحی کن. یک توقف میان کار را هم در نظر بگیر.",
+          "check": "محیط هر خواننده حتی در مسیر خطا بسته شود و گزارش فقط وضعیت نتیجه را نگه دارد. داده‌های محیط واقعی شخصی وارد تمرین نشوند."
+        }
+      ],
+      "starterLessonIds": [
+        "L-pw-storage"
+      ],
+      "prerequisiteLessonIds": [
+        "L-pw-storage",
+        "L-http-session",
+        "L-security-data"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Isolated Browser Contexts"
+    },
+    {
+      "id": "P-019",
+      "title": "مرورگر در آزمایشگاه پیچیده (Complex Browser Lab)",
+      "level": "L4",
+      "conceptIds": [
+        "C-pw-debug-580",
+        "C-pw-debug-581",
+        "C-pw-debug-582",
+        "C-pw-debug-583",
+        "C-pw-debug-584",
+        "C-pw-debug-585",
+        "C-pw-debug-586",
+        "C-pw-debug-587",
+        "C-pw-interaction-572",
+        "C-pw-interaction-573",
+        "C-pw-interaction-574",
+        "C-pw-interaction-575",
+        "C-pw-interaction-576",
+        "C-event-streams-01",
+        "C-pw-network-569",
+        "C-pw-network-570",
+        "C-pw-network-571"
+      ],
+      "status": "planned",
+      "problemStatement": "ترکیب download، dialog و storage",
+      "requirements": [
+        "ترکیب download، dialog و storage",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "ترکیب download، dialog و storage؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-019/src",
+        "projects/P-019/tests",
+        "projects/P-019/fixtures",
+        "projects/P-019/docs"
+      ],
+      "acceptanceCriteria": [
+        "download ناقص با artifact موفق اشتباه نشود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: ترکیب download، dialog و storage",
+        "failure: download ناقص با artifact موفق اشتباه نشود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "download ناقص با artifact موفق اشتباه نشود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "download ناقص با artifact موفق اشتباه نشود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-pw-debug",
+          "task": "گزارش غرب در بار دوم نادرست است. سه شاهد حداقلی از قبل از بارگذاری مجدد، پس از آن و لحظهٔ تحویل فایل بگیر و نخستین اختلاف را پیدا کن.",
+          "check": "اگر خود انتخاب پس از بارگذاری عوض شده، نام فایل آخرین نشانه است نه علت نخست. اگر انتخاب درست مانده، محتوای فایل را جدا کنترل کن."
+        },
+        {
+          "lessonId": "L-pw-interaction",
+          "task": "در نمونهٔ جداگانه متن پیغام تأیید را تغییر بده و مشاهدهٔ فایل را پیش از کنش آماده کن. مسیر لغو و مسیر دریافت ناقص را جدا ثبت کن.",
+          "check": "پیام نامنتظر موجب تأیید نمی‌شود و پروندهٔ ناقص به نام نهایی نمی‌رسد. انتظار رویداد پیش از اقدامی که آن را می‌سازد برقرار است."
+        },
+        {
+          "lessonId": "L-event-streams",
+          "task": "در یک نسخهٔ کاغذی، وضعیت آماده‌سازی گزارش از سه رویداد با شناسه‌های `7, 7, 9` می‌رسد. قرارداد محلی ترتیب پیوسته می‌خواهد و نسخهٔ تکراری همسان است.",
+          "check": "تکرار ۷ اثر اضافه ندارد. پیش از دریافت یا تعیین تکلیف ۸، رویداد ۹ مجوز انتشار نیست؛ قرارداد تمرین را تضمین خود پروتکل ننام."
+        },
+        {
+          "lessonId": "L-pw-network",
+          "task": "بعد از انتخاب شعبه، پاسخ دیررس شرق و پاسخ غرب به همان مسیر گزارش می‌رسند. شناسهٔ شعبه و نوبت را به قاعدهٔ تطبیق اضافه کن.",
+          "check": "پاسخ شرق با وجود مسیر و وضعیت یکسان رد شود. فقط پاسخ همان شعبه و همان نوبت می‌تواند تکمیل درخواست جاری را نشان دهد."
+        }
+      ],
+      "starterLessonIds": [
+        "L-pw-debug",
+        "L-pw-interaction",
+        "L-event-streams"
+      ],
+      "prerequisiteLessonIds": [
+        "L-pw-debug",
+        "L-pw-interaction",
+        "L-event-streams",
+        "L-pw-network"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Complex Browser Lab"
+    },
+    {
+      "id": "P-020",
+      "title": "crawler چندنوعی (Multi-type Crawlee Crawler)",
+      "level": "L4",
+      "conceptIds": [
+        "C-crawlee-tools-598",
+        "C-crawlee-tools-599",
+        "C-crawlee-tools-600",
+        "C-crawlee-core-591",
+        "C-crawlee-core-592",
+        "C-crawlee-core-593",
+        "C-crawlee-core-594",
+        "C-crawlee-core-595",
+        "C-crawlee-core-596",
+        "C-crawlee-core-597",
+        "C-crawlee-policy-601",
+        "C-crawlee-policy-602",
+        "C-crawlee-policy-603",
+        "C-crawlee-policy-604"
+      ],
+      "status": "planned",
+      "problemStatement": "router برای HTML و dynamic",
+      "requirements": [
+        "router برای HTML و dynamic",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "router برای HTML و dynamic؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-020/src",
+        "projects/P-020/tests",
+        "projects/P-020/fixtures",
+        "projects/P-020/docs"
+      ],
+      "acceptanceCriteria": [
+        "تغییر route به browser فقط با معیار داده رخ دهد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: router برای HTML و dynamic",
+        "failure: تغییر route به browser فقط با معیار داده رخ دهد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "تغییر route به browser فقط با معیار داده رخ دهد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "تغییر route به browser فقط با معیار داده رخ دهد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-crawlee-tools",
+          "task": "چهار صفحهٔ ساختگی با عنوان معتبر داریم: قیمت صفر، مبلغ غایب با علامت انتظار، مبلغ غایب بدون علامت و مبلغ ناسازگار. برای هر کدام هزینهٔ تغییر مسیر را مشخص کن.",
+          "check": "فقط مورد دوم نیازمند بررسی مسیر مرورگر است. صفر دادهٔ معتبر است؛ نبودِ بی‌نشانه یا خرابی قطعی قیمت به‌تنهایی دلیل هزینهٔ اضافی نیست."
+        },
+        {
+          "lessonId": "L-crawlee-core",
+          "task": "برای یک کتاب که هم ایستگاه خواندن سند و هم نمایش را طی می‌کند، هویت کار هر مرحله را از هویت نهایی کتاب جدا نگه دار. هر ارجاع را دوبار به صف پیشنهاد کن.",
+          "check": "دو کار متفاوت و حداکثر یک اثر نهایی داریم. استفاده از یک کلید مشترک برای دو مرحله می‌تواند مرحلهٔ لازم دوم را حذف کند."
+        },
+        {
+          "lessonId": "L-crawlee-policy",
+          "task": "برای خواندن سند یک خطای موقت و برای نمایش همان کتاب یک خطای پایدار قرارداد در نظر بگیر. بودجهٔ کل سه تلاش در هر دو مسیر است.",
+          "check": "دو بار خواندن و یک بار نمایش تمام بودجه را می‌گیرند. تغییر مسیر بودجه را صفر نمی‌کند و نقص قطعی به تکرار تازه نمی‌انجامد."
+        }
+      ],
+      "starterLessonIds": [
+        "L-crawlee-tools"
+      ],
+      "prerequisiteLessonIds": [
+        "L-crawlee-tools",
+        "L-crawlee-core",
+        "L-crawlee-policy"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Multi-type Crawlee Crawler"
+    },
+    {
+      "id": "P-021",
+      "title": "صف و اولویت (Priority Crawler)",
+      "level": "L4",
+      "conceptIds": [
+        "C-frontier-schedule-626",
+        "C-frontier-schedule-627",
+        "C-frontier-schedule-628",
+        "C-frontier-schedule-629",
+        "C-frontier-schedule-630",
+        "C-crawlee-ops-605",
+        "C-crawlee-ops-606",
+        "C-crawlee-ops-607",
+        "C-crawlee-ops-608",
+        "C-crawlee-ops-609"
+      ],
+      "status": "planned",
+      "problemStatement": "صف اولویت‌دار با fairness",
+      "requirements": [
+        "صف اولویت‌دار با fairness",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "صف اولویت‌دار با fairness؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-021/src",
+        "projects/P-021/tests",
+        "projects/P-021/fixtures",
+        "projects/P-021/docs"
+      ],
+      "acceptanceCriteria": [
+        "کار کم‌اولویت گرسنه نماند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: صف اولویت‌دار با fairness",
+        "failure: کار کم‌اولویت گرسنه نماند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "کار کم‌اولویت گرسنه نماند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "کار کم‌اولویت گرسنه نماند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-frontier-schedule",
+          "task": "در زمان صفر چهار کار فوری و یک کار عادی حاضرند. هر کار یک واحد طول می‌کشد و فقط یک اجراکننده داریم. ترتیب شروع و انتظار کار عادی را حساب کن.",
+          "check": "پس از سه کار فوری، کار عادی در لحظهٔ ۳ شروع و سه واحد انتظار می‌کشد؛ کار فوری چهارم در لحظهٔ ۴ شروع می‌شود."
+        },
+        {
+          "lessonId": "L-crawlee-ops",
+          "task": "ردیف‌های صف را به «منتظر»، «رزروشده»، «موفق» و «ناموفق» تفکیک کن. پس از خروج دو کار از پنج کار اولیه، یکی موفق شده و دیگری هنوز اجرا می‌شود.",
+          "check": "سه منتظر، یک درحال‌اجرا و یک موفق داریم. کاهش عمق صف از پنج به سه به معنی تکمیل دو کار نیست."
+        }
+      ],
+      "starterLessonIds": [
+        "L-frontier-schedule"
+      ],
+      "prerequisiteLessonIds": [
+        "L-frontier-schedule",
+        "L-crawlee-ops"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Priority Crawler"
+    },
+    {
+      "id": "P-022",
+      "title": "خزندهٔ چندمنبعی (Multi-source Crawler)",
+      "level": "L4",
+      "conceptIds": [
+        "C-frontier-recovery-631",
+        "C-frontier-recovery-632",
+        "C-frontier-recovery-633",
+        "C-frontier-recovery-634",
+        "C-frontier-recovery-635",
+        "C-frontier-recovery-636",
+        "C-discovery-protocols-01",
+        "C-frontier-discovery-621",
+        "C-frontier-discovery-622",
+        "C-frontier-discovery-623",
+        "C-frontier-discovery-624",
+        "C-frontier-discovery-625",
+        "C-net-transport-442",
+        "C-net-transport-443",
+        "C-net-transport-444",
+        "C-net-transport-445",
+        "C-node-network-431",
+        "C-node-network-432",
+        "C-http-versions-446",
+        "C-http-versions-447",
+        "C-http-versions-448"
+      ],
+      "status": "planned",
+      "problemStatement": "rate budget مجزا برای هر origin",
+      "requirements": [
+        "rate budget مجزا برای هر origin",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "rate budget مجزا برای هر origin؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-022/src",
+        "projects/P-022/tests",
+        "projects/P-022/fixtures",
+        "projects/P-022/docs"
+      ],
+      "acceptanceCriteria": [
+        "منبع کند کل صف را قفل نکند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: rate budget مجزا برای هر origin",
+        "failure: منبع کند کل صف را قفل نکند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "منبع کند کل صف را قفل نکند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "منبع کند کل صف را قفل نکند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-frontier-recovery",
+          "task": "هر منبع دو کار دارد. موزه از زمان صفر با مدت‌های ۸ و ۲ و حداقل فاصلهٔ شروع ۳ کار می‌کند. کتابخانه در زمان صفر با مدت‌های ۱ و ۱ و فاصلهٔ ۴ آغاز می‌کند.",
+          "check": "موزه در ۰ و ۸ و کتابخانه در ۰ و ۴ شروع می‌کنند. زمان آزادشدن جایگاه و زمان مجاز شروع را جدا حساب کن."
+        },
+        {
+          "lessonId": "L-discovery-protocols",
+          "task": "شمارهٔ یک کتاب از نقشهٔ سایت و خوراک کتابخانه می‌رسد. دو شاهد را نگه دار و فقط یک کار خواندن برای همان نسخه بساز. زمان به‌روزرسانی خوراک متفاوت است.",
+          "check": "منشأهای کشف گم نمی‌شوند؛ تفاوت زمان ثبت دو فهرست به خودی خود نشان نمی‌دهد محتوای کتاب تغییر کرده است."
+        },
+        {
+          "lessonId": "L-frontier-discovery",
+          "task": "پیوند یک صفحه فقط در فهرست موزه و پیوند دوم در هر دو فهرست محلی دیده می‌شود. یک بار پیشنهاد دوم را به علت خروج از دامنه رد کن.",
+          "check": "دفتر کشف هر سه مشاهده را نشان دهد. فهرست پذیرفته‌شده را جدا بساز و ردکردن را با ندیدن مقصد یکی ندان."
+        },
+        {
+          "lessonId": "L-net-transport",
+          "task": "روی جدول زمان ساختگی، تعیین نام ۲، برقراری انتقال ۳، آماده شدن ارتباط امن ۴ و دریافت بدنه ۷ واحد زمان می‌برد. مراحل این نمونه هم‌پوشانی ندارند.",
+          "check": "حاصل این مدل ۱۶ واحد است. اگر فقط اتصال آماده و نام از قبل در دسترس باشد، هزینهٔ باقیماندهٔ فرضی ۷ است؛ آن را اندازه‌گیری شبکهٔ واقعی ننام."
+        },
+        {
+          "lessonId": "L-node-network",
+          "task": "به‌جای ارتباط بیرونی، به دریافت‌کنندهٔ آزمایشی دو نتیجه بده: پایان مهلت پیش از رسیدن پاسخ و بسته شدن زودهنگام هنگام خواندن بدنه. نقطهٔ آزادسازی را ثبت کن.",
+          "check": "در هر دو مسیر جایگاه منبع پس از خاتمهٔ کار آزاد می‌شود و هیچ بدنهٔ ناتمامی به‌عنوان صفحهٔ موفق ثبت نمی‌شود."
+        },
+        {
+          "lessonId": "L-http-versions",
+          "task": "موزه روی کاغذ توان چند جریان هم‌زمان دارد اما سیاست فقط یک شروع در هر ۵ واحد زمان می‌پذیرد و هر کار یک واحد طول می‌کشد. مدل تک‌جریان و چندجریان را مقایسه کن.",
+          "check": "در هر دو مدل زودترین دو شروع از زمان صفر، ۰ و ۵ است. قابلیت هم‌زمانیِ انتقال مجوز افزایش نرخ نیست و مدل آفلاین نوع اتصال واقعی را ثابت نمی‌کند."
+        }
+      ],
+      "starterLessonIds": [
+        "L-frontier-recovery",
+        "L-discovery-protocols"
+      ],
+      "prerequisiteLessonIds": [
+        "L-frontier-recovery",
+        "L-discovery-protocols",
+        "L-frontier-discovery",
+        "L-net-transport",
+        "L-node-network",
+        "L-http-versions"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Multi-source Crawler"
+    },
+    {
+      "id": "P-023",
+      "title": "مدیریت شکست و recovery (Crawler Recovery)",
+      "level": "L4",
+      "conceptIds": [
+        "C-reliability-recovery-693",
+        "C-reliability-recovery-694",
+        "C-reliability-recovery-695",
+        "C-reliability-recovery-696",
+        "C-reliability-recovery-697",
+        "C-reliability-recovery-698",
+        "C-node-lifecycle-427",
+        "C-node-lifecycle-428",
+        "C-node-lifecycle-429",
+        "C-node-lifecycle-430"
+      ],
+      "status": "planned",
+      "problemStatement": "checkpoint و replay پس از قطع ناگهانی",
+      "requirements": [
+        "checkpoint و replay پس از قطع ناگهانی",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "checkpoint و replay پس از قطع ناگهانی؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-023/src",
+        "projects/P-023/tests",
+        "projects/P-023/fixtures",
+        "projects/P-023/docs"
+      ],
+      "acceptanceCriteria": [
+        "effect-before-checkpoint تکرار بی‌اثر داشته باشد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: checkpoint و replay پس از قطع ناگهانی",
+        "failure: effect-before-checkpoint تکرار بی‌اثر داشته باشد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "effect-before-checkpoint تکرار بی‌اثر داشته باشد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "effect-before-checkpoint تکرار بی‌اثر داشته باشد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-reliability-recovery",
+          "task": "موجودی اولیه ۱۰ است و فروش شمارهٔ ۴ سه واحد از آن کم می‌کند. پیش از ثبت نشان توقف کن. همان فروش و سپس فروش شمارهٔ ۴ با مقدار پنج را تحویل بده.",
+          "check": "موجودی نهایی هفت است. کپی اول اثر دوم ندارد و نسخهٔ متفاوت همان شناسه تعارض است؛ نشان را روی تعارضِ رسیدگی‌نشده جلو نبر."
+        },
+        {
+          "lessonId": "L-node-lifecycle",
+          "task": "در یک مسیر جدا، بعد از آغاز فروش و قبل از تکمیل نوشتن پیام توقف برنامه‌ریزی‌شده بده. مسیر دیگری بدون فرصت پاک‌سازی متوقف می‌شود.",
+          "check": "در اولی پذیرش تازه بسته و سرنوشت کار جاری ثبت شود. در دومی به اجرای پاک‌سازی تکیه نکن و نتیجه را از روی دفتر پایدار بازیابی کن."
+        }
+      ],
+      "starterLessonIds": [
+        "L-reliability-recovery"
+      ],
+      "prerequisiteLessonIds": [
+        "L-reliability-recovery",
+        "L-node-lifecycle"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Crawler Recovery"
+    },
+    {
+      "id": "P-024",
+      "title": "استخراج افزایشی (Incremental Extractor)",
+      "level": "L4",
+      "conceptIds": [
+        "C-data-incremental-650",
+        "C-data-incremental-651",
+        "C-data-incremental-652",
+        "C-data-incremental-653",
+        "C-data-incremental-654",
+        "C-http-cache-462",
+        "C-http-cache-463",
+        "C-http-cache-464",
+        "C-http-cache-465"
+      ],
+      "status": "planned",
+      "problemStatement": "snapshot و change event با lineage",
+      "requirements": [
+        "snapshot و change event با lineage",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "snapshot و change event با lineage؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-024/src",
+        "projects/P-024/tests",
+        "projects/P-024/fixtures",
+        "projects/P-024/docs"
+      ],
+      "acceptanceCriteria": [
+        "حذف واقعی از خطای استخراج تفکیک شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: snapshot و change event با lineage",
+        "failure: حذف واقعی از خطای استخراج تفکیک شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "حذف واقعی از خطای استخراج تفکیک شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "حذف واقعی از خطای استخراج تفکیک شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-data-incremental",
+          "task": "نسخهٔ سالم نخست شامل `A:2` و `B:0` است. در نسخهٔ بعد فقط `A:1` دیده می‌شود اما بسته ناقص است. سپس نسخهٔ کامل دیگری با تنها `A:1` می‌رسد.",
+          "check": "نسخهٔ ناقص مبنای انتشار نیست. در مقایسهٔ دو نسخهٔ کامل، تغییر A از دو به یک و حذف B از مقدار صفر گزارش می‌شود."
+        },
+        {
+          "lessonId": "L-http-cache",
+          "task": "نسخهٔ کامل ذخیره‌شده با برچسب معتبر داریم. یک کارت `304` و کارت دیگری با پاسخ `200` و فهرست خالی کامل را به مسیر مقایسه بده.",
+          "check": "اولی اجازهٔ استفادهٔ دوباره از بازنمایی متناظر است، نه آرایهٔ خالی. فقط دومی می‌تواند پس از کنترل قرارداد منجر به رویداد حذف شود."
+        }
+      ],
+      "starterLessonIds": [
+        "L-data-incremental"
+      ],
+      "prerequisiteLessonIds": [
+        "L-data-incremental",
+        "L-http-cache"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Incremental Extractor"
+    },
+    {
+      "id": "P-025",
+      "title": "ورودی امن اسناد (Document Intake)",
+      "level": "L4",
+      "conceptIds": [
+        "C-documents-formats-776",
+        "C-documents-formats-777",
+        "C-documents-formats-778",
+        "C-documents-formats-779",
+        "C-documents-formats-780",
+        "C-documents-formats-781"
+      ],
+      "status": "planned",
+      "problemStatement": "تشخیص نوع و سقف حجم و metadata",
+      "requirements": [
+        "تشخیص نوع و سقف حجم و metadata",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "تشخیص نوع و سقف حجم و metadata؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-025/src",
+        "projects/P-025/tests",
+        "projects/P-025/fixtures",
+        "projects/P-025/docs"
+      ],
+      "acceptanceCriteria": [
+        "فایل خراب یا XML با external entity قرنطینه شود",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: تشخیص نوع و سقف حجم و metadata",
+        "failure: فایل خراب یا XML با external entity قرنطینه شود",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "فایل خراب یا XML با external entity قرنطینه شود",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "فایل خراب یا XML با external entity قرنطینه شود",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-documents-formats",
+          "task": "دو رسید با مبلغ یکسان بساز: متنی با پسوند ناسازگار و یک سند سالم محلی. سومی را با خطای خواندن شبیه‌سازی کن. تصمیم را بدون نمایش متن کامل ثبت کن.",
+          "check": "فقط سندی که همهٔ کنترل‌ها را می‌گذراند به حسابداری برسد. ناسازگاری نوع را از ناتوانی در خواندن جدا نگه دار و مقدار نامعلوم را صفر نگذار."
+        }
+      ],
+      "starterLessonIds": [
+        "L-documents-formats"
+      ],
+      "prerequisiteLessonIds": [
+        "L-documents-formats"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Document Intake"
+    },
+    {
+      "id": "P-A",
+      "title": "سامانهٔ هوشمندی قیمت (Price Intelligence Platform)",
+      "level": "L4",
+      "conceptIds": [
+        "C-http-tests-552",
+        "C-http-tests-553",
+        "C-http-tests-554",
+        "C-pw-debug-580",
+        "C-pw-debug-581",
+        "C-pw-debug-582",
+        "C-pw-debug-583",
+        "C-pw-debug-584",
+        "C-pw-debug-585",
+        "C-pw-debug-586",
+        "C-pw-debug-587",
+        "C-data-pipeline-661",
+        "C-data-pipeline-662",
+        "C-data-pipeline-663",
+        "C-data-pipeline-664",
+        "C-data-pipeline-665",
+        "C-ops-recovery-737",
+        "C-ops-recovery-738",
+        "C-ops-recovery-739",
+        "C-ops-recovery-740",
+        "C-entity-resolution-01",
+        "C-structured-data-01"
+      ],
+      "status": "planned",
+      "problemStatement": "چند منبع مجاز، قیمت استاندارد، تاریخچه و گزارش تغییر",
+      "requirements": [
+        "چند منبع مجاز، قیمت استاندارد، تاریخچه و گزارش تغییر",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "چند منبع مجاز، قیمت استاندارد، تاریخچه و گزارش تغییر؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-A/src",
+        "projects/P-A/tests",
+        "projects/P-A/fixtures",
+        "projects/P-A/docs"
+      ],
+      "acceptanceCriteria": [
+        "قیمت خالی، ارز متفاوت و تغییر DOM به تغییر قیمت کاذب تبدیل نشوند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: چند منبع مجاز، قیمت استاندارد، تاریخچه و گزارش تغییر",
+        "failure: قیمت خالی، ارز متفاوت و تغییر DOM به تغییر قیمت کاذب تبدیل نشوند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "قیمت خالی، ارز متفاوت و تغییر DOM به تغییر قیمت کاذب تبدیل نشوند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "قیمت خالی، ارز متفاوت و تغییر DOM به تغییر قیمت کاذب تبدیل نشوند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-http-tests",
+          "task": "در نمونهٔ فروشگاه، دو بار پشت سر هم یک مبلغ ثابت بفرست ولی در بار دوم واحد پول حذف شود. قرارداد آزمون را طوری بنویس که نتیجهٔ عددی یکسان به‌تنهایی کافی نباشد.",
+          "check": "اجرای اول معتبر است و دومی به بررسی واحد می‌رود. خط پایهٔ سالم نباید با مشاهدهٔ فاقد واحد بازنویسی شود."
+        },
+        {
+          "lessonId": "L-pw-debug",
+          "task": "روی یک مدل محلی، قیمت در پاسخ هست ولی روی کارت پس از بازآرایی دیده نمی‌شود. شاهد زمان پاسخ، زمان آماده شدن و شمار تطبیق انتخابگر را کنار هم گزارش کن.",
+          "check": "کمبود دادهٔ منبع و شکست انتخابگر را تفکیک کن. شواهد نمایشی باید به همان شناسه، پیشنهاد و نوبت مربوط باشند."
+        },
+        {
+          "lessonId": "L-data-pipeline",
+          "task": "دو مسیر فروشگاه و تعاونی را جدا اجرا کن. در ورودی دوم، تعاونی خراب است اما دادهٔ فروشگاه سالم. معلوم کن کدام بخش از گزارش هنوز قابل استفاده است.",
+          "check": "آخرین مشاهدهٔ معتبر هر منبع با زمان خودش بماند. مقایسهٔ هم‌زمان دو منبع بدون اعلام کهنگی یا فقدان یکی از آن‌ها مجاز نیست."
+        },
+        {
+          "lessonId": "L-ops-recovery",
+          "task": "در میان انتشار تاریخچهٔ قیمت، پس از آماده شدن نسخهٔ تازه و پیش از تعویض نمای فعال توقف کن. دو مسیر بازگشت به قبلی و تکمیل انتشار را بیازما.",
+          "check": "در هر نقطه فقط یک نمای کامل قابل خواندن باشد. اجرای دوبارهٔ همان نسخه نباید تغییر قیمت دوم یا هشدار تازه بسازد."
+        },
+        {
+          "lessonId": "L-entity-resolution",
+          "task": "دو نام یکسان برای چای ۲۵۰ گرمی و ۵۰۰ گرمی و یک نام متفاوت با شناسهٔ بستهٔ ۲۵۰ گرمی قرار بده. دربارهٔ اتصال هر سه مشاهده با دلیل تصمیم بگیر.",
+          "check": "یکسانی نام مجوز ادغام بسته‌های متفاوت نیست. برای شناسهٔ معتبر مشترک، وزن و واحد را کنترل و دلیل تطبیق را نگه دار."
+        },
+        {
+          "lessonId": "L-structured-data",
+          "task": "در یک نسخهٔ آزمایشی، کارت چای ۴۵ هزار تومان و پیشنهاد ساخت‌یافتهٔ همان بسته ۴۵۰ هزار ریال است. سپس فقط مبلغ پیشنهاد را به ۴۴۰ هزار ریال تغییر بده.",
+          "check": "پس از هم‌واحد کردن، مورد اول توافق است. در دومی دو شاهد ناسازگار داریم، نه دو مشاهدهٔ زمان‌دار برای اعلام کاهش قیمت."
+        }
+      ],
+      "starterLessonIds": [
+        "L-http-tests",
+        "L-pw-debug",
+        "L-data-pipeline",
+        "L-ops-recovery",
+        "L-entity-resolution",
+        "L-structured-data"
+      ],
+      "prerequisiteLessonIds": [
+        "L-http-tests",
+        "L-pw-debug",
+        "L-data-pipeline",
+        "L-ops-recovery",
+        "L-entity-resolution",
+        "L-structured-data"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Price Intelligence Platform"
+    },
+    {
+      "id": "P-B",
+      "title": "پایش پژوهش (Research Monitor)",
+      "level": "L4",
+      "conceptIds": [
+        "C-documents-change-785",
+        "C-documents-change-786",
+        "C-documents-change-787",
+        "C-documents-change-788",
+        "C-documents-change-789",
+        "C-documents-change-790",
+        "C-documents-change-791",
+        "C-documents-change-792",
+        "C-documents-change-793",
+        "C-data-pipeline-661",
+        "C-data-pipeline-662",
+        "C-data-pipeline-663",
+        "C-data-pipeline-664",
+        "C-data-pipeline-665",
+        "C-ops-recovery-737",
+        "C-ops-recovery-738",
+        "C-ops-recovery-739",
+        "C-ops-recovery-740",
+        "C-graphql-pages-01",
+        "C-web-archives-01",
+        "C-documents-formats-776",
+        "C-documents-formats-777",
+        "C-documents-formats-778",
+        "C-documents-formats-779",
+        "C-documents-formats-780",
+        "C-documents-formats-781",
+        "C-documents-text-782",
+        "C-documents-text-783",
+        "C-documents-text-784"
+      ],
+      "status": "planned",
+      "problemStatement": "HTML/API/RSS/Atom/PDF با جست‌وجو، metadata و تاریخ",
+      "requirements": [
+        "HTML/API/RSS/Atom/PDF با جست‌وجو، metadata و تاریخ",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "HTML/API/RSS/Atom/PDF با جست‌وجو، metadata و تاریخ؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-B/src",
+        "projects/P-B/tests",
+        "projects/P-B/fixtures",
+        "projects/P-B/docs"
+      ],
+      "acceptanceCriteria": [
+        "شناسهٔ مقاله و timezone برای حذف duplicate حفظ شوند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: HTML/API/RSS/Atom/PDF با جست‌وجو، metadata و تاریخ",
+        "failure: شناسهٔ مقاله و timezone برای حذف duplicate حفظ شوند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "شناسهٔ مقاله و timezone برای حذف duplicate حفظ شوند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "شناسهٔ مقاله و timezone برای حذف duplicate حفظ شوند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-documents-change",
+          "task": "در منبع دوم عنوان به فیلدی تازه منتقل می‌شود ولی شناسه ثابت می‌ماند. یک بار با خوانندهٔ قدیمی و یک بار با نگاشت نسخه‌دار، شمار مدارک قابل جست‌وجو را مقایسه کن.",
+          "check": "تغییر نام فیلد نباید حذف مقاله تعبیر شود. نمونهٔ شکست و ردیابی هر دو شکل عنوان پیش و پس از اصلاح در گزارش بماند."
+        },
+        {
+          "lessonId": "L-data-pipeline",
+          "task": "سه شاهد از یک مقاله داریم: خوراک، فهرست و پردازش فایل. یکی فاقد تاریخ معتبر است. نسخهٔ جست‌وجو و دفتر مشاهدات را به‌صورت دو خروجی مستقل بساز.",
+          "check": "یک مدخل جست‌وجو و سه سابقهٔ مشاهده لازم است. سابقهٔ بدون تاریخ معتبر نمی‌تواند از روی جایگاه ورود تازه‌ترین نسخه باشد."
+        },
+        {
+          "lessonId": "L-ops-recovery",
+          "task": "پس از ثبت دو منبع از پنج منبع محلی، تولید نمایه را متوقف کن. با بازپخش از نشان معتبر، نتیجه را با ساخت یک‌باره از همان ورودی‌ها بسنج.",
+          "check": "مجموعهٔ شناسه‌ها، تعداد شاهدهای هر مقاله و زمان منتخب باید برابر باشند. مقایسهٔ صرف شمار مدخل‌ها کافی نیست."
+        },
+        {
+          "lessonId": "L-graphql-pages",
+          "task": "یک پاسخ ساختگی با دو رکورد داده، خطای یکی از عنوان‌ها و نشان ادامه بساز. پاسخ بعدی همان نشان را با ادعای وجود صفحهٔ دیگر بازگرداند.",
+          "check": "خطای فیلد به همان مشاهده وصل بماند و تکرار نشان موجب توقف محافظتی شود. گزارش کامل یا کوشش نامحدود قابل قبول نیست."
+        },
+        {
+          "lessonId": "L-web-archives",
+          "task": "دو ثبت محلی از یک نشانی در دو روز متفاوت و با شناسهٔ مقالهٔ ثابت داریم. تاریخ انتشار مقاله ثابت است. نشان بده در نمایه و در بایگانی چه چیزهایی یکتا هستند.",
+          "check": "یک اثر پژوهشی و دو ثبت زمانی نگه داشته شود. زمان ثبت وب را جای تاریخ انتشار مقاله ننویس و شناسهٔ هر ثبت را حفظ کن."
+        },
+        {
+          "lessonId": "L-documents-formats",
+          "task": "در یک نمونهٔ ساختگی خوراک، عنوان یک مدخل دو بار آمده و در مدخل دیگر عنوانی نیست. یک نسخهٔ جدا از همان مقاله در فرادادهٔ فایل وجود دارد.",
+          "check": "تعداد و جای عناصر را کنترل کن، نه فقط نخستین متن. رشتهٔ جایگزین از فایل، بدون ثبت منبع خودش خطای خوراک را پنهان نکند."
+        },
+        {
+          "lessonId": "L-documents-text",
+          "task": "دو زمان `2025-01-01T00:15:00+03:30` و `2024-12-31T21:00:00Z` را برای همان مقاله مقایسه کن. در نسخهٔ سوم، فقط منطقهٔ زمانی را بردار.",
+          "check": "اولی برابر ۲۰:۴۵ روز ۳۱ دسامبر به وقت جهانی و پانزده دقیقه قدیمی‌تر از دومی است. سومی بدون قاعدهٔ منطقهٔ زمانی قابل رتبه‌بندی قطعی نیست."
+        }
+      ],
+      "starterLessonIds": [
+        "L-documents-change",
+        "L-data-pipeline",
+        "L-ops-recovery",
+        "L-graphql-pages",
+        "L-web-archives"
+      ],
+      "prerequisiteLessonIds": [
+        "L-documents-change",
+        "L-data-pipeline",
+        "L-ops-recovery",
+        "L-graphql-pages",
+        "L-web-archives",
+        "L-documents-formats",
+        "L-documents-text"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Research Monitor"
+    },
+    {
+      "id": "P-C",
+      "title": "سکوی آمادهٔ توزیع (Distributed-Ready Crawling Platform)",
+      "level": "L5",
+      "conceptIds": [
+        "C-distributed-guarantees-760",
+        "C-distributed-guarantees-761",
+        "C-distributed-guarantees-762",
+        "C-distributed-lease-746",
+        "C-distributed-lease-747",
+        "C-distributed-lease-748",
+        "C-distributed-lease-749",
+        "C-distributed-lease-750",
+        "C-distributed-effects-751",
+        "C-distributed-effects-752",
+        "C-distributed-effects-753",
+        "C-distributed-effects-754",
+        "C-distributed-effects-755",
+        "C-distributed-failure-756",
+        "C-distributed-failure-757",
+        "C-distributed-failure-758",
+        "C-distributed-failure-759",
+        "C-node-workers-425",
+        "C-node-workers-426"
+      ],
+      "status": "planned",
+      "problemStatement": "queue-worker، lease، idempotency، DLQ و recovery",
+      "requirements": [
+        "queue-worker، lease، idempotency، DLQ و recovery",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "صف → lease/fencing → Worker → اثر idempotent → checkpoint/DLQ",
+      "dataFlow": "queue-worker، lease، idempotency، DLQ و recovery؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-C/src",
+        "projects/P-C/tests",
+        "projects/P-C/fixtures",
+        "projects/P-C/docs"
+      ],
+      "acceptanceCriteria": [
+        "duplicate delivery، lease expiry و partial commit مرز تضمین مستند داشته باشند",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: queue-worker، lease، idempotency، DLQ و recovery",
+        "failure: duplicate delivery، lease expiry و partial commit مرز تضمین مستند داشته باشند",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "duplicate delivery، lease expiry و partial commit مرز تضمین مستند داشته باشند",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "duplicate delivery، lease expiry و partial commit مرز تضمین مستند داشته باشند",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-distributed-guarantees",
+          "task": "پیام ساخت نمایه ثبت شده اما بازخورد مقصد در دسترس نیست. دو تاریخچه با همین مشاهده و دو اثر متفاوت بساز و مرز تضمین را برای هر سمت بنویس.",
+          "check": "قطع پیش از رسیدن و قطع پس از اجرای اثر می‌توانند مشاهدهٔ یکسان بسازند. بدون رسید قابل تطبیق، اجرای دوباره لزوماً بی‌خطر نیست."
+        },
+        {
+          "lessonId": "L-distributed-lease",
+          "task": "اجارهٔ اول در زمان ۲ با مدت سه واحد صادر شده، تمدید نشده و از لحظهٔ ۵ معتبر نیست. نسل دوم در ۵ شروع و نوشتنِ نسل اول در ۶ می‌رسد.",
+          "check": "با کنترل اتمی نسل جاری، نوشتن قدیمی رد شود؛ به سکوت یا ساعت اجراکنندهٔ قبلی برای اعتبار مالکیت اتکا نکن."
+        },
+        {
+          "lessonId": "L-distributed-effects",
+          "task": "دو نسخهٔ سند با یک شناسه ولی ویرایش متفاوت و سپس کپی کاملاً مساوی ویرایش دوم می‌رسند. هویت پیام، کلید اثر و نشان ذخیره‌شده را جدا ثبت کن.",
+          "check": "برای نمایه‌ای که هر ویرایش را نگه می‌دارد، دو اثر و سه تحویل داریم. حذف تکرار بر اساس شناسهٔ سند به‌تنهایی یک ویرایش را از بین می‌برد."
+        },
+        {
+          "lessonId": "L-distributed-failure",
+          "task": "یک کار ناسازگار و دو کار سالم وارد صف محلی می‌شوند. خطای ناسازگاری طبق قرارداد قطعی است. بعد از اصلاح انسانی تنها یک فرصت بازگردانی مجاز کن.",
+          "check": "دو کار سالم معطل تکرار بی‌فایده نشوند. مسیر بازگردانی نسخهٔ اصلاح و رسید اثر را بررسی و از ورود دوبارهٔ بی‌حد جلوگیری کند."
+        },
+        {
+          "lessonId": "L-node-workers",
+          "task": "تبدیل یک دستهٔ ثابت را ابتدا در همان فرایند و سپس با دو اجراکنندهٔ محلی مقایسه کن. شناسهٔ ورودی، مالک هر دسته و تأیید نتیجه را گزارش کن.",
+          "check": "برابری نمایه را پیش از مقایسهٔ زمان نشان بده. هزینهٔ انتقال داده و آغاز اجراکننده‌ها جزو اندازه‌گیری باشد؛ دو کارگر لزوماً دو برابر سرعت نمی‌دهند."
+        }
+      ],
+      "starterLessonIds": [
+        "L-distributed-guarantees"
+      ],
+      "prerequisiteLessonIds": [
+        "L-distributed-guarantees",
+        "L-distributed-lease",
+        "L-distributed-effects",
+        "L-distributed-failure",
+        "L-node-workers"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Distributed-Ready Crawling Platform"
+    },
+    {
+      "id": "P-D",
+      "title": "خط لولهٔ رسانه و اسناد (Media and Document Pipeline)",
+      "level": "L4",
+      "conceptIds": [
+        "C-documents-change-785",
+        "C-documents-change-786",
+        "C-documents-change-787",
+        "C-documents-change-788",
+        "C-documents-change-789",
+        "C-documents-change-790",
+        "C-documents-change-791",
+        "C-documents-change-792",
+        "C-documents-change-793",
+        "C-ops-recovery-737",
+        "C-ops-recovery-738",
+        "C-ops-recovery-739",
+        "C-ops-recovery-740",
+        "C-document-ocr-01",
+        "C-web-archives-01",
+        "C-documents-formats-776",
+        "C-documents-formats-777",
+        "C-documents-formats-778",
+        "C-documents-formats-779",
+        "C-documents-formats-780",
+        "C-documents-formats-781",
+        "C-documents-text-782",
+        "C-documents-text-783",
+        "C-documents-text-784"
+      ],
+      "status": "planned",
+      "problemStatement": "دریافت مجاز، نوع فایل، PDF/Office، metadata و ذخیرهٔ مرحله‌ای",
+      "requirements": [
+        "دریافت مجاز، نوع فایل، PDF/Office، metadata و ذخیرهٔ مرحله‌ای",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "دریافت مجاز، نوع فایل، PDF/Office، metadata و ذخیرهٔ مرحله‌ای؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-D/src",
+        "projects/P-D/tests",
+        "projects/P-D/fixtures",
+        "projects/P-D/docs"
+      ],
+      "acceptanceCriteria": [
+        "فایل ناقص با حجم محدود و checkpoint قابل بازیابی باشد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: دریافت مجاز، نوع فایل، PDF/Office، metadata و ذخیرهٔ مرحله‌ای",
+        "failure: فایل ناقص با حجم محدود و checkpoint قابل بازیابی باشد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "فایل ناقص با حجم محدود و checkpoint قابل بازیابی باشد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "فایل ناقص با حجم محدود و checkpoint قابل بازیابی باشد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-documents-change",
+          "task": "پس از ذخیرهٔ بخش اول، نسخهٔ سند عوض می‌شود اما نام فایل ثابت است. مسیر ادامه را با و بدون شاهد یکسان بودن نسخه بررسی کن.",
+          "check": "ادامه از مرز قبلی فقط برای همان نسخه مجاز است. ترکیب دو قسمت از نسخه‌های متفاوت حتی با طول درست قابل انتشار نیست."
+        },
+        {
+          "lessonId": "L-ops-recovery",
+          "task": "از سند ۷۰ بایتی، تا مرز ۳۲ ثبت قطعی شده و طول موقت ۳۷ است. تعداد بایت‌های قابل اعتماد، نامطمئن و لازم برای دریافت مجدد از نمونه را حساب کن.",
+          "check": "۳۲ بایت معتبر، پنج بایت نامطمئن و ۳۸ بایت برای ادامه از مرز قطعی داریم. الحاق مستقیم به انتهای ۳۷ بایت، داده را تکراری می‌کند."
+        },
+        {
+          "lessonId": "L-document-ocr",
+          "task": "در برگهٔ محلی راست‌به‌چپ دو ناحیهٔ متن داریم. موتور هر دو عدد را درست خوانده ولی آن‌ها را به دو عنوان معکوس وصل کرده است. دو معیار مستقل طراحی کن.",
+          "check": "صحت نویسه‌ها می‌تواند کامل باشد ولی هر دو انتساب اشتباه بمانند. ارزیابی باید جایگاه و پیوند با فیلد را جداگانه نشان بدهد."
+        },
+        {
+          "lessonId": "L-web-archives",
+          "task": "نسخهٔ اول و نسخهٔ دوم سند نشانی یکسان دارند. یک ثبت ناقص از نسخهٔ دوم و یک ثبت کامل از نسخهٔ اول در بایگانی هست. راه انتخاب مبنای بازپخش را مستند کن.",
+          "check": "نسخهٔ سالم قدیمی با زمان خودش قابل بازپخش است ولی تازه‌ترین نسخهٔ کامل فعلی فرض نمی‌شود. ثبت ناقص باید برچسب و علت توقف داشته باشد."
+        },
+        {
+          "lessonId": "L-documents-formats",
+          "task": "در یک سند ساختگی دو فهرست عنوان داریم: عنوان قابل‌مشاهده در بدنه و عنوان متفاوت در فراداده. هر دو را با محل برداشت و وضعیت اعتبار برگردان.",
+          "check": "هیچ‌کدام بی‌صدا جای دیگری ننشیند. اختلاف مقدار با ناتوانی خواننده در دسترسی به فراداده متفاوت گزارش شود."
+        },
+        {
+          "lessonId": "L-documents-text",
+          "task": "عنوان اصلی را با دو صورت یونیکدیِ حرف `é`، یک بار پیش‌ساخته و یک بار `e` و نشان ترکیبی، وارد کن. کلید جست‌وجو را از نسخهٔ خام جدا بساز.",
+          "check": "دو کلید پس از نرمال‌سازی `NFC` مساوی می‌شوند؛ تفاوت دنبالهٔ ورودی برای بازبینی محفوظ است و کل فایل را صرفاً بر این اساس یکی نمی‌گیریم."
+        }
+      ],
+      "starterLessonIds": [
+        "L-documents-change",
+        "L-ops-recovery",
+        "L-document-ocr",
+        "L-web-archives"
+      ],
+      "prerequisiteLessonIds": [
+        "L-documents-change",
+        "L-ops-recovery",
+        "L-document-ocr",
+        "L-web-archives",
+        "L-documents-formats",
+        "L-documents-text"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Media and Document Pipeline"
+    },
+    {
+      "id": "P-E",
+      "title": "سکوی دادهٔ وب production (Production Web Data Platform)",
+      "level": "L5",
+      "conceptIds": [
+        "C-capstone-01",
+        "C-ops-observe-720",
+        "C-ops-observe-721",
+        "C-ops-observe-722",
+        "C-ops-observe-723",
+        "C-ops-observe-724",
+        "C-ops-observe-725",
+        "C-ops-deploy-726",
+        "C-ops-deploy-727",
+        "C-ops-deploy-728",
+        "C-ops-deploy-729",
+        "C-ops-deploy-730",
+        "C-ops-performance-731",
+        "C-ops-performance-732",
+        "C-ops-performance-733",
+        "C-ops-performance-734",
+        "C-ops-performance-735",
+        "C-ops-performance-736",
+        "C-security-secrets-707",
+        "C-security-secrets-708",
+        "C-security-secrets-709",
+        "C-security-secrets-710",
+        "C-security-secrets-711"
+      ],
+      "status": "planned",
+      "problemStatement": "تحلیل نیاز تا طراحی، test، deploy، monitor و maintenance روی مسئلهٔ جدید",
+      "requirements": [
+        "تحلیل نیاز تا طراحی، test، deploy، monitor و maintenance روی مسئلهٔ جدید",
+        "ورودی فقط آزمایشگاه محلی یا منبع دارای مجوز صریح؛ خروجی با schema نسخه‌دار",
+        "ثبت provenance، خطا و روش اجرا"
+      ],
+      "architecture": "ورودی مجاز → دریافت/بارگذاری → استخراج → اعتبارسنجی → ذخیره/گزارش",
+      "dataFlow": "تحلیل نیاز تا طراحی، test، deploy، monitor و maintenance روی مسئلهٔ جدید؛ جریان raw تا دادهٔ معتبر و artifact شکست جدا ثبت می‌شود.",
+      "folderStructure": [
+        "projects/P-E/src",
+        "projects/P-E/tests",
+        "projects/P-E/fixtures",
+        "projects/P-E/docs"
+      ],
+      "acceptanceCriteria": [
+        "دانشجو در fixture دیده‌نشده، failure و دفاع معماری را مستقل انجام دهد",
+        "خروجی fixture با قرارداد مورد انتظار تطبیق دارد؛ خطای داده از موفقیت فنی جداست",
+        "اجرای مستقل با فرمان و نسخه و گزارش پذیرش قابل بازتولید است"
+      ],
+      "testMatrix": [
+        "success: تحلیل نیاز تا طراحی، test، deploy، monitor و maintenance روی مسئلهٔ جدید",
+        "failure: دانشجو در fixture دیده‌نشده، failure و دفاع معماری را مستقل انجام دهد",
+        "transfer: یک fixture تازه با تغییر مؤثر در قرارداد"
+      ],
+      "failureScenarios": [
+        "دانشجو در fixture دیده‌نشده، failure و دفاع معماری را مستقل انجام دهد",
+        "قطع عملیات در مرز stage و اجرای دوباره با ورودی ثابت"
+      ],
+      "securityRequirements": [
+        "مجوز، scope و retention مستند است",
+        "secret، credential و محتوای حساس در log قرار نمی‌گیرد",
+        "ورودی و مسیر فایل با سقف منابع بررسی می‌شود"
+      ],
+      "performanceTargets": [
+        "ابتدا baseline محلی با حجم داده/محیط/تکرار ثبت شود؛ تضمین عددی عمومی نداریم",
+        "throughput، latency، RSS و نسبت موفقیت/کامل‌بودن با مخرج و boundary مشخص؛ هدف بعد از baseline تعیین می‌شود"
+      ],
+      "recoveryCriteria": [
+        "دانشجو در fixture دیده‌نشده، failure و دفاع معماری را مستقل انجام دهد",
+        "مرز atomicity و replay و checkpoint با آزمون قطع stage توضیح داده شود؛ اگر checkpoint کاربرد ندارد اجرای مجدد از fixture مستند شود"
+      ],
+      "documentationPlan": [
+        "problem/requirements",
+        "ADR و گزینه‌های ردشده",
+        "data flow و schema",
+        "test/failure/security/performance evidence",
+        "runbook و maintenance",
+        "ارزیابی مهارت مستقل"
+      ],
+      "applications": [
+        {
+          "lessonId": "L-capstone",
+          "task": "با داشتن ظرفیت ۱۲، نسخهٔ اول پنج دوچرخه و نسخهٔ دوم هفت جای خالی می‌دهد. یک گزارش ناتمام و یک گزارش متناقض را هم در میان این دو نوبت شبیه‌سازی کن.",
+          "check": "در هر دو نسخهٔ سالم پنج دوچرخه موجود است. نوبت‌های میانی وضعیت اعتبار و سن نمای سالم را تغییر می‌دهند ولی عدد فعال را عوض نمی‌کنند."
+        },
+        {
+          "lessonId": "L-ops-observe",
+          "task": "نمای سالم در ساعت ۱۰:۰۰ ثبت شده است. در ۱۰:۰۵:۰۰ و ۱۰:۰۵:۰۱ یک بررسی انجام بده. در فاصلهٔ میان آن‌ها یک دریافت نامعتبر موفقیت ارتباطی داشته است.",
+          "check": "در خود پنج دقیقه هنوز هشدار «بیش از پنج دقیقه» نداریم و یک ثانیه بعد داریم. زمان دریافت نامعتبر، سن نمای سالم را صفر نمی‌کند."
+        },
+        {
+          "lessonId": "L-ops-deploy",
+          "task": "نسخهٔ آزمایشی مبدل جدید را در کنار مبدل قبلی روی همان نسخهٔ دادهٔ قدیم اجرا کن. بعد سازگاری بازگشت را روی بستهٔ دارای فیلد جای خالی بررسی کن.",
+          "check": "نسخهٔ جدید ورودی قدیم را درست بفهمد و نسخهٔ قبلی دادهٔ جدید را بی‌صدا تفسیر نکند. راه بازگشت باید قرارداد داده و برنامه را با هم پوشش دهد."
+        },
+        {
+          "lessonId": "L-ops-performance",
+          "task": "در ۲۰ ثانیه ۸۰ مشاهده دریافت، ۷۰ مشاهده معتبر و ۶۰ مشاهده منتشر شده‌اند. سه نرخ را با واحد بنویس و گام بعدی بررسی محدودیت را پیشنهاد کن.",
+          "check": "نرخ‌ها به‌ترتیب ۴، ۳٫۵ و ۳ مشاهده در ثانیه‌اند. پیش از افزایش هم‌زمانی، علت رد اعتبار و علت فاصلهٔ انتشار را جدا اندازه بگیر."
+        },
+        {
+          "lessonId": "L-security-secrets",
+          "task": "برای محیط تمرینی سه گزینهٔ ساختگی داریم: نام نسخه، اندازهٔ دسته، و نشانهٔ وجود تنظیم خصوصی. فهرست فیلدهای گزارش شروع را تعیین و مسیر خطای تنظیم ناقص را بررسی کن.",
+          "check": "مقدار خصوصی هرگز در خروجی قرار نگیرد. نام نسخه و اندازهٔ مجاز برای بازتولید کافی‌اند و تنظیم لازمِ غایب باید پیش از انتشار به توقف روشن برسد."
+        }
+      ],
+      "starterLessonIds": [
+        "L-capstone"
+      ],
+      "prerequisiteLessonIds": [
+        "L-capstone",
+        "L-ops-observe",
+        "L-ops-deploy",
+        "L-ops-performance",
+        "L-security-secrets"
+      ],
+      "instructionStages": [
+        "نیازمندی و طراحی",
+        "ساخت مرحله‌ای با تحلیل کد",
+        "تزریق شکست و debug",
+        "آزمون و بازبینی",
+        "اندازه‌گیری و دفاع"
+      ],
+      "en": "Production Web Data Platform"
+    }
+  ]
+}

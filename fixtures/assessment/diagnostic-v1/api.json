@@ -1,0 +1,9 @@
+{
+  "snapshot": "s-14",
+  "page": 1,
+  "items": [
+    { "code": "P-17", "packs": 12 },
+    { "code": "P-42", "packs": 7 }
+  ],
+  "next": "next.json"
+}

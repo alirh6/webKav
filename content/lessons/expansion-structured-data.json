@@ -1,0 +1,164 @@
+[
+  {
+    "id": "L-structured-data",
+    "lead": "اگر نام و قیمت در کارت دیده می‌شود اما JSON-LD قیمت دیگری دارد، کدام را وارد خروجی می‌کنی؟",
+    "sections": [
+      {
+        "title": "از نشانه‌های معنایی HTML شروع کن",
+        "body": "پیش از خواندن بلوک‌های دادهٔ همراه صفحه، خود سند را بخوان. HTML فقط یک صفحهٔ نقاشی‌شده نیست؛ عناصری مثل `main`، `article`، `header`، `time`، `table` و عنوان‌های `h1` تا `h6` سرنخ‌هایی دربارهٔ نقش و رابطهٔ محتوا می‌دهند. یک `article` می‌تواند مرز یک کالا باشد، اما این قرارداد را از نام عنصر به تنهایی نتیجه نگیر؛ دو مقاله ممکن است آگهی و محصول باشند. ابتدا از ساختار تکرارشونده و نمونه‌های محلی بفهم هر ردیف یا کارت نمایندهٔ چیست. بعد پیوند فیلدهایی مثل عنوان، قیمت و شناسه را در همان مرز نگه دار تا عنوان کارت مجاور به قیمت فعلی نچسبد. کلاس‌های ظاهری مانند `blue-card` غالباً با تغییر پوسته عوض می‌شوند و به تنهایی معنای پایدار ندارند. ویژگی‌های `itemid` یا `aria-label` نیز فقط شاهدی برای بررسی‌اند، نه مجوزی برای پذیرفتن بی‌چون‌وچرای مقدار. برای این درس، ورودی‌ها fixtureهای ساخته‌شده و محلی هستند؛ هیچ سایت زنده‌ای خوانده نمی‌شود.\n\nروی کارت زیر `value` به قرارداد محلی با واحد تومان نوشته شده است؛ نشانهٔ کنار کارت می‌گوید فروشنده A است. هدف، خواندن هر پیشنهاد به‌طور مستقل است، نه پیدا کردن کوچک‌ترین عدد در تمام سند. ضریب قراردادی این کارگاه یک تومان برابر ده ریال است و `IRR` را برای ریال می‌خوانیم. این قاعدهٔ تمرین را به سندی که واحدش را نمی‌دانیم تحمیل نمی‌کنیم.",
+        "code": "<main>\n  <article data-fixture-id=\"p-7\" data-seller=\"A\">\n    <h2>دفتر دریا</h2>\n    <p>فروشنده: A</p>\n    <data data-unit=\"تومان\" value=\"46000\">۴۶٬۰۰۰ تومان</data>\n  </article>\n</main>\n",
+        "checkpoint": {
+          "task": "در برگهٔ ریالی، قیمت ۴۶۰۰۰ تومان را با ۴۶۰۰۰ ریال برابر ثبت کرده‌اند. ضریب خطا چقدر است؟",
+          "answer": "طبق قرارداد کارت، ۴۶۰۰۰ تومان به ۴۶۰۰۰۰ ریال می‌رسد. ثبت بدون تبدیل مقدار را یک دهم کرده است. هم عدد خام با واحد و هم قاعدهٔ ضرب در ده را نگه دار؛ در نبود واحد، همین تبدیل هم قابل دفاع نیست."
+        }
+      },
+      {
+        "title": "JSON-LD را به عنوان یک سند داده بخوان",
+        "body": "JSON-LD معمولاً در عنصر `script` با نوع `application/ld+json` قرار می‌گیرد. مرورگر آن را مانند نوشتهٔ نمایشی کارت نشان نمی‌دهد؛ برنامه می‌تواند متن همان عنصر را جدا بخواند و با JSON.parse به داده تبدیل کند. در نمونهٔ محصول، `@context` واژگان و معناهای شناخته‌شده را فراهم می‌کند، `@type` نوع مورد ادعا را می‌گوید و `@id` شناسه‌ای برای پیوند دادن گره‌ها پیشنهاد می‌کند. `offers` می‌تواند یک پیشنهاد یا آرایه‌ای از پیشنهادها باشد؛ پس کدی که فقط یک شکل را می‌پذیرد ممکن است دادهٔ معتبر دیگر را دور بریزد. چند بلوک JSON-LD، خطای نحو، مقدار `null` و ارجاع به گره‌ای دیگر را جداگانه بشمار. JSON معتبر فقط می‌گوید متن از نظر دستور زبان JSON قابل خواندن است. وجود `Product` یا `Offer` صحت، تازگی، کامل بودن و ارتباطش با کارت دیده‌شده را ثابت نمی‌کند. در کارت محلی نیز رشته را parse کن، سپس نوع و فیلدهای لازم را طبق قرارداد همین تمرین اعتبارسنجی کن؛ هرگز متن را با `eval` اجرا نکن.\n\nکد زیر فقط زیرمجموعهٔ مشخصی از یک واژگان از پیش معلوم را می‌خواند. این کار پردازشگر عمومی JSON-LD نیست. نام‌های مستعار در بافت دیگر، فهرست نوع‌ها و پیوندهایی که به گرهٔ دیگری اشاره می‌کنند به حل رابطه نیاز دارند؛ در این نسخه آن‌ها را بی‌صدا موجود یا صفر فرض نمی‌کنیم. در دادهٔ محلی `@graph` چند گره را کنار هم قرار می‌دهد. فروشنده را از `seller.identifier` در همان پیشنهاد می‌گیریم و شمارهٔ بلوک از یک شروع می‌شود. هیچ بافت خارجی بارگیری نمی‌شود. پیش از اجرا حدس بزن یک بلوک خراب، چند پیشنهاد سالم و چه خطای مستقلی باقی می‌گذارد.",
+        "code": "import { load } from 'cheerio';\nimport assert from 'node:assert/strict';\nconst product = {\n  '@type': 'Product', '@id': 'urn:fixture:p-7', name: 'دفتر دریا',\n  offers: [\n    { '@type': 'Offer', seller: { identifier: 'A' }, price: 460000, priceCurrency: 'IRR' },\n    { '@type': 'Offer', seller: { identifier: 'B' }, price: '440000', priceCurrency: 'IRR' }\n  ]\n};\nconst graph = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Thing' }, product] };\nconst blocks = [JSON.stringify(graph), '{', JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ ...product, offers: { '@id': 'urn:offer:other' } }] })];\nconst select = load(blocks.map(text => '<script type=\"application/ld+json\">' + text + '</script>').join(''));\nconst rows = [];\nconst issues = [];\nselect('script[type=\"application/ld+json\"]').each((index, element) => {\n  const block = index + 1;\n  let root;\n  try { root = JSON.parse(select(element).text()); }\n  catch (error) {\n    if (!(error instanceof SyntaxError)) throw error;\n    issues.push([block, 'parse']);\n    return;\n  }\n  if (root?.['@context'] !== 'https://schema.org') { issues.push([block, 'context']); return; }\n  const nodes = root['@graph'] ?? [root];\n  if (!Array.isArray(nodes)) { issues.push([block, 'graph']); return; }\n  for (const node of nodes) {\n    if (node?.['@type'] !== 'Product') continue;\n    if (node['@id'] !== 'urn:fixture:p-7') { issues.push([block, 'product']); continue; }\n    const offers = Array.isArray(node.offers) ? node.offers : [node.offers];\n    for (const offer of offers) {\n      if (offer?.['@id'] && !offer['@type']) { issues.push([block, 'reference']); continue; }\n      const seller = offer?.seller?.identifier;\n      const raw = offer?.price;\n      const validPrice = typeof raw === 'string' ? /^[0-9]+$/.test(raw) : Number.isSafeInteger(raw);\n      if (offer?.['@type'] !== 'Offer' || typeof seller !== 'string' || !seller.trim() ||\n          offer.priceCurrency !== 'IRR' || !validPrice || !Number.isSafeInteger(Number(raw)) || Number(raw) < 0) {\n        issues.push([block, 'offer']); continue;\n      }\n      rows.push([block, node['@id'], seller, raw, offer.priceCurrency]);\n    }\n  }\n});\nassert.deepEqual(issues, [[2, 'parse'], [3, 'reference']]);\nassert.deepEqual(rows.map(row => row[2]), ['A', 'B']);\nconsole.log(JSON.stringify(rows));\nconsole.log(JSON.stringify(issues));",
+        "output": "[[1,\"urn:fixture:p-7\",\"A\",460000,\"IRR\"],[1,\"urn:fixture:p-7\",\"B\",\"440000\",\"IRR\"]]\n[[2,\"parse\"],[3,\"reference\"]]",
+        "run": true
+      },
+      {
+        "title": "Microdata و RDFa چه چیزی را به نشانه‌های HTML اضافه می‌کنند؟",
+        "body": "Microdata با ویژگی‌هایی مانند `itemscope`، `itemtype`، `itemprop` و گاهی `itemid` رابطهٔ آیتم و ویژگی‌هایش را در خود عنصرهای HTML نشانه‌گذاری می‌کند. اگر `itemscope` تو‌در‌تو باشد، قیمت پیشنهاد باید به همان پیشنهاد تعلق داشته باشد، نه این‌که بی‌تمایز به محصول مادر اضافه شود. RDFa از ویژگی‌هایی مانند `vocab`، `typeof`، `property`، `about` و `resource` برای بیان رابطه‌ها استفاده می‌کند. این روش‌ها ممکن است کنار متن قابل دیدن باشند، ولی یکسان نیستند و نباید parser یکی را parser دیگری فرض کرد. در هر سه حالت، نام‌گذاری استانداردشده، مدرک معناییِ قصد نویسنده است؛ درست بودن داده را تضمین نمی‌کند. تمرین کن دو فروشنده را با شناسه‌های متفاوت نشانه‌گذاری کنی و بررسی کنی هر قیمت به پیشنهاد خودش وصل مانده باشد. اگر ساختار ناقص است، رکورد را ناقص یا نیازمند بازبینی ثبت کن، نه این‌که از نزدیک‌ترین عدد یا نام برچسب نتیجهٔ دلخواه بسازی.\n\nاین جا برای کوتاه ماندن نمونه، ویژگی‌های مورد قبول فرزند مستقیم‌اند و نام ویژگی فقط یک واژه است. دادهٔ ساختگی دو پیشنهاد را به یک محصول متصل می‌کند و در بخش RDFa یک شناسهٔ منبع جدا دارد. `content` ارزش متنی عنصر `meta` و `value` ارزش همین عنصر `data` را می‌دهد؛ قاعدهٔ انتخاب مقدار برای همهٔ عناصر یکی نیست. برای نمونه‌های دارای `itemref`، پیشوندهای واژگان یا رابطه‌های پیچیده، این انتخابگرهای محلی کافی نیستند. به‌جای حدس زدن، از مدل کامل متناسب با قالب استفاده کن یا نتیجه را خارج از دامنه ثبت کن.",
+        "code": "import { load } from 'cheerio';\nimport assert from 'node:assert/strict';\nconst fragment = '<article itemscope itemtype=\"https://schema.org/Product\" itemid=\"urn:fixture:p-7\">' +\n  '<span itemprop=\"name\">دفتر دریا</span>' +\n  '<div itemprop=\"offers\" itemscope itemtype=\"https://schema.org/Offer\" data-seller=\"A\">' +\n  '<meta itemprop=\"priceCurrency\" content=\"IRR\"><data itemprop=\"price\" value=\"460000\">۴۶۰۰۰ تومان</data>' +\n  '<aside itemprop=\"addOn\" itemscope><data itemprop=\"price\" value=\"100\">افزونه</data></aside></div>' +\n  '<div itemprop=\"offers\" itemscope itemtype=\"https://schema.org/Offer\" data-seller=\"B\">' +\n  '<meta itemprop=\"priceCurrency\" content=\"IRR\"><data itemprop=\"price\" value=\"440000\">۴۴۰۰۰ تومان</data></div></article>' +\n  '<section vocab=\"https://schema.org/\" typeof=\"Offer\" about=\"urn:fixture:p-7:B\">' +\n  '<meta property=\"priceCurrency\" content=\"IRR\"><meta property=\"price\" content=\"440000\"></section>';\nconst select = load(fragment);\nconst product = select('article[itemscope][itemid=\"urn:fixture:p-7\"]');\nassert.equal(product.length, 1);\nconst rows = [];\nfor (const element of product.children('[itemprop=\"offers\"][itemscope]')) {\n  const offer = select(element);\n  const price = offer.children('data[itemprop=\"price\"]');\n  const currency = offer.children('meta[itemprop=\"priceCurrency\"]');\n  assert.equal(price.length, 1);\n  assert.equal(currency.length, 1);\n  rows.push([offer.attr('data-seller'), price.attr('value'), currency.attr('content')]);\n}\nconst other = select('section[typeof=\"Offer\"][about=\"urn:fixture:p-7:B\"]');\nassert.equal(other.length, 1);\nconst amount = other.children('meta[property=\"price\"]');\nassert.equal(amount.length, 1);\nconst sellerB = rows.filter(([seller]) => seller === 'B');\nassert.equal(sellerB.length, 1);\nassert.equal(amount.attr('content'), sellerB[0][1]);\nassert.equal(other.children('meta[property=\"priceCurrency\"]').attr('content'), sellerB[0][2]);\nassert.deepEqual(rows, [['A', '460000', 'IRR'], ['B', '440000', 'IRR']]);\nconsole.log('all prices', product.find('[itemprop=\"price\"]').length);\nconsole.log(JSON.stringify(rows));\nconsole.log('RDFa B', amount.attr('content'));",
+        "output": "all prices 3\n[[\"A\",\"460000\",\"IRR\"],[\"B\",\"440000\",\"IRR\"]]\nRDFa B 440000",
+        "run": true,
+        "checkpoint": {
+          "task": "اگر یک پوشش ساده میان `div` پیشنهاد و `data` اضافه شود، چرا نباید فقط همهٔ `children`ها را به `find` تبدیل کنی؟",
+          "answer": "در A، افزونه هم قیمت ۱۰۰ دارد. جست‌وجوی تمام نواده‌ها آن را هم می‌آورد. یا قرارداد پوشش تازه را صریح تعریف کن یا بررسی کن نزدیک‌ترین مالک محدودهٔ هر قیمت همان پیشنهاد است. آزمایش وجود افزونه و آزمون افزوده شدن پوشش باید هم‌زمان سبز بمانند."
+        }
+      },
+      {
+        "title": "payloadهای hydration را با اجرای کد اشتباه نگیر",
+        "body": "بعضی صفحه‌ها نخست HTML می‌فرستند و سپس برنامهٔ مرورگر را با دادهٔ اولیه راه می‌اندازند؛ این پیوند دادن خروجی اولیه به رفتار تعاملی را hydration می‌نامند. در fixture می‌توان یک `script` از نوع `application/json` یا یک بلوک دادهٔ چارچوبی داشت که عنوان، شناسه یا وضعیت صفحه را حمل می‌کند. این payload ممکن است از JSON-LD متفاوت باشد: هدفش می‌تواند راه‌اندازی برنامه باشد، نه انتشار معنای عمومی برای موتور جست‌وجو. محتوای اسکریپت را در آزمایش محلی به شکل متن بخوان و فقط اگر نوع و قالبش معلوم است parse کن. آن را اجرا نکن و تابع یا عبارت جاوااسکریپت را از متن بیرونی با eval فعال نساز. داده ممکن است escape شده، تکه‌تکه یا مختص نسخهٔ چارچوب باشد؛ یک مثال از React یا Next.js قانون عمومی تمام سایت‌ها نیست. همچنین نمایش داده در پاسخ یا مرورگر به خودی خود اجازهٔ جمع‌آوری خودکار، ذخیرهٔ طولانی یا بازنشر نمی‌دهد؛ scope منبع و مجوز باید جدا از امکان فنی روشن باشند.\n\nدر نسخهٔ تمرینی، برنامه یک بلوک داده با شناسه، نوع و شمارهٔ قالب ثابت دارد. `text()` فقط محتوای نوشتاری را می‌خواند. مسیر ناشناخته را با پاک کردن بخشی از کد و تلاش مجدد برای رسیدن به JSON «اصلاح» نمی‌کنیم. آزمون دوم نشان می‌دهد حتی اگر متن شبیه JSON باشد، نوع خارج از قرارداد خوانده نمی‌شود.",
+        "code": "import { load } from 'cheerio';\nimport { z } from 'zod';\nconst state = z.strictObject({\n  version: z.literal(1), productId: z.literal('p-7'),\n  seller: z.enum(['A', 'B']), price: z.number().int().nonnegative(), unit: z.literal('IRR')\n});\nfunction read(markup) {\n  const select = load(markup);\n  const blocks = select('script[id=\"shop-state\"]');\n  if (blocks.length !== 1) return 'count';\n  if (blocks.attr('type') !== 'application/json') return 'unsupported';\n  const text = blocks.text();\n  if (Buffer.byteLength(text) > 2048) return 'size';\n  let value;\n  try { value = JSON.parse(text); }\n  catch (error) { if (error instanceof SyntaxError) return 'parse'; throw error; }\n  const checked = state.safeParse(value);\n  return checked.success ? checked.data.seller + ':' + checked.data.price : 'shape';\n}\nconst payload = { version: 1, productId: 'p-7', seller: 'A', price: 460000, unit: 'IRR' };\nconst markup = '<script id=\"shop-state\" type=\"application/json\">' + JSON.stringify(payload) + '</script>';\nfor (const html of [markup, markup.replace('application/json', 'text/plain'),\n  markup + markup, markup.replace('460000', 'null'), markup.replace('{', '')]) console.log(read(html));",
+        "output": "A:460000\nunsupported\ncount\nshape\nparse",
+        "run": true
+      },
+      {
+        "title": "تعارض میان کارت، metadata و payload را حفظ و توضیح بده",
+        "body": "فرض کن کارتِ رندرشده ۴۶٬۰۰۰ تومان می‌گوید، JSON-LD برابر ۴۸۰٬۰۰۰ ریال و payload مقدار ۴۶۰٬۰۰۰ ریال دارد. هیچ‌کدام را بی‌توضیح برنده اعلام نکن. برای هر نامزد حداقل منبع دقیق، شناسهٔ آیتم، مقدار خام، زمان مشاهده در fixture، قاعدهٔ parse و نتیجهٔ اعتبارسنجی را ثبت کن. آیا JSON-LD برای قیمت پایه است ولی کارت قیمت فروش را نشان می‌دهد؟ آیا payload مربوط به فروشندهٔ انتخاب‌نشده است؟ آیا timestamp قدیمی است؟ این پرسش‌ها باید با قرارداد مسئله یا شاهد fixture پاسخ داده شوند. اگر قرارداد می‌گوید قیمت قابل‌خریدِ فروشندهٔ انتخاب‌شده لازم است، شناسهٔ فروشنده و زمان معتبر بخشی از معنی قیمت‌اند. تعارض حل‌نشده را در فیلدهای جدا نگه دار و وضعیت رکورد را `needs-review` کن. قاعدهٔ تقدم ثابت مثل «payload همیشه درست‌تر است» یا «DOM همیشه جدیدتر است» نساز؛ چون در بعضی صفحه‌ها DOM دیرهنگام، تبلیغی یا ناقص است و در بعضی دیگر metadata کهنه است. نگه‌داشتن منشأ اجازه می‌دهد بعداً تصمیم را بازبینی کنی.\n\nدر این تمرین شناسهٔ `urn:fixture:p-7` در واژه‌نامهٔ خود نمونه دقیقاً به محصول `p-7` نگاشت شده است. شناسهٔ بیرونی را با بریدن رشته‌ها حدس نزن. کلید مقایسه در این نسخه، محصول، فروشنده و بازبینیِ یکسان است. یک نامزدِ تنها را «تک‌منبع» می‌نامیم، نه تأییدشدهٔ چندمنبعی. دو شاهد سازگار هم ممکن است منشأ مشترک داشته باشند؛ فقط سازگاری مشاهده شده است.",
+        "code": "import assert from 'node:assert/strict';\nfunction rial(raw, unit) {\n  if (!Number.isSafeInteger(raw) || raw < 0 || !['تومان', 'IRR'].includes(unit)) throw Error('domain');\n  const amount = unit === 'تومان' ? raw * 10 : raw;\n  if (!Number.isSafeInteger(amount)) throw Error('range');\n  return amount;\n}\nconst observations = [\n  ['p-7', 'A', 'v1', 'card', 46000, 'تومان'],\n  ['p-7', 'A', 'v1', 'linked', 460000, 'IRR'],\n  ['p-7', 'B', 'v1', 'linked', 440000, 'IRR'],\n  ['p-7', 'A', 'v2', 'card', 46000, 'تومان'],\n  ['p-7', 'A', 'v2', 'linked', 480000, 'IRR'],\n  ['p-7', 'A', 'v2', 'state', 460000, 'IRR']\n];\nconst groups = new Map();\nfor (const [product, seller, version, source, raw, unit] of observations) {\n  const key = JSON.stringify([product, seller, version]);\n  if (!groups.has(key)) groups.set(key, []);\n  groups.get(key).push({ source, raw, unit, normalized: rial(raw, unit) });\n}\nassert.throws(() => rial(46000, ''), /domain/);\nassert.throws(() => rial(Number.MAX_SAFE_INTEGER, 'تومان'), /range/);\nfor (const [key, rows] of groups) {\n  const amounts = new Set(rows.map(row => row.normalized));\n  const sources = new Set(rows.map(row => row.source));\n  const status = amounts.size > 1 ? 'needs-review' : sources.size === 1 ? 'single' : 'consistent';\n  console.log(key, status, status === 'needs-review' ? '-' : rows[0].normalized);\n}",
+        "output": "[\"p-7\",\"A\",\"v1\"] consistent 460000\n[\"p-7\",\"B\",\"v1\"] single 440000\n[\"p-7\",\"A\",\"v2\"] needs-review -",
+        "run": true
+      },
+      {
+        "title": "انتخابگر را به مرز آیتم و قرارداد خروجی وصل کن",
+        "body": "برای کارت‌های HTML، اول مرز item را پیدا کن، بعد فیلدها را نسبت به همان کارت انتخاب کن. برای هر انتخابگر بپرس اگر یک کارت دیگر یا یک جدول داخل توضیح اضافه شود، باز هم عنصر درست انتخاب می‌شود؟ شمار نتیجه را ثبت کن: صفر یعنی ساختار مورد انتظار نیست؛ بیش از یک یعنی انتخاب مبهم؛ یک نتیجه هم هنوز ممکن است متن اشتباه یا واحد نامناسب داشته باشد. برای JSON-LD شکل داده را اعتبارسنجی کن: ریشه ممکن است آرایه یا شیء دارای `@graph` باشد، `offers` ممکن است آرایه باشد، و قیمت می‌تواند رشته یا عدد باشد. مقادیر را با schema زمان اجرا بررسی کن، اما تبدیل‌هایی مثل تبدیل رشتهٔ خالی به صفر را به‌عنوان قیمت معتبر قبول نکن. نوع پول، ارز، واحد، شناسه، مقدار و زمان باید در یک قرارداد روشن باشند. با `L-http-representation` پاسخ و نوع محتوا را تشخیص داده‌ای و با `L-ts-validation` مرز دادهٔ ناشناخته را می‌شناسی؛ این درس همان دو مهارت را به metadata چندشکلی وصل می‌کند. اعتبار ساختاری به معنی اثبات معنای واقعی نیست.\n\nبرای جدا کردن مقدار از امتیاز و تخفیف، برچسب `data` را با نقش و واحد دقیق می‌خواهیم. `select` نامی است که اینجا به تابع حاصل از `load` داده‌ایم. نمونه را چهار بار با شکل‌های مختلف اجرا می‌کنیم؛ عدد صفر واقعاً مجاز است. به جای به‌هم‌چسباندن نتیجه‌های چند کارت، علت خطا فقط به همان کارت وصل می‌شود.",
+        "code": "import { load } from 'cheerio';\nimport assert from 'node:assert/strict';\nfunction inspectCard(inside) {\n  const select = load('<article data-seller=\"A\"><h2>دفتر</h2>' + inside + '</article>');\n  const card = select('article[data-seller=\"A\"]');\n  const prices = card.children('data[data-role=\"price\"][data-unit=\"IRR\"]');\n  if (card.length !== 1 || prices.length !== 1) return 'count:' + prices.length;\n  const raw = prices.attr('value');\n  if (!raw || !/^[0-9]+$/.test(raw) || !Number.isSafeInteger(Number(raw))) return 'shape';\n  return card.attr('data-seller') + ':' + raw;\n}\nconst zero = '<data data-role=\"price\" data-unit=\"IRR\" value=\"0\">رایگان</data>';\nconst score = '<data data-role=\"score\" value=\"5\">خوب</data>';\nconst observations = [zero + score, score, zero + zero, zero.replace('\"0\"', '\"\"')].map(inspectCard);\nassert.deepEqual(observations, ['A:0', 'count:0', 'count:2', 'shape']);\nconsole.log(observations.join(' '));",
+        "output": "A:0 count:0 count:2 shape",
+        "run": true
+      },
+      {
+        "title": "fixtureهای محلی برای شکل درست، خراب و متعارض بساز",
+        "body": "نمونهٔ آزمون را در فایل‌های خود پروژه نگه دار: یکی با HTML و metadata هم‌ساز، یکی با JSON-LD خراب، یکی با دو پیشنهاد، یکی با قیمت کهنه و یکی با selectorی که عمداً دو نتیجه می‌دهد. آزمون باید هم خروجی معتبر را مقایسه کند و هم تصمیم درست برای ورودی خراب را: reject، quarantine یا نیازمند بازبینی. صرف این‌که تابع exception نداد، موفقیت نیست. برای هر fixture بنویس قرارداد رکورد چیست، چند رکورد انتظار می‌رود، کدام فیلد مجاز است خالی بماند و کدام نقص باید اجرای همان رکورد را متوقف کند. با تغییر کوچک مانند جابه‌جایی کلاس ظاهری، افزودن کارت دوم یا تبدیل یک Offer به آرایه دوباره اجرا کن. اگر آزمون فقط با یک fixture دقیقاً هم‌شکل می‌گذرد، ممکن است به جزئیات تصادفی بسته باشد. همهٔ این ورودی‌ها ساختگی و محلی‌اند؛ تمرین نه به درخواست HTTP احتیاج دارد نه به سایتی واقعی. برای دادهٔ بیرونی تازه، پیش از ساخت fixture یا اجرا scope و اجازه را جداگانه بررسی کن.",
+        "table": {
+          "caption": "ماتریس تغییر با یک عامل در هر بار",
+          "columns": [
+            "تنها تغییر نسبت به حالت مرجع",
+            "مشاهدهٔ مورد انتظار",
+            "تصمیم"
+          ],
+          "rows": [
+            [
+              "افزودن قیمت در افزونه",
+              "شمار همهٔ قیمت‌ها بیشتر، دو فروشنده ثابت",
+              "قیمت افزونه را کنار بگذار"
+            ],
+            [
+              "افزودن پوشش به قیمت اصلی",
+              "انتخاب فرزند مستقیم خالی",
+              "قرارداد ساختار را بازبینی کن"
+            ],
+            [
+              "کاستن یک آکولاد از بلوک دوم",
+              "خطای نحو در بلوک دوم",
+              "شواهد سالم بمانند، پوشش کامل نیست"
+            ],
+            [
+              "همان مبلغ با واحد نامعلوم",
+              "عدد داریم، مقیاس نداریم",
+              "تبدیل و ادغام متوقف"
+            ],
+            [
+              "دو رشتهٔ قابل تبدیل با شناسه‌های متفاوت",
+              "دو کلید",
+              "دو ردیف جدا"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "تکلیف: سه نمایش از یک محصول ساختگی را داوری کن",
+        "body": "اکنون خروجی را مثل یک مصرف‌کنندهٔ داده بخوان. قیمت متنی نمایشی ممکن است رقم فارسی، فاصلهٔ نشکن یا برچسب «از» داشته باشد؛ ویژگی `value` می‌تواند مقدار عددی خام بدهد؛ JSON-LD نیز ممکن است قیمت پیشنهاد دیگری را بیان کند. خام را نگه دار و مقدار نرمال‌شده را با روش تبدیل و واحد ثبت کن. اگر زمان قیمت یا فروشنده در یک منبع نیست، از منبع دیگری پرش نکن مگر قرارداد همان شناسه و رابطه را روشن کند. شاهدهای متناقض را در گزارش کنار هم بگذار و دلیل انتخاب یا توقف را بنویس. یک رکورد نهایی باید بگوید از کدام کارت و کدام metadata آمده، نه فقط این‌که عددی در صفحه پیدا شده. در گزارش خطا متن کامل دادهٔ شخصی یا payload نامحدود را چاپ نکن؛ برای fixture ساختگی شناسهٔ نمونه و مسیر فیلد کافی است. ارزیابی این درس بر تحلیل اختلاف و آزمون fixture استوار است، نه بر موفقیت یک selector روی یک صفحهٔ خاص.",
+        "checkpoint": {
+          "task": "آیا «مشاهده در نسخهٔ ۲» ثابت می‌کند JSON-LD همان زمان تولید شده است؟",
+          "answer": "نه. نسخهٔ برداشت و زمان واقعیِ ادعای داده دو متغیرند. اگر زمان مؤثر را نمی‌دانیم می‌توانیم اختلاف در مشاهده را گزارش کنیم اما یکی را فقط به دلیل نام منبع کهنه اعلام نمی‌کنیم."
+        }
+      }
+    ],
+    "exercise": "سه پروندهٔ ساختگی برای یک کالای R داریم. نگاشت رسمی تمرین `urn:fixture:R` به R است. پروندهٔ اول: کارت فروشنده X با ۲۵ تومان، JSON-LD همان X با ۲۵۰ ریال. پروندهٔ دوم: Microdata شامل دو پیشنهاد X و Y به ترتیب ۲۵۰ و ۲۴۰ ریال و قیمت یک افزونهٔ Y برابر ۱۵ ریال است؛ دادهٔ آغازین فروشندهٔ منتخب Y و مبلغ ۲۴۰ ریال را می‌گوید. پروندهٔ سوم: کارت X هنوز ۲۵ تومان، پیشنهاد X در بلوک اول JSON-LD برابر ۲۷۰ ریال و بلوک دوم فقط `{` است. در هر سه پرونده هر تومان با قرارداد ده ریال است و زمان تولید قیمت معلوم نیست.\n\nبر پایهٔ قطعه‌های مستقل درس، این سه ورودی را فقط در حافظه بازسازی کن. مرز هر پیشنهاد، شناسه، منشأ، رقم و واحد خام، مبلغ مقایسه و تصمیم هر نسخه را نشان بده. یک پوشش اضافه دور قیمت Y و یک `null` به جای قیمت در دادهٔ آغازین را جداگانه امتحان کن. کدام بخش حق دارد ادامه پیدا کند و کدام ادعای تحویل باید متوقف شود؟",
+    "hint": "برای هر پرونده یک کلید نسخهٔ جدا بساز. قبل از مقایسه، هر قیمت را در محدودهٔ همان پیشنهاد پیدا کن و بعد از کنترل واحد تبدیل کن. دو نوع خطا را با هم عوض نکن: کلید گم‌شده و رقم ناسازگار.",
+    "solution": "پروندهٔ اول یک کلید R، X، نسخهٔ یک دارد: کارت ۲۵ تومان با قاعدهٔ ضرب در ده به ۲۵۰ ریال می‌رسد؛ بلوک اول ۲۵۰ ریال است. دو مشاهده سازگارند و هر دو مقدار خام می‌مانند. پروندهٔ دوم دو کلید دارد. X تنها یک شاهد ۲۵۰ دارد. Y از دو محل، پیشنهاد ۲۴۰ و دادهٔ آغازین ۲۴۰، سازگار است؛ افزونه با قیمت ۱۵ مالک دیگری دارد. هیچ‌کدام جایگاه قیمت X را پر نمی‌کند.\n\nدر پروندهٔ سوم X از روی کارت ۲۵۰ و از بلوک اول ۲۷۰ ریال دارد. اختلاف ۲۰ ریال باقی می‌ماند، مقدار نهایی تعیین نمی‌شود و وضعیت `needs-review` است. در گزارش جدا می‌نویسم «بلوک ۲، parse». علت را بدون زمان یا شاهد بیشتر به کهنگی یکی از دو منبع نسبت نمی‌دهم. اسکریپت‌ها هیچ‌گاه اجرا نشده‌اند.\n\nآزمون پوشش باید انتخابگر مستقیم Y را با شمار صفر متوقف کند؛ قیمت افزونه جایگزین نیست. اگر ساختار تازه مورد تأیید باشد، انتخابگر تصحیح‌شده را با هر دو ساختار و افزونهٔ داخلی بازآزمایی می‌کنم. در تغییر دوم، `null` خطای شکل دادهٔ آغازین است؛ شاهد سالم Microdata از Y می‌ماند اما دیگر تطبیق دو منبع ندارم. گزارش تشخیصی ممکن است؛ تحویل بی‌قید یک مجموعهٔ کامل و سازگار مجاز نیست.",
+    "quiz": {
+      "question": "کارت دیده‌شده می‌گوید ۴۶٬۰۰۰، JSON-LD می‌گوید ۴۸٬۰۰۰ و payload برای فروشنده‌ای دیگر ۴۶٬۰۰۰ دارد. قرارداد هدف هنوز نگفته قیمت کدام فروشنده لازم است؛ چه می‌کنی؟",
+      "options": [
+        "همیشه JSON-LD را انتخاب می‌کنم چون استاندارد است.",
+        "عدد رایج‌تر را انتخاب می‌کنم و منشأ را حذف می‌کنم.",
+        "نامزدها و منشأ را نگه می‌دارم و رکورد را تا روشن شدن شناسه و قرارداد نیازمند بازبینی می‌گذارم."
+      ],
+      "answer": 2,
+      "why": "قالب معنایی یا مقدار تکرارشده به‌تنهایی شناسهٔ پیشنهاد و زمان را مشخص نمی‌کند. تا قرارداد فیلد و شاهد رابطه روشن نشود، ادغام یا انتخاب بی‌دلیل اطلاعات را گمراه‌کننده می‌کند."
+    },
+    "terms": [
+      [
+        "Semantic HTML",
+        "HTML معنایی؛ عنصرهایی که نقش ساختاری محتوا را بیان می‌کنند."
+      ],
+      [
+        "JSON-LD",
+        "JSON-LD؛ نمایش پیوندی داده با JSON و واژگان تعریف‌شده."
+      ],
+      [
+        "Microdata",
+        "Microdata؛ نشانه‌گذاری آیتم و ویژگی‌هایش با attributeهای HTML."
+      ],
+      [
+        "RDFa",
+        "RDFa؛ بیان رابطه‌های داده‌ای با attributeهای درون HTML."
+      ],
+      [
+        "Hydration",
+        "Hydration؛ پیوند دادن HTML اولیه به رفتار برنامهٔ سمت مرورگر."
+      ],
+      [
+        "Payload",
+        "Payload؛ محتوای داده‌ای حمل‌شده در پاسخ یا بلوک داده."
+      ],
+      [
+        "Provenance",
+        "منشأ داده؛ ثبت محل و زمینه‌ای که یک مقدار از آن آمده است."
+      ],
+      [
+        "Fixture",
+        "Fixture؛ ورودی ثابت و کنترل‌شده برای تکرار آزمون."
+      ],
+      [
+        "Quarantine",
+        "قرنطینه؛ نگه‌داشتن جداگانهٔ دادهٔ مشکوک تا بررسی بیشتر."
+      ]
+    ],
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/microdata.html",
+      "https://www.w3.org/TR/json-ld11/",
+      "https://www.w3.org/TR/rdfa-core/",
+      "https://schema.org/Offer",
+      "https://schema.org/priceCurrency",
+      "https://react.dev/reference/react-dom/client/hydrateRoot",
+      "https://cheerio.js.org/docs/basics/selecting/",
+      "https://zod.dev/api"
+    ]
+  }
+]

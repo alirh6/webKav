@@ -1,0 +1,47 @@
+name: WebKav review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Build, course checks and browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.13.0'
+          package-manager-cache: false
+      - name: Check tools and install locked dependencies
+        run: |
+          node --version
+          npm --version
+          google-chrome --version
+          npm ci --ignore-scripts --no-fund --no-audit
+      - name: Reproduce the source index and verify preserved bytes
+        run: python3 -I scripts/build-traceability.py --workspace . --source docs/project-control/sources/mission-original.txt
+      - name: Rebuild curriculum and lab catalogs
+        run: |
+          npm run generate:curriculum
+          npm run generate:labs
+      - name: Run the complete technical review
+        run: npm run verify:review
+      - name: Check that generated documentation is current
+        run: git diff --exit-code --stat -- docs reports
